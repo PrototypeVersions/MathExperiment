@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "author": "Blake A. Myers",
   "projects": [
     {
@@ -37,12 +37,26 @@
       "slug": "beal",
       "title": "Beal Conjecture",
       "area": "Diophantine equations",
-      "status": "Partial arguments · unrefereed",
+      "status": "Historical research · external proof reported",
       "question": "If Aˣ + Bʸ = Cᶻ for positive integers and x, y, z > 2, must A, B and C share a prime factor?",
-      "summary": "Modular methods, exponent restrictions, and the distinction between finiteness and exclusion.",
-      "progress": "Exploratory work examines exponent restrictions and conditional finiteness. No general proof or implication from ordinary abc is claimed.",
-      "obstacle": "Resolve the remaining primitive solution cases with verified arguments.",
-      "sources": []
+      "summary": "Earlier work on exponent restrictions and conditional finiteness; external proof claim released December 14, 2026.",
+      "progress": "Our earlier exploratory work considered exponent restrictions and conditional finiteness, without establishing a general proof. On December 14, 2026, OpenAI released a manuscript claiming a proof of Beal’s conjecture and a separate Lean development for the theorem. The formalization documentation states that the Lean argument differs from the manuscript proof. We have not independently audited either proof or run the formal checker.",
+      "obstacle": "Independent verification and study of the external proof methods are the relevant next questions. This dossier is retained as a historical record rather than an active programme to solve the conjecture.",
+      "sources": [
+        [
+          "OpenAI mathematics repository — December 14 release",
+          "https://github.com/openai/math/blob/main/history.md"
+        ],
+        [
+          "Beal’s conjecture and primes of order three — external manuscript",
+          "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+        ],
+        [
+          "Scope of the accompanying Lean formalization",
+          "https://github.com/openai/math/blob/main/lean/docs/385.md"
+        ]
+      ],
+      "archived": true
     },
     {
       "slug": "riemann-hypothesis",
