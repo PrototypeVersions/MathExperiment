@@ -1,0 +1,3 @@
+# Public repository instructions
+
+Publication and website files only. Do not import private research, draft proofs, review branches, handoff notes, internal roadmaps, or private-repository links. Release new mathematical claims only with organizer approval and accurate verification labels. Preserve stable public slugs and explicit corrections; DOI records are the authoritative publication links. Before pushing site changes, regenerate from data/research.json, run node --test tests/selberg.test.mjs and node scripts/check.mjs, and check public links, mobile layout and metadata. Never mirror the private repository or merge its branches here. Use a strict allowlist for new public materials.

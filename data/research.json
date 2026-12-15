@@ -1,0 +1,353 @@
+{
+  "updated": "2026-12-14",
+  "author": "Blake A. Myers",
+  "projects": [
+    {
+      "slug": "twin-primes",
+      "title": "Twin Prime Conjecture",
+      "area": "Analytic number theory",
+      "status": "Open · two preprints",
+      "question": "Are there infinitely many primes p for which p + 2 is also prime?",
+      "summary": "Reflected divisor sums, the square-root Selberg weight, and the parity barrier.",
+      "progress": "Papers I and II study the square-root Selberg weight and propose fixed-shift correlation estimates. A signed, roughness-restricted Möbius correlation remains unestimated; the second paper's analytic arguments require specialist review.",
+      "obstacle": "No positive twin-prime lower bound is established. The remaining correlation and parity obstruction are open.",
+      "sources": [
+        [
+          "Paper I",
+          "https://doi.org/10.5281/zenodo.25170706"
+        ],
+        [
+          "Paper II",
+          "https://doi.org/10.5281/zenodo.25171117"
+        ]
+      ]
+    },
+    {
+      "slug": "goldbach",
+      "title": "Goldbach Conjecture",
+      "area": "Additive number theory",
+      "status": "Exploratory",
+      "question": "Is every even integer greater than two the sum of two primes?",
+      "summary": "Additive analogues of the reflected-divisor and prime-pair reductions.",
+      "progress": "Exploratory work concerns additive prime representations. No proof or new prime-pair lower bound is claimed.",
+      "obstacle": "Establish the required additive estimates at the main-term scale.",
+      "sources": []
+    },
+    {
+      "slug": "beal",
+      "title": "Beal Conjecture",
+      "area": "Diophantine equations",
+      "status": "Partial arguments · unrefereed",
+      "question": "If Aˣ + Bʸ = Cᶻ for positive integers and x, y, z > 2, must A, B and C share a prime factor?",
+      "summary": "Modular methods, exponent restrictions, and the distinction between finiteness and exclusion.",
+      "progress": "Exploratory work examines exponent restrictions and conditional finiteness. No general proof or implication from ordinary abc is claimed.",
+      "obstacle": "Resolve the remaining primitive solution cases with verified arguments.",
+      "sources": []
+    },
+    {
+      "slug": "riemann-hypothesis",
+      "title": "Riemann Hypothesis",
+      "area": "Analytic number theory",
+      "status": "Incomplete reconstruction",
+      "question": "Do all nontrivial zeros of the Riemann zeta function have real part 1/2?",
+      "summary": "An audit of a proposed long proof, with explicit unresolved arithmetic and operator-theoretic dependencies.",
+      "progress": "An incomplete reconstruction has been investigated. Neither a complete proof nor independent formal verification is established.",
+      "obstacle": "Substantial arithmetic and operator-theoretic dependencies remain unproved.",
+      "sources": []
+    },
+    {
+      "slug": "calibrated-interventions",
+      "title": "Calibrated Intervention Depth",
+      "area": "Control theory · Inverse problems",
+      "status": "One preprint · unrefereed",
+      "question": "How many calibrated state updates are needed to identify an unknown linear generator in fixed coordinates?",
+      "summary": "Sharp thresholds for experimental access, symmetry, and inverse conditioning.",
+      "progress": "Paper III states exact update-count thresholds for unrestricted and symmetric bounded linear generators and analyzes inverse stability under stated assumptions. It remains unrefereed.",
+      "obstacle": "Human specialist review and definitive priority assessment remain outstanding. No empirical application is claimed.",
+      "sources": [
+        [
+          "Paper III",
+          "https://doi.org/10.5281/zenodo.25222193"
+        ]
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "slug": "square-root-selberg-weight",
+      "number": "I",
+      "title": "The Square-Root Selberg Weight: A Box-Spline Formula, Its Signs, and Its Mean Values",
+      "doi": "10.5281/zenodo.25170706",
+      "date": "2026-12-13",
+      "project": "twin-primes",
+      "status": "Unrefereed preprint",
+      "area": "Structural analysis",
+      "abstract": "We study twice Selberg's truncated von Mangoldt function at the variable level equal to the square root of its argument. On squarefree integers with at least two prime factors, this weight is a derivative at the midpoint of a box spline associated with the logarithms of those factors. The representation gives a sign classification on squarefree integers by factor count: the weight is positive on primes and products of two distinct primes, vanishes on odd factor counts greater than one, is nonpositive on four factors, and takes both signs for every even factor count of at least six. Fourier analysis gives explicit formulas for the limiting normalized first and second moments by factor count, with the roughness exponent tending to zero after the integer scale tends to infinity. The sums of the composite first moments and of the composite second moments are both exactly one. A weighted integrability estimate proves geometric decay of the limiting absolute mass by factor count. These one-variable results provide structural information for a companion study of shifted correlations, but do not establish a twin-prime lower bound.",
+      "summary": "A box-spline representation, factor-count signs, exact limiting moment formulas, and a geometric absolute-mass bound.",
+      "formula": "∑<sub>k≥2</sub> m<sub>k</sub>(0) = ∑<sub>k≥2</sub> e<sub>k</sub>(0) = 1",
+      "interpretation": "The sums are over normalized one-variable moments in successive limits, not the raw sum of weights over composite integers. The result does not establish cancellation in shifted correlations.",
+      "review": "Check the prime-factor simplex asymptotic, Fourier integrability, and weighted absolute-mass proof; compare with the literature on sieve weights and box splines.",
+      "source": "https://doi.org/10.5281/zenodo.25170706",
+      "msc": "11N25, 11N36, 11N37, 41A15",
+      "keywords": [
+        "Selberg weights",
+        "box splines",
+        "Fourier analysis",
+        "prime factorization",
+        "moments"
+      ]
+    },
+    {
+      "slug": "reflected-divisor-correlations",
+      "number": "II",
+      "title": "Reflected Divisor Correlations at the Square-Root Scale and a Parity Reduction for Twin Primes",
+      "doi": "10.5281/zenodo.25171117",
+      "date": "2026-12-13",
+      "project": "twin-primes",
+      "status": "Unrefereed preprint",
+      "area": "Analytic estimates",
+      "abstract": "We study a roughness-restricted version of twice Selberg's truncated von Mangoldt function at the variable square-root level. Using Maynard's fixed-residue distribution theorem and the trilinear Kloosterman-fraction estimate of Bettin and Chandee, we derive three fixed-shift correlation estimates: two mixed correlations with the prime-logarithm weight and one autocorrelation of the reflected weight. In a successive-limit regime, the mixed main terms are twice and the autocorrelation main term is four times the Hardy–Littlewood prediction for the weighted twin-prime count. A summed remainder estimate for separated bounded divisor coefficients permits sifting levels X^κ for κ < 1/58. The resulting identities reduce the twin-prime count to a signed correlation on composites with even factor count, or equivalently to a specific roughness-restricted weighted Möbius correlation. The companion paper on the square-root Selberg weight describes its signs, first and second moments, and limiting absolute mass; those one-variable results do not resolve the remaining correlation. No new lower bound for twin primes is established. The analytic arguments are presented for independent review, without a claim of priority.",
+      "summary": "A proposed evaluation of three reflected correlations and a reduction to an unresolved weighted Möbius correlation.",
+      "formula": "T = 𝒜 + ¼ M<sub>δ</sub> + error",
+      "interpretation": "T is the weighted twin count on (X/3, 2X/3], 𝒜 its Hardy–Littlewood prediction, and Mδ a roughness-restricted weighted Möbius correlation. The claimed error is O(X√δ) + oδ(X), taking X→∞ before δ→0. No estimate of the remaining parity term is supplied.",
+      "review": "Scrutinize the exceptional-divisor sieve, Maynard's distribution hypotheses, Fourier separation, and Bettin–Chandee remainder and error bookkeeping. The full argument has not been independently certified.",
+      "source": "https://doi.org/10.5281/zenodo.25171117",
+      "msc": "11N05, 11N35, 11L05",
+      "keywords": [
+        "twin primes",
+        "parity",
+        "Kloosterman sums",
+        "rough integers",
+        "sieve theory"
+      ]
+    },
+    {
+      "slug": "calibrated-affine-updates",
+      "number": "III",
+      "title": "Sharp Update-Count Thresholds for Linear Generator Identification with Calibrated Affine Updates",
+      "doi": "10.5281/zenodo.25222193",
+      "date": "2026-12-14",
+      "project": "calibrated-interventions",
+      "status": "Unrefereed preprint",
+      "area": "Control theory",
+      "abstract": "We study the minimum number of known instantaneous affine state updates per experiment needed to identify an unknown bounded real linear generator in fixed physical coordinates. Over the full bounded class, including nonminimal systems, the exact worst-case update count is the sum of two calibrated word-span completion indices. For symmetric generators a smaller exact threshold is determined by the relative position of the preparation and readout flags. Rank-one perturbations of a scalar background prove necessity despite arbitrary intermediate propagation; both thresholds are sharp weak-strength exponents for uniform inverse Lipschitz recovery. For comparison, a zero calibrated similarity stabilizer gives identification with at most one update on baseline-minimal systems, with a conditioning bound in terms of cross-system controllability and observability margins. On compact convex parameter regions a finite mixed-moment map and its differential determine uniform inverse Lipschitz depth. Repetition of calibrated updates yields a sharp joint count–strength law with saturation for contractive updates. The results assume known channels and calibration and permit zero-duration gaps.",
+      "summary": "Exact intervention-depth thresholds for bounded linear generators, including a sharper symmetric threshold and a joint count–strength stability law.",
+      "formula": "R = p + q; &nbsp; R<sub>sym</sub> = max<sub>x ≠ 0</sub> (a(x) + b(x))",
+      "interpretation": "The indices p and q are the first full preparation and readout word-span levels. For symmetric generators, a(x) and b(x) measure when a nonzero direction becomes accessible to the two flags. These are worst-case thresholds under known instantaneous affine updates; they are not bounds on the number of trials or a claim about biological mechanisms.",
+      "review": "Check the rank-one necessity argument with arbitrary internal propagation, the relative position of the two access flags, and the regional count–strength theorem. The AI reviews found no counterexample to the main statements and prompted corrections; this does not establish human peer review or novelty.",
+      "source": "https://doi.org/10.5281/zenodo.25222193",
+      "msc": "93B30, 93B05, 93B07",
+      "keywords": [
+        "System identification",
+        "Control theory",
+        "Affine state updates",
+        "Intervention depth",
+        "Controllability",
+        "Observability",
+        "Symmetric matrices",
+        "Inverse problems",
+        "Inverse stability",
+        "Linear dynamical systems",
+        "Structural identifiability",
+        "Calibrated interventions"
+      ]
+    }
+  ],
+  "journal": [
+    {
+      "slug": "calibrated-update-thresholds-preprint",
+      "date": "2026-12-14",
+      "type": "Publication",
+      "status": "Unrefereed preprint",
+      "project": "calibrated-interventions",
+      "title": "Paper III: exact thresholds for calibrated intervention depth",
+      "summary": "The research programme extends from arithmetic structure to a mathematical theory of experimental access.",
+      "formula": "R = p + q; &nbsp; R<sub>sym</sub> = max<sub>x ≠ 0</sub> (a(x) + b(x))",
+      "body": [
+        "The new preprint develops a model in which known affine state updates are interleaved with the unknown generator's evolution. Its main results identify the exact worst-case update count and weak-strength order on the unrestricted and symmetric bounded matrix classes.",
+        "The manuscript involved substantial AI-assisted development and critique. It remains unrefereed; the deposited version is the authoritative citation target.",
+        "The DOI is the citation target supplied by the author. The work is unrefereed, with no claim of definitive originality or empirical biological identification."
+      ],
+      "sources": [
+        [
+          "Paper III",
+          "https://doi.org/10.5281/zenodo.25222193"
+        ]
+      ]
+    },
+    {
+      "slug": "extrema-and-parity-horizon",
+      "date": "2026-12-14",
+      "type": "Research note",
+      "status": "Working proofs · unrefereed",
+      "project": "twin-primes",
+      "title": "Extremal geometry and the limits of divisor observations",
+      "summary": "Historical working note on extremal arithmetic geometry and information loss; not a solution to the shifted correlation.",
+      "body": [
+        "Earlier public research updates recorded working arguments on extremal geometry and parity information loss. These exploratory arguments remain under review.",
+        "The detailed work is retained in the research archive. This historical entry does not certify the arguments or announce a new theorem. See Papers I and II for the published preprints."
+      ],
+      "sources": [
+        [
+          "The Square-Root Selberg Weight: A Box-Spline Formula, Its Signs, and Its Mean Values",
+          "https://doi.org/10.5281/zenodo.25170706"
+        ],
+        [
+          "Reflected Divisor Correlations at the Square-Root Scale and a Parity Reduction for Twin Primes",
+          "https://doi.org/10.5281/zenodo.25171117"
+        ]
+      ]
+    },
+    {
+      "slug": "divisor-lattice-geometry",
+      "date": "2026-12-14",
+      "type": "Result",
+      "status": "Proof note · unrefereed",
+      "project": "twin-primes",
+      "title": "A sharp extremal bound from the divisor lattice",
+      "summary": "A random-chain representation gives a sharp smallest-factor bound for every even factor count, with an exact equality criterion.",
+      "formula": "|W(n)| ≤ 2 binom(k−2, ⌊(k−2)/2⌋) log p<sub>min</sub>",
+      "body": [
+        "An earlier public working note stated a sharp smallest-factor bound for even factor counts, with an equality criterion. This entry preserves the previously announced statement and its unrefereed status.",
+        "The original proof note and finite checks are preserved in the research archive. This statement is not a twin-prime lower bound or a claim of verified priority."
+      ],
+      "sources": [
+        [
+          "The Square-Root Selberg Weight: A Box-Spline Formula, Its Signs, and Its Mean Values",
+          "https://doi.org/10.5281/zenodo.25170706"
+        ],
+        [
+          "Reflected Divisor Correlations at the Square-Root Scale and a Parity Reduction for Twin Primes",
+          "https://doi.org/10.5281/zenodo.25171117"
+        ],
+        [
+          "Related literature: Sieve weights and their smoothings (Granville, Koukoulopoulos, Maynard)",
+          "https://arxiv.org/abs/1606.06781"
+        ]
+      ]
+    },
+    {
+      "slug": "companion-preprints",
+      "date": "2026-12-13",
+      "type": "Publication",
+      "status": "Unrefereed preprints",
+      "project": "twin-primes",
+      "title": "Two companion preprints are available on Zenodo",
+      "summary": "The first describes the weight on individual integers; the second proposes correlation estimates and identifies the remaining parity obstacle.",
+      "body": [
+        "The manuscripts develop complementary structural and analytic approaches to the same weight. Their development involved independent computational research sessions, exchanges of derivations, corrections and proof critiques. Neither claims a solution to twin primes.",
+        "The published records are the primary citation targets. Earlier GitHub snapshots and research notes preserve the development of the arguments. Both papers remain unrefereed; priority is not conclusively established."
+      ],
+      "sources": [
+        [
+          "Structural paper",
+          "https://doi.org/10.5281/zenodo.25170706"
+        ],
+        [
+          "Correlation paper",
+          "https://doi.org/10.5281/zenodo.25171117"
+        ]
+      ]
+    },
+    {
+      "slug": "box-spline-representation",
+      "date": "2026-12-13",
+      "type": "Result",
+      "status": "Proof manuscript · unrefereed",
+      "project": "twin-primes",
+      "title": "A box-spline representation for the square-root weight",
+      "summary": "Divisor symmetry becomes a derivative of a density built from prime logarithms.",
+      "formula": "W(n) = 2 G<sub>n</sub><sup>(k−2)</sup>(½ log n)",
+      "body": [
+        "For a squarefree integer with k ≥ 2 prime factors, Gₙ is the unnormalized density obtained by convolving uniform interval indicators on [0, log p]. The representation expresses the weight as a derivative at the midpoint.",
+        "Symmetry and log-concavity explain several sign phenomena, including vanishing on odd composite factor counts and the nonpositive four-factor case. The full proof and hypotheses appear in Paper I."
+      ],
+      "sources": [
+        [
+          "Paper I",
+          "https://doi.org/10.5281/zenodo.25170706"
+        ]
+      ]
+    },
+    {
+      "slug": "higher-factor-signs",
+      "date": "2026-12-13",
+      "type": "Correction",
+      "status": "Exact finite counterexample + proof manuscript",
+      "project": "twin-primes",
+      "title": "Higher-factor composite weights have both signs",
+      "summary": "An appealing simplification fails already with six distinct prime factors.",
+      "formula": "W(30030) > 0, &nbsp; W(182490) < 0",
+      "body": [
+        "An earlier route treated higher-factor contributions as though they were uniformly negative. Explicit six-factor examples contradict that simplification. The accompanying structural manuscript supplies two-scale configurations for both signs at every even factor count of at least six.",
+        "The finite signs are exact, not floating-point decisions. The laboratory reproduces them using integer products; the general theorem is a separate mathematical argument."
+      ],
+      "sources": [
+        [
+          "Paper I",
+          "https://doi.org/10.5281/zenodo.25170706"
+        ]
+      ]
+    },
+    {
+      "slug": "absolute-mass-correction",
+      "date": "2026-12-13",
+      "type": "Correction",
+      "status": "Proof manuscript · unrefereed",
+      "project": "twin-primes",
+      "title": "The limiting absolute mass is summable",
+      "summary": "A proposed divergence was replaced by a weighted Fourier-integrability proof.",
+      "formula": "∑<sub>k≥2</sub> R<sup>k</sup>A<sub>k</sub> &lt; ∞ &nbsp; (1 ≤ R &lt; √(9/8))",
+      "body": [
+        "The revised argument bounds a weighted series of limiting absolute masses by combining Fourier estimates with Cauchy–Schwarz. It does not claim convergence of the raw sum over all composite integers.",
+        "The correction is important to the structure of the weight, but one-variable absolute-mass control is not sufficient to resolve the sparse shifted parity correlation."
+      ],
+      "sources": [
+        [
+          "Paper I, absolute-mass theorem",
+          "https://doi.org/10.5281/zenodo.25170706"
+        ]
+      ]
+    },
+    {
+      "slug": "summed-remainder",
+      "date": "2026-12-13",
+      "type": "Audit",
+      "status": "Analytic argument · unrefereed",
+      "project": "twin-primes",
+      "title": "A proposed sieve-level range for the summed remainder",
+      "summary": "A reconstruction of the two-divisor argument gives a sufficient range κ < 1/58.",
+      "formula": "39/40 + 29κ/20 &lt; 1, &nbsp; 15/16 + 3κ/2 &lt; 1",
+      "body": [
+        "The audit uses separated divisor coefficients, a Fourier expansion of the residue-class remainder, and a trilinear Kloosterman-fraction estimate. The exponent arithmetic yields the stated sufficient range.",
+        "This is not a claim of optimality or a new general distribution record. The application and error estimates need specialist review. The revised correlation manuscript presents the argument in detail."
+      ],
+      "sources": [
+        [
+          "Paper II",
+          "https://doi.org/10.5281/zenodo.25171117"
+        ]
+      ]
+    },
+    {
+      "slug": "parity-obstacle",
+      "date": "2026-12-13",
+      "type": "Open obstacle",
+      "status": "Unresolved",
+      "project": "twin-primes",
+      "title": "The three correlations do not settle twin primes",
+      "summary": "A parity-deleted model illustrates the missing arithmetic information.",
+      "formula": "T = 𝒜 + ¼ M<sub>δ</sub> + error",
+      "body": [
+        "On the squarefree rough support, a reweighting by 1 − μ(m)μ(m−2) deletes same-parity pairs. In the predicted regime the three evaluated brackets can keep their leading values while the twin contribution disappears in the reweighted model.",
+        "This is an algebraic information obstruction, not a counterexample to the twin prime conjecture or an assertion of a new distribution theorem. A relative, parity-sensitive estimate is still required."
+      ],
+      "sources": [
+        [
+          "Paper II, parity discussion",
+          "https://doi.org/10.5281/zenodo.25171117"
+        ]
+      ]
+    }
+  ]
+}
