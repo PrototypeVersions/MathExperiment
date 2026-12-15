@@ -3,6 +3,22 @@
   "author": "Blake A. Myers",
   "projects": [
     {
+      "slug": "adaptive-experiments",
+      "title": "Adaptive Experiments and Information",
+      "area": "Information theory · Experimental design",
+      "status": "One preprint · unrefereed",
+      "question": "How much additional information can observations reveal when earlier discoveries determine the next experiment?",
+      "summary": "Information-theoretic limits on feedback, source dimension and measurement precision.",
+      "progress": "The published preprint gives an exact supremum for the mutual-information advantage of adaptive over fixed linear Gaussian-noise experiments under a relative-entropy constraint on the source. It also derives finite-dimensional and two-stage precision bounds, and distinguishes fixed absolutely continuous sources from singular sources in the small-noise regime.",
+      "obstacle": "Independent specialist scrutiny and comparison with the literature remain important. The published results do not settle the full range of possible restrictions on experimental design, feedback and measurement resources.",
+      "sources": [
+        [
+          "Paper IV — published preprint",
+          "https://doi.org/10.5281/zenodo.25256391"
+        ]
+      ]
+    },
+    {
       "slug": "twin-primes",
       "title": "Twin Prime Conjecture",
       "area": "Analytic number theory",
@@ -165,9 +181,55 @@
         "Structural identifiability",
         "Calibrated interventions"
       ]
+    },
+    {
+      "slug": "adaptive-linear-experiments",
+      "number": "IV",
+      "title": "The Information Advantage of Adaptive Linear Experiments",
+      "doi": "10.5281/zenodo.25256391",
+      "date": "2026-12-15",
+      "project": "adaptive-experiments",
+      "status": "Unrefereed preprint",
+      "area": "Information theory",
+      "abstract": "How much more can a sequence of linear measurements reveal about a fixed linear target when each measurement can depend on earlier readings? With independent Gaussian noise and a source at relative entropy at most D from its moment-matched Gaussian, the supremum of the mutual information advantage for a rank-q target is the unique nonnegative g satisfying D = g − (q/2)(1 − exp(−2g/q)). Two stages suffice to approach this value as source dimension and precision increase. We derive a finite-dimensional bound by conserving the energy of the Gaussian innovations and posterior residual. For two stages of q readings each, fixed positive q and D, and variable precision, we determine the leading coefficient of the inverse-dimensional deficit. In the same two-stage model, with identity covariance, bounded operators, and prescribed small noise standard deviation σ, the deficit in dimension M has order M⁻¹ + σ^min(2q/(q+2), 4/3). Finally, at fixed horizon and dimension, every fixed absolutely continuous source of finite second moment has advantage o(log(1/σ)) under uniformly bounded measurements. We show that no uniform sublinear rate holds and exhibit a singular source with logarithmic advantage.",
+      "summary": "An exact envelope for the information advantage of adaptive linear experiments, with sharp dimension and two-stage precision laws.",
+      "formula": "D = g − (q/2)(1 − e<sup>−2g/q</sup>)",
+      "interpretation": "For a rank-q linear target and a source within relative entropy D of its moment-matched Gaussian, g is the supremum of the adaptive-minus-fixed information advantage in the paper's model. Attainment is asymptotic over the permitted dimensions and noise levels. The two-stage precision law has its own stated hypotheses.",
+      "review": "Examine the conditional Gaussian reference calculation, energy bound, all-fixed-word comparisons in the constructions, and the two-stage precision converses. The paper involved substantial AI-assisted proof development and critique; it is unrefereed and not formally certified.",
+      "source": "https://doi.org/10.5281/zenodo.25256391",
+      "msc": "94A17, 62K05 (subject classification)",
+      "keywords": [
+        "Adaptive sensing",
+        "Mutual information",
+        "Relative entropy",
+        "Bayesian experimental design",
+        "Gaussian innovations",
+        "Information dimension"
+      ]
     }
   ],
   "journal": [
+    {
+      "slug": "adaptive-information-preprint",
+      "date": "2026-12-15",
+      "type": "Publication",
+      "status": "Unrefereed preprint",
+      "project": "adaptive-experiments",
+      "title": "Paper IV: The information advantage of adaptive linear experiments",
+      "summary": "A mathematical bound on how much feedback can enhance discovery, with dimension and precision constraints.",
+      "formula": "D = g − (q/2)(1 − e<sup>−2g/q</sup>)",
+      "body": [
+        "The newly deposited preprint compares the best adaptive policy with the best design fixed in advance for the same feasible linear Gaussian-noise experiments. Under a relative-entropy budget for the source and a rank-q linear target, it gives the exact supremum over the allowed experimental class.",
+        "The paper develops finite-dimensional energy bounds, a leading inverse-dimensional coefficient, sharp two-stage small-noise orders, and a separate fixed-source precision result. The deposited manuscript gives the precise assumptions and proofs.",
+        "This is part of the programme's broader investigation of mathematical limits on discovery. AI assistance is disclosed in the manuscript. The work remains unrefereed; no claim of definitive priority is made."
+      ],
+      "sources": [
+        [
+          "The Information Advantage of Adaptive Linear Experiments",
+          "https://doi.org/10.5281/zenodo.25256391"
+        ]
+      ]
+    },
     {
       "slug": "calibrated-update-thresholds-preprint",
       "date": "2026-12-14",
