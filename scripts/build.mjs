@@ -4,8 +4,8 @@ import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 function renderSite(data){
- const site="https://prototypeversions.github.io/MathExperimentPublic/";
- const gh="https://github.com/PrototypeVersions/MathExperimentPublic";
+ const site="https://prototypeversions.github.io/MathExperiment/";
+ const gh="https://github.com/PrototypeVersions/MathExperiment";
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const date=s=>new Date(s+"T12:00:00Z").toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
  const out={};const nav=[["","Home"],["research/","Research"],["programme/","Programme"],["papers/","Papers"],["journal/","Journal"],["lab/","Laboratory"],["method/","Method & review"]];
@@ -64,4 +64,8 @@ function renderSite(data){
 const data=JSON.parse(readFileSync(resolve(root,'data/research.json'),'utf8'));
 const pages=renderSite(data);
 for(const [path,html] of Object.entries(pages)){const dest=resolve(root,path);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,html);}
-console.log('Generated '+Object.keys(pages).length+' static pages.');
+const canonicalBase="https://prototypeversions.github.io/MathExperiment/";
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(pages).sort().map(p=>'  <url><loc>'+canonicalBase+p.replace(/index\.html$/,"")+'</loc></url>').join('\n')+'\n</urlset>\n';
+writeFileSync(resolve(root,'sitemap.xml'),sitemap);
+writeFileSync(resolve(root,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+canonicalBase+'sitemap.xml\n');
+console.log('Generated '+Object.keys(pages).length+' static pages, sitemap and robots.txt.');
