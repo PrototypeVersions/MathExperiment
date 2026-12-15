@@ -16,4 +16,6 @@ Build with `node scripts/build.mjs`; run `node --test tests/selberg.test.mjs` an
 - Paper II: https://doi.org/10.5281/zenodo.25171117
 - Paper III: https://doi.org/10.5281/zenodo.25222193
 
-All three remain unrefereed. No claim of solving a major conjecture or established priority. AI assistance is disclosed.
+- Paper IV: https://doi.org/10.5281/zenodo.25256391
+
+All four remain unrefereed. No claim of solving a major conjecture or established priority. AI assistance is disclosed.
