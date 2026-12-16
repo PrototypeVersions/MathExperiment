@@ -540,5 +540,15 @@
         ]
       ]
     }
-  ]
+  ],
+  "homepage": {
+    "featuredPaper": "selective-fisher-information",
+    "featureHeading": "What limits selective discovery?",
+    "featureNote": "In a finite noiseless sensor model with a spherical reference law, the smallest target-containing span governs the exact low-leakage frontier. Screening efficiency determines the leading expected-budget coefficient.",
+    "selectedPapers": [
+      "selective-fisher-information",
+      "calibrated-affine-updates",
+      "square-root-selberg-weight"
+    ]
+  }
 }
