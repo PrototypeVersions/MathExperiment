@@ -6,11 +6,11 @@
       "slug": "adaptive-experiments",
       "title": "Adaptive Experiments and Information",
       "area": "Information theory · Experimental design",
-      "status": "Three preprints · unrefereed",
+      "status": "Flagship research line · unrefereed",
       "question": "How much additional information can observations reveal when earlier discoveries determine the next experiment?",
       "summary": "Sharp information bounds on feedback, Gaussian design geometry, selective Fisher information and experimental resources.",
-      "progress": "Paper IV derives an exact information envelope under a relative-entropy budget, with dimension and precision constraints. Paper V retains the Gaussian fractional design gap and proves sharp divergence coefficients: one for scalar targets and two for higher rank. A three-coordinate, three-setting, two-stage example approaches coefficient two with zero relaxation gap; a two-setting obstruction proves repertoire minimality under those conditions. Paper VI changes the criterion to directional versus orthogonal Fisher information in a finite noiseless sensor model. It derives an exact low-leakage frontier and an asymptotically sharp expected-budget coefficient, including singular radial reference laws.",
-      "obstacle": "Human specialist scrutiny and definitive priority assessment remain outstanding. The exact two-setting coefficient, longer-horizon repertoire restrictions, and sharpness with fixed numerical measurement geometry remain open in Paper V. For Paper VI, noisy sensors, hard pathwise budgets, and quantitative rates of convergence are separate open directions.",
+      "progress": "The information-envelope and sharp adaptive-design preprints form the central pair. The current priority is to examine their assumptions and proofs together, compare them with established research on information-based complexity and sequential design, and obtain specialist criticism. The selective Fisher-information preprint concerns a distinct local criterion.",
+      "obstacle": "A deeper theorem-level comparison with existing literature and human specialist review are needed. Relations between different experimental access criteria must be proved, not inferred from analogy.",
       "sources": [
         [
           "Paper IV — published preprint",
@@ -30,7 +30,7 @@
       "slug": "twin-primes",
       "title": "Twin Prime Conjecture",
       "area": "Analytic number theory",
-      "status": "Open · two preprints",
+      "status": "Exploratory record · archived",
       "question": "Are there infinitely many primes p for which p + 2 is also prime?",
       "summary": "Reflected divisor sums, the square-root Selberg weight, and the parity barrier.",
       "progress": "Papers I and II study the square-root Selberg weight and propose fixed-shift correlation estimates. A signed, roughness-restricted Möbius correlation remains unestimated; the second paper's analytic arguments require specialist review.",
@@ -44,18 +44,20 @@
           "Paper II",
           "https://doi.org/10.5281/zenodo.25171117"
         ]
-      ]
+      ],
+      "archived": true
     },
     {
       "slug": "goldbach",
       "title": "Goldbach Conjecture",
       "area": "Additive number theory",
-      "status": "Exploratory",
+      "status": "Exploratory record · archived",
       "question": "Is every even integer greater than two the sum of two primes?",
       "summary": "Additive analogues of the reflected-divisor and prime-pair reductions.",
       "progress": "Exploratory work concerns additive prime representations. No proof or new prime-pair lower bound is claimed.",
       "obstacle": "Establish the required additive estimates at the main-term scale.",
-      "sources": []
+      "sources": [],
+      "archived": true
     },
     {
       "slug": "beal",
@@ -86,12 +88,13 @@
       "slug": "riemann-hypothesis",
       "title": "Riemann Hypothesis",
       "area": "Analytic number theory",
-      "status": "Incomplete reconstruction",
+      "status": "Exploratory record · archived",
       "question": "Do all nontrivial zeros of the Riemann zeta function have real part 1/2?",
       "summary": "An audit of a proposed long proof, with explicit unresolved arithmetic and operator-theoretic dependencies.",
       "progress": "An incomplete reconstruction has been investigated. Neither a complete proof nor independent formal verification is established.",
       "obstacle": "Substantial arithmetic and operator-theoretic dependencies remain unproved.",
-      "sources": []
+      "sources": [],
+      "archived": true
     },
     {
       "slug": "calibrated-interventions",
@@ -164,7 +167,7 @@
       "summary": "A proposed evaluation of three reflected correlations and a reduction to an unresolved weighted Möbius correlation.",
       "formula": "T = 𝒜 + ¼ M<sub>δ</sub> + error",
       "interpretation": "T is the weighted twin count on (X/3, 2X/3], 𝒜 its Hardy–Littlewood prediction, and Mδ a roughness-restricted weighted Möbius correlation. The claimed error is O(X√δ) + oδ(X), taking X→∞ before δ→0. No estimate of the remaining parity term is supplied.",
-      "review": "Scrutinize the exceptional-divisor sieve, Maynard's distribution hypotheses, Fourier separation, and Bettin–Chandee remainder and error bookkeeping. The full argument has not been independently certified.",
+      "review": "Priority specialist audit: examine distribution estimates, exceptional-modulus restrictions, coefficient separation, parameter ranges and summed remainder. The parity-sensitive term remains unresolved. No new proof of twin primes is claimed. These analytic inputs lack human specialist verification; this is not a finding that a specific theorem is false.",
       "source": "https://doi.org/10.5281/zenodo.25171117",
       "msc": "11N05, 11N35, 11L05",
       "keywords": [
@@ -219,7 +222,7 @@
       "summary": "An exact envelope for the information advantage of adaptive linear experiments, with sharp dimension and two-stage precision laws.",
       "formula": "D = g − (q/2)(1 − e<sup>−2g/q</sup>)",
       "interpretation": "For a rank-q linear target and a source within relative entropy D of its moment-matched Gaussian, g is the supremum of the adaptive-minus-fixed information advantage in the paper's model. Attainment is asymptotic over the permitted dimensions and noise levels. The two-stage precision law has its own stated hypotheses.",
-      "review": "Examine the conditional Gaussian reference calculation, energy bound, all-fixed-word comparisons in the constructions, and the two-stage precision converses. The paper involved substantial AI-assisted proof development and critique; it is unrefereed and not formally certified.",
+      "review": "Examine the conditional Gaussian reference calculation, energy bound, all-fixed-word comparisons in the constructions, and the two-stage precision converses. The paper involved substantial AI-assisted proof development and critique; it is unrefereed and not formally certified. Reconstruct the final manuscript and compare the adaptive advantage with established information-based complexity and sequential design results.",
       "source": "https://doi.org/10.5281/zenodo.25256391",
       "msc": "94A17, 62K05 (subject classification)",
       "keywords": [
@@ -244,7 +247,7 @@
       "summary": "Sharp divergence coefficients for adaptive information gain, a three-coordinate sharpness construction, and a two-setting obstruction.",
       "formula": "Δ ≤ Γ + c<sub>q</sub>D; &nbsp; c<sub>1</sub> = 1, &nbsp; c<sub>q</sub> = 2 (q ≥ 2)",
       "interpretation": "Δ compares the best adaptive policy with the best legal fixed design. D is the source divergence to its moment-matched Gaussian; Γ is the fractional-minus-integer Gaussian design gap. The coefficients are sharp in the small-D limit over varying experiments, even when Γ = 0. At two stages and zero relaxation gap, three settings are necessary and sufficient for approaching coefficient two. The example varies noise-normalized precision; no fixed-geometry equality is asserted.",
-      "review": "Check the one-step matrix inequality, the posterior divergence ledger, the scalar upper argument, the all-fixed-word comparisons, and the integral-continuation obstruction. Two independent AI review rounds informed the proof and a sign correction; this does not constitute human peer review, formal verification or definitive priority assessment.",
+      "review": "Check the one-step matrix inequality, the posterior divergence ledger, the scalar upper argument, the all-fixed-word comparisons, and the integral-continuation obstruction. Two independent AI review rounds informed the proof and a sign correction; this does not constitute human peer review, formal verification or definitive priority assessment. Evaluate this preprint alongside the information-envelope companion, including the fractional relaxation gap and sharpness regime.",
       "source": "https://doi.org/10.5281/zenodo.25264261",
       "msc": "94A17, 62K05",
       "keywords": [
@@ -269,7 +272,7 @@
       "summary": "An exact directional Fisher-information frontier, a sharp expected-budget law, and a separation between adaptive and fixed observation schedules.",
       "formula": "I<sub>max</sub>(τ; w) ∼ C<sub>k</sub> ρ(w)<sup>2/(k+1)</sup> τ<sup>(k−1)/(k+1)</sup>",
       "interpretation": "For a spherical identity-covariance reference law, a finite noiseless linear sensor menu and a separately observable sign, k ≥ 2 is the smallest dimension of a span containing the target. The exact unconstrained low-leakage frontier is a beta-integral curve; with fixed positive expected budget w, the leading coefficient includes the optimal screening retention ρ(w). A fixed schedule, including a sign decision fixed before observing data, has a linear frontier near zero. Both information values vanish there. The two-reading resource law is asymptotic and does not limit the number of readings on successful paths or establish a hard per-path budget.",
-      "review": "Examine the spherical conditional-score identity, the smallest-completion supermartingale, the rank-specific bound and the limiting testing curve, particularly uniform screening bounds for singular radial laws. Independent AI scrutiny of the underlying proofs found no major gap; this is not human peer review, formal verification or a priority determination. No uniform convergence rate across radial laws is asserted.",
+      "review": "Examine the spherical conditional-score identity, the smallest-completion supermartingale, the rank-specific bound and the limiting testing curve, particularly uniform screening bounds for singular radial laws. Independent AI scrutiny of the underlying proofs found no major gap; this is not human peer review, formal verification or a priority determination. No uniform convergence rate across radial laws is asserted. A full bibliography and motivation audit is a current priority; not all earlier source-inspection claims are substantiated. This qualification does not establish a mathematical error.",
       "source": "https://doi.org/10.5281/zenodo.25274095",
       "msc": "62B10, 62K05 (subject classification)",
       "keywords": [
@@ -295,7 +298,7 @@
       "summary": "Sharp information decay under restricted intervention access, exact path-spacing coefficients, and a tree branch-packing law.",
       "formula": "I<sub>*</sub>(n,K,t) ∼ t<sup>2(g−1)</sup>/(r+1)",
       "interpretation": "For a known bidirectional path with n vertices, at most K ≥ 2 globally designated single-node intervention sites, identity reference disturbance covariance and uniform coupling t, let g = ⌈(n−1)/(K−1)⌉ and r = n−1−(K−1)(g−1), with K ≤ n. The displayed optimum is the least covariance-adjusted Fisher eigenvalue in absolute coefficient coordinates as t tends to zero at fixed n,K. A separate fixed-t growing-path theorem gives an order n/log n site threshold for inverse-polynomial information. The heterogeneous tree result uses directed branch distances and a linear program for fixed-repertoire leading coefficients. These are local information laws, not sample-complexity or biological claims.",
-      "review": "Examine the shared covariance nuisance perturbation and sharp comparison, the uniform optimization over path repertoires and probabilities, and the heterogeneous tree branch factorization and packing reduction. Independent AI scrutiny of the underlying proof notes found no fatal gap; the exact typeset manuscript has not received separate independent review. Existing experimental-effects identifiability and subtree packing are established background. Human peer review, formal verification and definitive priority assessment remain outstanding.",
+      "review": "Examine the shared covariance nuisance perturbation and sharp comparison, the uniform optimization over path repertoires and probabilities, and the heterogeneous tree branch factorization and packing reduction. Independent AI scrutiny of the underlying proof notes found no fatal gap; the exact typeset manuscript has not received separate independent review. Existing experimental-effects identifiability and subtree packing are established background. Human peer review, formal verification and definitive priority assessment remain outstanding. Compare with weak and practical identifiability and existing causal design work before claiming significance or priority.",
       "source": "https://doi.org/10.5281/zenodo.25293925",
       "msc": "62K05, 62B10 (suggested subject classification)",
       "keywords": [
@@ -606,13 +609,13 @@
     }
   ],
   "homepage": {
-    "featuredPaper": "causal-discoverability",
-    "featureHeading": "When is an identifiable system discoverable?",
-    "featureNote": "On a known bidirectional path, two endpoint interventions suffice for identification. Maintaining inverse-polynomial local information as the path grows requires a much larger repertoire at fixed coupling.",
+    "featuredPaper": "adaptive-linear-experiments",
+    "featureHeading": "How much can adaptivity help?",
+    "featureNote": "For the specified linear Gaussian-noise experiments, the envelope is governed by the divergence D from the moment-matched Gaussian and target rank q. Attainment is asymptotic over permitted dimensions and precision. The companion preprint separates the role of the fractional design gap.",
     "selectedPapers": [
-      "causal-discoverability",
-      "selective-fisher-information",
-      "square-root-selberg-weight"
+      "adaptive-linear-experiments",
+      "sharp-adaptive-linear-design",
+      "causal-discoverability"
     ]
   }
 }
