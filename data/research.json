@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "author": "Blake A. Myers",
   "projects": [
     {
       "slug": "adaptive-experiments",
       "title": "Adaptive Experiments and Information",
       "area": "Information theory · Experimental design",
-      "status": "Two preprints · unrefereed",
+      "status": "Three preprints · unrefereed",
       "question": "How much additional information can observations reveal when earlier discoveries determine the next experiment?",
-      "summary": "Sharp information bounds on feedback, Gaussian design geometry, source dimension and measurement precision.",
-      "progress": "Paper IV derives an exact information envelope under a relative-entropy budget, with dimension and precision constraints. Paper V retains the Gaussian fractional design gap and proves sharp divergence coefficients: one for scalar targets and two for higher rank. A three-coordinate, three-setting, two-stage example approaches coefficient two with zero relaxation gap; a two-setting obstruction proves repertoire minimality under those conditions.",
-      "obstacle": "Human specialist scrutiny and definitive priority assessment remain outstanding. The exact two-setting coefficient, longer-horizon repertoire restrictions, and sharpness with fixed numerical measurement geometry remain open in Paper V.",
+      "summary": "Sharp information bounds on feedback, Gaussian design geometry, selective Fisher information and experimental resources.",
+      "progress": "Paper IV derives an exact information envelope under a relative-entropy budget, with dimension and precision constraints. Paper V retains the Gaussian fractional design gap and proves sharp divergence coefficients: one for scalar targets and two for higher rank. A three-coordinate, three-setting, two-stage example approaches coefficient two with zero relaxation gap; a two-setting obstruction proves repertoire minimality under those conditions. Paper VI changes the criterion to directional versus orthogonal Fisher information in a finite noiseless sensor model. It derives an exact low-leakage frontier and an asymptotically sharp expected-budget coefficient, including singular radial reference laws.",
+      "obstacle": "Human specialist scrutiny and definitive priority assessment remain outstanding. The exact two-setting coefficient, longer-horizon repertoire restrictions, and sharpness with fixed numerical measurement geometry remain open in Paper V. For Paper VI, noisy sensors, hard pathwise budgets, and quantitative rates of convergence are separate open directions.",
       "sources": [
         [
           "Paper IV — published preprint",
@@ -19,6 +19,10 @@
         [
           "Paper V — published preprint",
           "https://doi.org/10.5281/zenodo.25264261"
+        ],
+        [
+          "Paper VI — published preprint",
+          "https://doi.org/10.5281/zenodo.25274095"
         ]
       ]
     },
@@ -235,9 +239,65 @@
         "Gaussian moment matching",
         "Fractional design"
       ]
+    },
+    {
+      "slug": "selective-fisher-information",
+      "number": "VI",
+      "title": "Selective Fisher Information under Finite Measurement Access: Sharp Geometry and Resource Laws",
+      "doi": "10.5281/zenodo.25274095",
+      "date": "2026-12-16",
+      "project": "adaptive-experiments",
+      "status": "Unrefereed preprint",
+      "area": "Statistical information · Experimental design",
+      "abstract": "We study a local statistical experiment in which a finite menu of linear sensors provides access to a spherically distributed vector, while a separately observable sign activates its Fisher score. The objective is to maximize Fisher information in a specified direction subject to a bound on aggregate orthogonal Fisher information. If the smallest available measurement span containing the target has dimension k ≥ 2, we determine the exact low-leakage frontier over arbitrary adaptive policies. It is a beta-integral curve, independent of the radial distribution, with leading behavior proportional to τ^((k−1)/(k+1)) as the orthogonal information budget τ tends to zero. Fixed schedules instead have an exactly linear frontier near zero. Under a fixed positive expected observation budget, we determine the sharp coefficient of the adaptive frontier using a one-dimensional limiting testing problem and the costs of initial sensors. Only the first one or two linearly independent sensor directions are needed to determine the leading expected cost of an attaining strategy, although successful paths can require many more readings. The resource coefficient depends on the radial distribution, including its singular part, despite the radial invariance of the unconstrained frontier. Examples distinguish Gaussian, spherical and nonspherical dependent experiments.",
+      "summary": "An exact directional Fisher-information frontier, a sharp expected-budget law, and a separation between adaptive and fixed observation schedules.",
+      "formula": "I<sub>max</sub>(τ; w) ∼ C<sub>k</sub> ρ(w)<sup>2/(k+1)</sup> τ<sup>(k−1)/(k+1)</sup>",
+      "interpretation": "For a spherical identity-covariance reference law, a finite noiseless linear sensor menu and a separately observable sign, k ≥ 2 is the smallest dimension of a span containing the target. The exact unconstrained low-leakage frontier is a beta-integral curve; with fixed positive expected budget w, the leading coefficient includes the optimal screening retention ρ(w). A fixed schedule, including a sign decision fixed before observing data, has a linear frontier near zero. Both information values vanish there. The two-reading resource law is asymptotic and does not limit the number of readings on successful paths or establish a hard per-path budget.",
+      "review": "Examine the spherical conditional-score identity, the smallest-completion supermartingale, the rank-specific bound and the limiting testing curve, particularly uniform screening bounds for singular radial laws. Independent AI scrutiny of the underlying proofs found no major gap; this is not human peer review, formal verification or a priority determination. No uniform convergence rate across radial laws is asserted.",
+      "source": "https://doi.org/10.5281/zenodo.25274095",
+      "msc": "62B10, 62K05 (subject classification)",
+      "keywords": [
+        "Fisher information",
+        "Adaptive sensing",
+        "Experimental design",
+        "Spherical distributions",
+        "Sequential screening",
+        "Statistical decision theory",
+        "Singular measures"
+      ]
     }
   ],
   "journal": [
+    {
+      "slug": "selective-fisher-preprint",
+      "date": "2026-12-16",
+      "type": "Publication",
+      "status": "Unrefereed preprint",
+      "project": "adaptive-experiments",
+      "title": "Paper VI: selective Fisher information and the geometry of discovery",
+      "summary": "The exact low-leakage frontier and a sharp expected-budget law distinguish measurement geometry from screening efficiency.",
+      "formula": "I<sub>max</sub>(τ; w) ∼ C<sub>k</sub> ρ(w)<sup>2/(k+1)</sup> τ<sup>(k−1)/(k+1)</sup>",
+      "body": [
+        "The preprint studies a local statistical experiment with a spherical reference distribution, a finite noiseless linear sensor menu and a separately observable sign. Its objective is directional Fisher information under a cap on aggregate orthogonal Fisher information; it is distinct from the mutual-information comparisons in Papers IV and V.",
+        "For minimum containing span dimension k ≥ 2, the optimal adaptive low-leakage frontier is an exact beta-integral curve. A fixed schedule has a linear frontier near zero, so the relative adaptive advantage diverges even though both information quantities tend to zero. A fixed minimal sensor span with a data-dependent final sign decision already attains the unconstrained optimum.",
+        "With a fixed positive expected budget, the leading coefficient reduces to a one-dimensional limiting testing problem involving sensor costs and a size-biased projected radius. Gaussian and singular spherical reference distributions can have identical unconstrained frontiers but different budget-dependent coefficients. The result concerns expected cost in the low-leakage limit, not a hard bound on the number of readings.",
+        "The paper presents analytic arguments with numerical illustrations, a nonspherical counterexample and explicit scope limitations. It is unrefereed, with AI assistance disclosed. Specialist review and definitive priority assessment remain outstanding."
+      ],
+      "sources": [
+        [
+          "Selective Fisher Information under Finite Measurement Access: Sharp Geometry and Resource Laws",
+          "https://doi.org/10.5281/zenodo.25274095"
+        ],
+        [
+          "Paper V — a distinct mutual-information criterion",
+          "https://doi.org/10.5281/zenodo.25264261"
+        ],
+        [
+          "Paper IV — adaptive information envelope",
+          "https://doi.org/10.5281/zenodo.25256391"
+        ]
+      ]
+    },
     {
       "slug": "sharp-adaptive-design-preprint",
       "date": "2026-12-15",
