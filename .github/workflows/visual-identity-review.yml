@@ -1,0 +1,29 @@
+name: Verify restrained visual identity
+on:
+  push:
+    branches: ['review/visual-identity']
+    paths: ['.github/workflows/visual-identity-review.yml','scripts/generate-social-preview.py','scripts/build.mjs']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate share card
+        run: |
+          python -m pip install pillow
+          python scripts/generate-social-preview.py
+      - name: Build and check
+        run: |
+          node scripts/build.mjs
+          node --test tests/*.test.mjs
+          node scripts/check.mjs
+      - name: Preserve generated public assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add social-preview-discovery-v3.png '*.html' sitemap.xml robots.txt
+          git commit -m 'Generate and verify visual identity assets'
+          git push origin HEAD:review/visual-identity
