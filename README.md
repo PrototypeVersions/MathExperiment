@@ -22,4 +22,6 @@ Build with `node scripts/build.mjs`; run `node --test tests/*.test.mjs` and `nod
 
 - Paper VI: https://doi.org/10.5281/zenodo.25274095
 
-All six remain unrefereed. No claim of solving a major conjecture or established priority. AI assistance is disclosed.
+- Paper VII: https://doi.org/10.5281/zenodo.25293925
+
+All seven remain unrefereed. No claim of solving a major conjecture or established priority. AI assistance is disclosed.

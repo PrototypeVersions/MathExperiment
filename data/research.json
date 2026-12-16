@@ -108,6 +108,22 @@
           "https://doi.org/10.5281/zenodo.25222193"
         ]
       ]
+    },
+    {
+      "slug": "causal-information",
+      "title": "Causal Discoverability",
+      "area": "Causal inference · Experimental design",
+      "status": "One preprint · unrefereed",
+      "question": "When do identifying interventions provide enough local information to distinguish causal mechanisms with useful precision?",
+      "summary": "Sharp information laws connecting intervention access, weak transmission and network geometry.",
+      "progress": "Paper VII studies fully observed linear Gaussian equilibrium models with known mechanism support and unrestricted disturbance covariance nuisance. It compares efficient Fisher information with mean-response information, derives sharp weak-coupling laws on paths and trees, and gives a subtree-packing algorithm for optimizing the decay exponent under a fixed intervention repertoire.",
+      "obstacle": "Human specialist review and priority assessment remain outstanding. Partial observation, unknown support, and globally optimizing the leading coefficient on heterogeneous trees are outside the established placement theorem.",
+      "sources": [
+        [
+          "Paper VII",
+          "https://doi.org/10.5281/zenodo.25293925"
+        ]
+      ]
     }
   ],
   "papers": [
@@ -265,9 +281,57 @@
         "Statistical decision theory",
         "Singular measures"
       ]
+    },
+    {
+      "slug": "causal-discoverability",
+      "number": "VII",
+      "title": "The Geometry of Causal Discoverability: Sharp Information Laws under Restricted Intervention Access",
+      "doi": "10.5281/zenodo.25293925",
+      "date": "2026-12-16",
+      "project": "causal-information",
+      "status": "Unrefereed preprint",
+      "area": "Causal inference · Statistical information",
+      "abstract": "We study the least informative mechanism direction of a fully observed linear Gaussian equilibrium system with known coefficient support and unrestricted disturbance covariance treated as nuisance. We prove a comparison between the efficient Fisher form and the information supplied by derivatives of experimental mean responses, with a multiplicative factor sharp uniformly over regime mixtures. For a bidirectional path with uniform weak coupling, we determine the exact leading weak-coupling information exponent and coefficient under restricted intervention access. At fixed coupling, intervention repertoires of order at least n/log n are necessary to maintain inverse-polynomial information on growing paths, although two endpoint sites suffice for identification. For heterogeneous bidirectional trees we determine the weak-coupling exponent through directed branch distances and the leading coefficient through a linear program. Optimization of the exponent over placements reduces to hitting connected subtrees, with a matching disjoint-packing certificate and a polynomial algorithm. These results separate population identifiability from quantitative local information under restricted experimental access.",
+      "summary": "Sharp information decay under restricted intervention access, exact path-spacing coefficients, and a tree branch-packing law.",
+      "formula": "I<sub>*</sub>(n,K,t) ∼ t<sup>2(g−1)</sup>/(r+1)",
+      "interpretation": "For a known bidirectional path with n vertices, at most K ≥ 2 globally designated single-node intervention sites, identity reference disturbance covariance and uniform coupling t, let g = ⌈(n−1)/(K−1)⌉ and r = n−1−(K−1)(g−1), with K ≤ n. The displayed optimum is the least covariance-adjusted Fisher eigenvalue in absolute coefficient coordinates as t tends to zero at fixed n,K. A separate fixed-t growing-path theorem gives an order n/log n site threshold for inverse-polynomial information. The heterogeneous tree result uses directed branch distances and a linear program for fixed-repertoire leading coefficients. These are local information laws, not sample-complexity or biological claims.",
+      "review": "Examine the shared covariance nuisance perturbation and sharp comparison, the uniform optimization over path repertoires and probabilities, and the heterogeneous tree branch factorization and packing reduction. Independent AI scrutiny of the underlying proof notes found no fatal gap; the exact typeset manuscript has not received separate independent review. Existing experimental-effects identifiability and subtree packing are established background. Human peer review, formal verification and definitive priority assessment remain outstanding.",
+      "source": "https://doi.org/10.5281/zenodo.25293925",
+      "msc": "62K05, 62B10 (suggested subject classification)",
+      "keywords": [
+        "Causal inference",
+        "Experimental design",
+        "Efficient Fisher information",
+        "Cyclic linear models",
+        "Intervention selection",
+        "Weak coupling",
+        "Tree graphs",
+        "Identifiability"
+      ]
     }
   ],
   "journal": [
+    {
+      "slug": "causal-discoverability-preprint",
+      "date": "2026-12-16",
+      "type": "Publication",
+      "status": "Unrefereed preprint",
+      "project": "causal-information",
+      "title": "The geometry of causal discoverability",
+      "summary": "Paper VII separates population identification from quantitative information under restricted experimental access.",
+      "formula": "I<sub>*</sub>(n,K,t) ∼ t<sup>2(g−1)</sup>/(r+1)",
+      "body": [
+        "The seventh preprint studies fully observed linear Gaussian equilibrium models with known support and unknown disturbance covariance. A sharp comparison bounds efficient mechanism Fisher information by the information in derivatives of intervention mean responses.",
+        "For a bidirectional path, the maximum gap between available intervention sites determines the optimal weak-coupling information exponent. At fixed path size the preprint also determines the leading coefficient. At fixed coupling on growing paths, the site repertoire required for inverse-polynomial information has order n/log n, despite endpoint interventions sufficing for population identification.",
+        "For heterogeneous trees, directed branch distances determine the exponent, a linear program gives the coefficient for a fixed repertoire, and a classical subtree-packing identity yields an efficient exponent-optimization algorithm. The results are specific to the stated local, known-support model; they do not establish global graph recovery or finite-sample estimation rates. The underlying proof notes received independent AI scrutiny; human specialist review and priority assessment remain outstanding."
+      ],
+      "sources": [
+        [
+          "Paper VII",
+          "https://doi.org/10.5281/zenodo.25293925"
+        ]
+      ]
+    },
     {
       "slug": "selective-fisher-preprint",
       "date": "2026-12-16",
@@ -542,12 +606,12 @@
     }
   ],
   "homepage": {
-    "featuredPaper": "selective-fisher-information",
-    "featureHeading": "What limits selective discovery?",
-    "featureNote": "In a finite noiseless sensor model with a spherical reference law, the smallest target-containing span governs the exact low-leakage frontier. Screening efficiency determines the leading expected-budget coefficient.",
+    "featuredPaper": "causal-discoverability",
+    "featureHeading": "When is an identifiable system discoverable?",
+    "featureNote": "On a known bidirectional path, two endpoint interventions suffice for identification. Maintaining inverse-polynomial local information as the path grows requires a much larger repertoire at fixed coupling.",
     "selectedPapers": [
+      "causal-discoverability",
       "selective-fisher-information",
-      "calibrated-affine-updates",
       "square-root-selberg-weight"
     ]
   }
