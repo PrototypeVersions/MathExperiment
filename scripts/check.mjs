@@ -11,6 +11,7 @@ function walk(dir){
  return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')?[]:e.isDirectory()?walk(resolve(dir,e.name)):e.name.endsWith('.html')?[resolve(dir,e.name)]:[]);
 }
 const errors=[];const pages=walk(root);
+if(!existsSync(resolve(root,'social-preview-discovery-v3.png')))errors.push('Missing social preview');
 const canonicalBase='https://prototypeversions.github.io/MathExperiment/';
 const expectedSitemap=new Set();
 for(const path of pages){
@@ -20,7 +21,7 @@ for(const path of pages){
  expectedSitemap.add(canonical);
  if(!html.includes('<link rel="canonical" href="'+canonical+'">'))errors.push(rel+': wrong canonical URL');
  if(!html.includes('<meta property="og:url" content="'+canonical+'">'))errors.push(rel+': wrong Open Graph URL');
- if(!html.includes('<meta property="og:image" content="'+canonicalBase+'social-preview-v2.png">')||!html.includes('<meta name="twitter:image" content="'+canonicalBase+'social-preview-v2.png">'))errors.push(rel+': wrong social preview URL');
+ if(!html.includes('<meta property="og:image" content="'+canonicalBase+'social-preview-discovery-v3.png">')||!html.includes('<meta name="twitter:image" content="'+canonicalBase+'social-preview-discovery-v3.png">'))errors.push(rel+': wrong social preview URL');
  if(/MathExperimentPublic|MathExperimentResearch|MathExperimentArchive|\/research-work\//.test(html))errors.push(rel+': obsolete or internal repository reference');
  for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   const target=m[1];

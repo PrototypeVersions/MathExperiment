@@ -2,7 +2,7 @@ name: Verify restrained visual identity
 on:
   push:
     branches: ['review/visual-identity']
-    paths: ['.github/workflows/visual-identity-review.yml','scripts/generate-social-preview.py','scripts/build.mjs']
+    paths: ['.github/workflows/visual-identity-review.yml','scripts/generate-social-preview.py','scripts/build.mjs','scripts/check.mjs']
 permissions:
   contents: write
 jobs:
