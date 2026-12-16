@@ -8,7 +8,7 @@ The published papers are linked in the website and through their Zenodo records.
 
 Official website: https://prototypeversions.github.io/MathExperiment/
 
-Build with `node scripts/build.mjs`; run `node --test tests/selberg.test.mjs` and `node scripts/check.mjs`. Generated HTML is committed. The canonical website address is permanent; preserve existing page slugs and regenerate the sitemap and sharing metadata with every build. No automatic public release from the research workspace.
+Build with `node scripts/build.mjs`; run `node --test tests/*.test.mjs` and `node scripts/check.mjs`. Generated HTML is committed. The canonical website address is permanent; preserve existing page slugs and regenerate the sitemap and sharing metadata with every build. No automatic public release from the research workspace.
 
 ## Published records
 
@@ -18,4 +18,6 @@ Build with `node scripts/build.mjs`; run `node --test tests/selberg.test.mjs` an
 
 - Paper IV: https://doi.org/10.5281/zenodo.25256391
 
-All four remain unrefereed. No claim of solving a major conjecture or established priority. AI assistance is disclosed.
+- Paper V: https://doi.org/10.5281/zenodo.25264261
+
+All five remain unrefereed. No claim of solving a major conjecture or established priority. AI assistance is disclosed.

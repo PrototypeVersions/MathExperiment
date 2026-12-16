@@ -6,15 +6,19 @@
       "slug": "adaptive-experiments",
       "title": "Adaptive Experiments and Information",
       "area": "Information theory · Experimental design",
-      "status": "One preprint · unrefereed",
+      "status": "Two preprints · unrefereed",
       "question": "How much additional information can observations reveal when earlier discoveries determine the next experiment?",
-      "summary": "Information-theoretic limits on feedback, source dimension and measurement precision.",
-      "progress": "The published preprint gives an exact supremum for the mutual-information advantage of adaptive over fixed linear Gaussian-noise experiments under a relative-entropy constraint on the source. It also derives finite-dimensional and two-stage precision bounds, and distinguishes fixed absolutely continuous sources from singular sources in the small-noise regime.",
-      "obstacle": "Independent specialist scrutiny and comparison with the literature remain important. The published results do not settle the full range of possible restrictions on experimental design, feedback and measurement resources.",
+      "summary": "Sharp information bounds on feedback, Gaussian design geometry, source dimension and measurement precision.",
+      "progress": "Paper IV derives an exact information envelope under a relative-entropy budget, with dimension and precision constraints. Paper V retains the Gaussian fractional design gap and proves sharp divergence coefficients: one for scalar targets and two for higher rank. A three-coordinate, three-setting, two-stage example approaches coefficient two with zero relaxation gap; a two-setting obstruction proves repertoire minimality under those conditions.",
+      "obstacle": "Human specialist scrutiny and definitive priority assessment remain outstanding. The exact two-setting coefficient, longer-horizon repertoire restrictions, and sharpness with fixed numerical measurement geometry remain open in Paper V.",
       "sources": [
         [
           "Paper IV — published preprint",
           "https://doi.org/10.5281/zenodo.25256391"
+        ],
+        [
+          "Paper V — published preprint",
+          "https://doi.org/10.5281/zenodo.25264261"
         ]
       ]
     },
@@ -206,9 +210,60 @@
         "Gaussian innovations",
         "Information dimension"
       ]
+    },
+    {
+      "slug": "sharp-adaptive-linear-design",
+      "number": "V",
+      "title": "Sharp Limits on the Information Advantage of Adaptive Linear Design",
+      "doi": "10.5281/zenodo.25264261",
+      "date": "2026-12-15",
+      "project": "adaptive-experiments",
+      "status": "Unrefereed preprint",
+      "area": "Information theory",
+      "abstract": "We compare finite sequential linear experiments with designs fixed in advance when observations have independent Gaussian noise and the source has finite relative entropy D from its moment-matched Gaussian. Let Γ be the difference between the optimal fractional and integer Gaussian-reference design values for a rank-q linear target. The adaptive information advantage is at most Γ + D for q = 1 and Γ + 2D for q ≥ 2. Both constants are sharp even when Γ = 0. For rank two the limiting coefficient two is approached with just three source coordinates, three measurement settings and two stages, as the source law and noise-normalized precision vary. Three settings are necessary at depth two when Γ = 0. The all-rank proof uses a matrix inequality and an exact decomposition of posterior relative entropy against a sequence of moment-matched Gaussian laws. An optimal remaining Gaussian entropy potential telescopes, charging covariance changes, mean changes and observed divergence separately. A stronger loss inequality gives necessary conditions for near saturation. The upper bounds also apply to fixed finite trees of legal experimental sequences.",
+      "summary": "Sharp divergence coefficients for adaptive information gain, a three-coordinate sharpness construction, and a two-setting obstruction.",
+      "formula": "Δ ≤ Γ + c<sub>q</sub>D; &nbsp; c<sub>1</sub> = 1, &nbsp; c<sub>q</sub> = 2 (q ≥ 2)",
+      "interpretation": "Δ compares the best adaptive policy with the best legal fixed design. D is the source divergence to its moment-matched Gaussian; Γ is the fractional-minus-integer Gaussian design gap. The coefficients are sharp in the small-D limit over varying experiments, even when Γ = 0. At two stages and zero relaxation gap, three settings are necessary and sufficient for approaching coefficient two. The example varies noise-normalized precision; no fixed-geometry equality is asserted.",
+      "review": "Check the one-step matrix inequality, the posterior divergence ledger, the scalar upper argument, the all-fixed-word comparisons, and the integral-continuation obstruction. Two independent AI review rounds informed the proof and a sign correction; this does not constitute human peer review, formal verification or definitive priority assessment.",
+      "source": "https://doi.org/10.5281/zenodo.25264261",
+      "msc": "94A17, 62K05",
+      "keywords": [
+        "Adaptive sensing",
+        "Experimental design",
+        "Mutual information",
+        "Relative entropy",
+        "Gaussian moment matching",
+        "Fractional design"
+      ]
     }
   ],
   "journal": [
+    {
+      "slug": "sharp-adaptive-design-preprint",
+      "date": "2026-12-15",
+      "type": "Publication",
+      "status": "Unrefereed preprint",
+      "project": "adaptive-experiments",
+      "title": "Paper V: sharp limits on adaptive linear design",
+      "summary": "Sharp coefficients of the source divergence, and a compact experiment exhibiting the geometric cost of fixed design.",
+      "formula": "Δ ≤ Γ + c<sub>q</sub>D; &nbsp; c<sub>1</sub> = 1, &nbsp; c<sub>q</sub> = 2 (q ≥ 2)",
+      "body": [
+        "The new preprint bounds the adaptive-minus-fixed information advantage by Γ + D for scalar linear targets and Γ + 2D for targets of rank at least two, where Γ is the Gaussian fractional design gap and D is the source's divergence from its matched Gaussian. Both coefficients are sharp even when Γ vanishes.",
+        "A two-stage experiment with three source coordinates and three settings approaches coefficient two as divergence decreases and the noise-normalized measurement matrices vary. In the common-menu two-stage model with zero relaxation gap, two settings cannot reach that limit. The paper also proves a stronger obstruction when a Gaussian-optimal fractional continuation is a legal fixed action.",
+        "The chronological argument compares true posterior moments with successive matched Gaussians and accounts for covariance changes, mean changes and observed divergence. This complements Paper IV's information envelope; no claim of joint sharpness of the two bounds is made.",
+        "The laboratory companion evaluates the published three-setting example through analytic information bounds. It is an illustration, not a simulation of the optimal policy or a proof. The manuscript is unrefereed, with AI assistance disclosed."
+      ],
+      "sources": [
+        [
+          "Sharp Limits on the Information Advantage of Adaptive Linear Design",
+          "https://doi.org/10.5281/zenodo.25264261"
+        ],
+        [
+          "Paper IV — The Information Advantage of Adaptive Linear Experiments",
+          "https://doi.org/10.5281/zenodo.25256391"
+        ]
+      ]
+    },
     {
       "slug": "adaptive-information-preprint",
       "date": "2026-12-15",
