@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-23",
   "author": "Blake A. Myers",
   "projects": [
     {
@@ -9,7 +9,7 @@
       "status": "Flagship research line · unrefereed",
       "question": "How much additional information can observations reveal when earlier discoveries determine the next experiment?",
       "summary": "Sharp information bounds on feedback, Gaussian design geometry, selective Fisher information and experimental resources.",
-      "progress": "The information-envelope and sharp adaptive-design preprints form the central pair. The current priority is to examine their assumptions and proofs together, compare them with established research on information-based complexity and sequential design, and obtain specialist criticism. The selective Fisher-information preprint concerns a distinct local criterion.",
+      "progress": "The information-envelope and sharp adaptive-design preprints form the central pair. The current priority is to examine their assumptions and proofs together, compare them with established research on information-based complexity and sequential design, and obtain specialist criticism. The selective Fisher-information preprint concerns a distinct local criterion. Paper VIII studies a separate finite-history extremum for adaptive linear queries with separated reports and bounded observation error.",
       "obstacle": "A deeper theorem-level comparison with existing literature and human specialist review are needed. Relations between different experimental access criteria must be proved, not inferred from analogy.",
       "sources": [
         [
@@ -23,6 +23,10 @@
         [
           "Paper VI — published preprint",
           "https://doi.org/10.5281/zenodo.25274095"
+        ],
+        [
+          "Paper VIII — published preprint",
+          "https://doi.org/10.5281/zenodo.25582006"
         ]
       ]
     },
@@ -311,9 +315,55 @@
         "Tree graphs",
         "Identifiability"
       ]
+    },
+    {
+      "slug": "sharp-universal-history-counts",
+      "number": "VIII",
+      "title": "Sharp Universal History Counts for Adaptive Linear Measurements: Separated Reports and Bounded Observation Error",
+      "doi": "10.5281/zenodo.25582006",
+      "date": "2026-12-23",
+      "project": "adaptive-experiments",
+      "status": "Unrefereed preprint",
+      "area": "Information theory · Adaptive measurements",
+      "abstract": "We characterize the maximum number of terminal histories of bounded-depth adaptive linear measurements with separated real reports and a total squared observation-error budget. The extremum reduces exactly to a packing problem on strings separated at their first differing coordinate; fixed orthogonal measurements attain the universal maximum when the input cloud is unrestricted. A classical online prediction estimate yields the reduction, and a scalar recurrence and explicit volume bounds quantify the extremum. An adversarial rounding application concerns binary subset counts. The exact integer history bound and binary leading constant overlap with results credited to Amano; no priority claim is made.",
+      "summary": "An exact universal characterization of adaptive measurement histories with separated reports and bounded observation error, including a matching construction and scalar recurrence.",
+      "formula": "N<sub>E</sub> ≤ F<sub>r</sub>((√L R + E)<sup>2</sup>/δ<sup>2</sup>)",
+      "interpretation": "For depth r, squared row-norm bound L, input-ball radius R, total error norm at most E and minimum report gap δ, the sharp universal count is a first-divergence packing extremum. Equality is over unrestricted finite input clouds and allowable error mechanisms, not every given measurement menu. Counting histories does not guarantee recovery.",
+      "review": "Check the tuned prediction estimate, first-divergence packing reduction, orthogonal converse, shifted-grid recurrence and adversarial rounding argument. AI assistance and review are disclosed in the manuscript; human peer review and exhaustive novelty verification are not claimed.",
+      "source": "https://doi.org/10.5281/zenodo.25582006",
+      "msc": "94A17, 68Q25 (subject classification)",
+      "keywords": [
+        "Adaptive linear measurements",
+        "Decision trees",
+        "Online prediction",
+        "Quantitative group testing",
+        "Bounded observation error",
+        "Combinatorial packing"
+      ]
     }
   ],
   "journal": [
+    {
+      "slug": "sharp-universal-history-counts-preprint",
+      "date": "2026-12-23",
+      "type": "Publication",
+      "status": "Unrefereed preprint",
+      "project": "adaptive-experiments",
+      "title": "Sharp universal counts of adaptive measurement histories",
+      "summary": "Paper VIII characterizes the universal number of terminal report histories under a total observation-error budget and a separation condition.",
+      "formula": "S = √L R + E",
+      "body": [
+        "The preprint reduces the maximum number of terminal histories to an exact packing problem on strings with a gap in the first differing coordinate. A classical online prediction estimate supplies the radius, and fixed orthogonal rows attain the universal extremum over unrestricted input clouds and admissible error mechanisms.",
+        "A scalar recurrence and explicit volume bounds quantify the count. An application gives a worst-channel exact recovery bound for binary subset counts with a sufficiently large total error budget. The result is not a recovery guarantee for noisy observations.",
+        "The manuscript credits overlapping exact integer-query results and classical prediction estimates, makes no priority claim, and discloses AI assistance. It remains unrefereed."
+      ],
+      "sources": [
+        [
+          "Paper VIII",
+          "https://doi.org/10.5281/zenodo.25582006"
+        ]
+      ]
+    },
     {
       "slug": "causal-discoverability-preprint",
       "date": "2026-12-16",
