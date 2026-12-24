@@ -19,8 +19,10 @@ for(const p of data.papers){
    if(v.version!=='v'+(i+1)||!/^\d{4}-\d{2}-\d{2}$/.test(v.date)||v.date<priorDate||Number.isNaN(Date.parse(v.date)))throw Error('Invalid version or date: '+p.slug);
    priorDate=v.date;
    const prefix='papers/'+p.slug+'/'+v.version+'/';
+   if(!v.pdf&&!v.html)throw Error('No readable version: '+p.slug);
+   if(v.html!==undefined&&(v.html!==prefix||!v.source||!existsSync(resolve(root,v.html,'index.html'))))throw Error('Invalid or missing HTML version: '+p.slug);
    for(const [kind,path] of [['pdf',v.pdf],['source',v.source]]){
-    if(kind==='source'&&path===undefined)continue;
+    if(path===undefined)continue;
     if(typeof path!=='string'||!path.startsWith(prefix)||!/^[A-Za-z0-9_-]+\.(pdf|tex|zip)$/.test(path.slice(prefix.length))||(kind==='pdf'&&!path.endsWith('.pdf'))||(kind==='source'&&!/\.(tex|zip)$/.test(path))||!existsSync(resolve(root,path))||!statSync(resolve(root,path)).isFile())throw Error('Invalid or missing version file: '+p.slug+' '+kind);
    }
   }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "author": "Blake A. Myers",
   "projects": [
     {
@@ -339,6 +339,40 @@
         "Quantitative group testing",
         "Bounded observation error",
         "Combinatorial packing"
+      ]
+    },
+    {
+      "slug": "fixed-prior-partition-tests",
+      "number": "IX",
+      "title": "Comparing Experiments by Fixed-Prior Partition Tests: Loss Rates and Rank Certificates",
+      "date": "2026-12-24",
+      "project": "adaptive-experiments",
+      "status": "Unrefereed working paper",
+      "area": "Mathematical statistics · Comparison of experiments",
+      "abstract": "For finite statistical experiments at a fixed prior, exact comparison on each partition separately need not imply full comparison. We bound the maximal hidden deficiency by a median approximation problem, obtain sharp-order rates for bounded-cell menus under a uniform prior with sufficiently many states, and derive an exact binary odd-state optimum with a tight even-state bracket. For arbitrary positive priors, we give exact replacement-rank thresholds and quantitative stability independent of state-space size, with sharp square-root dependence on the report count at fixed replacement rank.",
+      "summary": "Sharp-order loss rates and rank certificates for comparing statistical experiments through coarse questions at a fixed prior.",
+      "formula": "D<sub>n</sub><sup>*</sup> = 1/[n(n−1)] &nbsp; (odd n ≥ 3, binary reports, uniform prior)",
+      "interpretation": "Separate successful simulations for all proper partitions can conceal a nonzero full deficiency. For binary reports and a uniform prior, the stated odd-state loss is exact; for even n the paper gives explicit lower and upper bounds but does not settle exact optimality. The general results concern finite channel matrices and the original prior, not sample complexity or a universal theory of discovery.",
+      "review": "AI systems substantially contributed to mathematical investigation, proofs, computation, literature investigation, adversarial review and drafting. Focused AI review found no mathematical error in the reviewed version; some results were rechecked by the model that originally derived them. Independent human specialist verification and exhaustive originality assessment are not claimed. Scrutinize the supporting patch, binary repair flows and rank/stability certificates.",
+      "msc": "62B05, 62C05 (subject classification)",
+      "keywords": [
+        "Blackwell comparison",
+        "Statistical experiments",
+        "Le Cam deficiency",
+        "Marginal Bayesian sufficiency",
+        "Partition tests",
+        "Rank certification",
+        "Quantitative stability"
+      ],
+      "source": "https://prototypeversions.github.io/MathExperiment/papers/fixed-prior-partition-tests/v1/",
+      "versions": [
+        {
+          "version": "v1",
+          "date": "2026-12-24",
+          "html": "papers/fixed-prior-partition-tests/v1/",
+          "source": "papers/fixed-prior-partition-tests/v1/Comparing_Experiments_v1.tex",
+          "note": "Initial release. Full text and exact LaTeX source; PDF copy pending transfer."
+        }
       ]
     }
   ],

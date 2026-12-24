@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Comparing Experiments by Fixed-Prior Partition Tests: Loss Rates and Rank Certificates},pdfauthor={Blake A. Myers}}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small The Math Experiment}
+\fancyhead[R]{\small Working paper v1}
+\fancyfoot[C]{\thepage}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\title{Comparing Experiments by Fixed-Prior Partition Tests:\\ Loss Rates and Rank Certificates}
+\author{Blake A. Myers\\ \small The Math Experiment --- The Structure of Discovery}
+\date{24 December 2026\\ \small Working paper v1 --- unrefereed}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+
+Fix a prior on a finite state space and compare two statistical experiments on questions that are constant within cells of a partition. Exact comparison on each tested partition separately need not imply full comparison. Under a uniform prior on \(n\ge4(r-1)\) states and \(r\ge2\) reports in the experiment to be simulated, the maximal hidden deficiency for a partition menu is comparable, with constants depending only on \(r\), to a worst-case median approximation error in dimension \(r-1\). For \(n\ge4(r-1)\), all partitions into at most \(k\) cells give order \((n-k)k^{-1/(r-1)}/n\). For binary reports, a uniform prior, and every proper partition with \(n\ge3\) states, the exact maximal loss for odd \(n\) is \(1/[n(n-1)]\); explicit constructions attain this value for every even \(n\) as well, with an upper bound differing by relative order \(n^{-2}\). For arbitrary positive priors, rank below \(k\) of the replacing experiment suffices for exact certification by all partitions into at most \(k\) cells, and the threshold is sharp when \(k<n\). We give a dimension-dependent quantitative norming lemma and a robust deficiency certificate independent of the number of states, with sharp square-root growth in \(r\) at fixed replacement rank. All comparisons use the original fixed prior.
+
+\end{abstract}
+\section{Setup and context}
+
+Let \(A\in\mathbb R^{n\times s}\) and \(B\in\mathbb R^{n\times r}\) be row-stochastic channels on the same \(n\) states, with \(A\) the proposed replacement. Let \(p_i>0\), \(\sum_i p_i=1\), and \(X=\operatorname{diag}(p)A,\ Y=\operatorname{diag}(p)B\). All kernels \(K\) below are \(s\times r\) row-stochastic matrices. Write \(\|\cdot\|_e\) for the entrywise \(\ell^1\) norm (also the usual vector \(\ell^1\) norm). Define
+\[
+D=\frac12\min_K\|Y-XK\|_e,\qquad
+D_Q=\frac12\min_K\|Q^\top(Y-XK)\|_e.
+\]
+A question \(Q\) is a row-stochastic channel from state to a hidden label, drawn independently of the experimental report conditional on the state. The decision maker knows \(Q\), not its realized label, before selecting a decision rule. A partition \(P\) is identified with its indicator matrix; we write \(D_P\). Let \(\epsilon_k=\max_{P:\,|P|\le k}D_P\), where the maximum ranges over all partitions into at most \(k\) nonempty cells, for \(1\le k\le n\). For \(k>n\) use \(\epsilon_n=D\).
+
+The standard comparison of experiments is due to Blackwell [1]; the deficiency framework and approximate randomization criterion originate with Le Cam [7], and restricted decision comparisons are developed by Torgersen [2,3]. Goel and DeGroot [6, p. 1075, equation (5.1) and the following definition] introduce marginal Bayesian sufficiency with respect to a fixed prior for decision problems involving only a parameter of interest. Our single-partition comparison at zero deficiency is its finite form: take the partition cell as the parameter of interest and the original state within the cell as the nuisance parameter, integrating it with the conditional weights of the fixed prior. Thus neither this individual comparison nor its reduction to an averaged experiment is claimed as a new concept. Rauh et al. [4, \S{}3, Proposition 1] show that one channel can strictly dominate another for questions about a deterministic coarsening of the state at a fixed joint distribution, while failing to dominate it on the full state. We consider simultaneous tests over whole families of coarse questions, with a different simulator allowed for each, retaining the original fixed prior in every aggregation. This is not the restriction to a fixed number of decision actions in [1,2]. It is not comparison under all reweightings inside every cell, as in Chen's weighted-dichotomy characterization [5, Proposition 4], and it does not require reproducing a realized old report. In a partition test the induced distribution inside each cell is fixed by the original prior. The same simulator must work on all cells of that one partition, but may depend on the partition. The full comparison asks for one simulator on the original states. We do not claim that the general coarse-graining reversal or the deficiency criterion is new.
+
+\textbf{Decision identity.} This is the finite fixed-prior randomization criterion (cf. Le Cam [7]), applied to the induced experiment on the question labels. We give the argument for completeness. \(D_Q\) is the maximum, over finite action sets and rewards in \([0,1]\) depending on the hidden label and action, of the old optimum minus the replacement optimum. Simulation proves the upper bound by contraction. Conversely, since the residual has zero row sums, the half entrywise norm equals its maximum pairing with a matrix \(W\) of entries in \([0,1]\). Finite minimax gives
+\[
+D_Q=\max_{0\le W\le1}\min_K\langle QW,Y-XK\rangle .
+\]
+Use \(r\) actions indexed by old reports, with reward matrix \(W\). The old identity decision achieves the first term; the new optimum is the maximum over \(K\) of the second term. This supplies the opposite bound. The same argument for \(Q=I\) gives the full-state value identity.
+
+Example: with three equally likely states, let the old binary report have probability of one \(b=(1/4,1/2,3/4)\). The replacement distinguishes the middle state from the other two, so it simulates vectors of the form \((x,y,x)\). For merges \(12,13,23\), choose \((x,y)=(3/4,0),(1/2,1/2),(1/4,1)\) respectively. These match the cell sums, hence every proper partition passes, whereas \(D=1/6\). A decision rewarded only for choosing left at the first state and right at the third has old value \(1/2\) and replacement value \(1/3\). The middle-versus-outer classification strictly improves (from \(2/3\) to one). Separate guarantees do not ensure that one action can meet them jointly.
+
+\section{Quantitative loss for arbitrary deterministic menus (uniform prior)}
+
+Put \(d=r-1\). For a nonempty family \(\mathcal F\) of partitions define
+\[
+L_P(C)=\frac1n\min_{Z\ {\rm cellwise\ constant}}\|C-Z\|_e,\quad
+\rho_d(\mathcal F)=\max_{C\in[-1,1]^{n\times d}}\min_{P\in\mathcal F}L_P(C).
+\]
+The columns of the best fit are cellwise medians. Denote by \(\Delta_r(\mathcal F)\) the supremum of \(D\) over all finite \(A,B\) with \(r\) old reports and \(D_P=0\) for all \(P\in\mathcal F\).
+
+\textbf{Theorem 1.} For \(n\ge4d\),
+\[
+ c_d\rho_d(\mathcal F)\le\Delta_r(\mathcal F)\le\rho_d(\mathcal F)
+\]
+for a constant \(c_d>0\) depending only on \(d\). The lower construction uses at most \(n+d^2\) replacement signals. The upper bound holds for all \(n\); when \(D_P\le\varepsilon\) for every tested partition it becomes \(D\le\rho_d+\varepsilon\).
+
+\textbf{Upper bound.} In the full dual choose a maximizing \(W\) and subtract its action-0 column from every action, obtaining \(C\in[-1,1]^{n\times d}\). Omit residual column 0, which is determined by the row sums. Choose \(P\) minimizing \(L_P(C)\), and a simulator minimizing \(D_P\). The cellwise fit pairs to zero with the residual if \(D_P=0\). Pairing the unfitted part costs at most \(nL_P(C)\) in unweighted notation, since residual entries are at most one in magnitude. For the approximate case use lower medians consistently on all reward differences, including column 0 equal to zero. Since every pair of coordinates of a row differs by at most one, monotonicity and translation of medians preserve this constraint. Subtract the smallest fitted coordinate on each cell to obtain fitted rewards in \([0,1]\), without changing the pairing. The fitted contribution is then at most \(n\varepsilon\). Divide by \(n\).
+
+\textbf{Conditioned witness.} There is a centered \(C\) with entries bounded by one, \(G=C^\top C\succeq\gamma_d n I\) and \(\min_P L_P(C)\ge b_d\rho_d\) for positive constants depending only on \(d\). To see this, choose a maximizing array \(C_*\), form \(T\) from \(\lfloor n/(2d)\rfloor\) copies of each of \(\pm e_j\) and pad with zeros. With \(\delta=1/(8d)\), take \(C=(T+\delta(C_*-\mathbf1\overline C_*))/2\). Its entries are bounded by one and its smallest singular value is at least \((\sqrt{n/(2d)}-\delta\sqrt{nd})/2\). For rows with equal \(T\), their \(\ell^1\) distance scales by \(\delta/2\); for different \(T\) it is at least \((1-2d\delta)/2\), while the old distance is at most \(2d\). Thus every pair distance is at least \(\delta/2\) of its old value. In each cell of size \(m\), the ordered-pair distance sum divided by \(m\) lies between the minimal one-center sum and twice that sum (random data-row center; triangle inequality). Hence \(b_d=\delta/4\) suffices.
+
+\textbf{Supporting patch lemma.} For any centered \(C\) as above, construct \(A\) and a garbling \(B_0=AK_0\), with \(B_0\) bounded below by \(1/(4r)\) entrywise, such that
+\[
+\langle C,(AK)'\rangle\le\langle C,B_0'\rangle
+\]
+for every \(K\); moreover every \(B_0'+H\) with \(\langle C,H\rangle=0,\ \|H\|_{\max}\le a_d\) is a garbling with column 0 restored, for some \(a_d>0\) independent of \(n\). Here the prime means omit column 0.
+
+Indeed let \(P_C=CG^{-1}C^\top,\ J=\mathbf1\mathbf1^\top/n,\ L=d/\gamma_d+1,\ \alpha=1/[4(1+L)]\). Use the \(n\) columns of \(M=\alpha(I-P_C+LJ)\) as neutral signals. They are nonnegative because \(|(P_C)_{ij}|\le d/(\gamma_d n)\); their row mass is \(1/4\), and \(C^\top M=0\). Initially choose uniform actions at each. An arbitrary signal \(u\ge0\) has action scores \(0,C^\top u\) and a mixture of its maximizing actions is optimal for the supporting functional. Add \(d^2-1\) signals indexed by pairs
+\[
+(g,v)=(-e_j,e_a)\ (j\ne a),\qquad
+(g,v)=(e_j+e_d,e_j-e_d)\ (j<d).
+\]
+The first type permits transferring mass between actions 0 and \(a\); the second between \(j\) and \(d\). In each case both named actions maximize the scores \(0,g\). The matrices \(gv^\top\) form a basis for trace-zero \(d\times d\) matrices: the first group supplies off-diagonals, the second the independent diagonal differences modulo off-diagonals. For \(d=1\) this list is empty. Put \(H_0=1+2d/\gamma_d,\ \beta=1/(8H_0 d^2)\); the signal for a pair is
+\[
+u_g=\beta(H_0\mathbf1+nCG^{-1}g).
+\]
+It is nonnegative, bounded by \(2\beta H_0\) entrywise, and \(C^\top u_g=\beta n g\). The total added row mass is at most \(1/4\). Initially split each named maximizing pair equally. Add a last signal of remaining row mass, using any maximizing action on it. Thus \(A\) is a channel with at most \(n+d^2\) signals, \(K_0\) maximizes the functional, and neutral signals give the asserted positive floor.
+
+For a tangent perturbation \(H\), expand \(C^\top H/(\beta n)\), which is trace-zero, as \(\sum t_{g,v}gv^\top\). The coefficients are bounded by a constant depending only on \(d,\gamma_d\) times \(\|H\|_{\max}\): the entries before expansion are bounded by \(\|H\|_{\max}/\beta\), and the basis is fixed. Transfer probabilities \(t_{g,v}v\) on the corresponding signals; the named action probabilities stay nonnegative if \(|t_{g,v}|\le1/2\). Subtract these effects to get \(Z=H-\sum t_{g,v}u_gv^\top\). Then \(C^\top Z=0\) and \(\|Z\|_{\max}\) is bounded by a constant times \(\|H\|_{\max}\). On neutral signals add \(U=\alpha^{-1}(I-LJ/(1+L))Z\) to the nonzero action probabilities and compensate action 0. Since \(P_CZ=0\) and \(P_CJ=0\), \(MU=Z\). Its entries have magnitude at most \(2\|Z\|_{\max}/\alpha\). Choose \(a_d>0\) small enough that all transfers are valid and \(d\|U\|_{\max}\le1/r\). This proves the patch lemma.
+
+\textbf{Lower bound.} For each \(P\), the median construction gives \(V_P\) with \(P^\top V_P=0,\ \|V_P\|_{\max}\le1\), and \(\langle C,V_P\rangle=n L_P(C)\): use signs above and below medians and compensate at ties. Let \(\ell=\min_P L_P(C)>0,\ E=(\ell/d)\operatorname{sgn}C,\ z=\langle C,E\rangle/n\). Since \(\ell\le d\), \(\|E\|_{\max}\le1\) and \(\gamma_d\ell\le z\le\ell\); use \(\sum |C_{ia}|\ge\operatorname{tr}G\). Choose \(t=\min(a_d/2,1/(8rd))\), and set \(B'=B_0'+tE\), restoring column 0 by row sums. This is a valid channel. For each \(P\) the patch lemma realizes
+\[
+B_0'+t(E-zV_P/L_P(C)).
+\]
+Its difference from \(B'\) vanishes under \(P^\top\), so all tests pass. Yet the reward differences \(C/2\), realized by action 0 reward \(1/2\) and remaining rewards \((1+C_{ia})/2\), witness full deficiency at least \(tz/2\). This proves the lower bound. If \(\ell=0\) the required lower inequality is vacuous.
+
+\textbf{Corollary.} For the menu of all partitions into at most \(k\) cells, \(1\le k\le n,\ n\ge4d\),
+\[
+\Delta_r\asymp_d \frac{n-k}{n}\,k^{-1/d}.
+\]
+For the upper bound divide the cube into \(\lfloor k^{1/d}\rfloor^d\) congruent subcubes; group by occupancy then split cells to make exactly \(k\) groups. One data-row representative per group leaves \(n-k\) distances of order at most \(k^{-1/d}\). For the lower bound with \(k\ge n/2\), take \(n\) distinct sites of a regular grid of side count \(\lceil n^{1/d}\rceil\), separated by at least \(n^{-1/d}\) (for \(n\ge2\)). Each center covers at most one site within one third of this spacing. At least \(n-k\) sites are missed. For \(k<n/2\), use \(2k\) similarly spaced grid sites, each repeated \(\lfloor n/(2k)\rfloor\) times, filling the remaining rows arbitrarily. At most \(k\) separated sites can have any copy within one third of the separation of any of the \(k\) centers. All copies of at least \(k\) sites are therefore missed, costing at least \(k\lfloor n/(2k)\rfloor\ge n/4\) rows a distance of order \(k^{-1/d}\), even if copies of a site are assigned to different cells. These estimates bound \(\rho_d\) as required.
+
+\section{Binary experiments: exact odd-state optimum and tight even-state bounds}
+
+Let \(D_n^*\) denote the largest possible hidden full deficiency (supremum over all finite replacement alphabets) for a uniform prior on \(n\ge3\) states, binary old report, and all proper partitions tested exactly.
+
+\textbf{Theorem.} For odd \(n\), \(D_n^*=1/[n(n-1)]\). For even \(n\),
+\[
+\frac1{n(n-1)}\le D_n^*\le
+\frac{2}{n(n-1+\sqrt{n(n-2)})}.
+\]
+Consequently \(D_n^*=n^{-2}+n^{-3}+O(n^{-4})\) along both parities. The lower bound is attained by explicit rational channels for every \(n\ge3\); we do not establish exact optimality for even \(n\).
+
+\subsection{Upper bounds}
+
+With a binary old report, let \(b_i\) be its probability of report one. All simulated probabilities are \(x=Au\), \(u\in[0,1]^s\). The full deficiency is \(n^{-1}\min_u\|b-Au\|_1\). The dual gives a vector \(c\in[-1,1]^n\) such that \(nD=\min_u c^\top(b-Au)\). Relabel states so \(c_1\le\cdots\le c_n\). If \(D>0\), for each adjacent pair the successful pair-merge test provides \(x=b+t_i(e_i-e_{i+1})\), where \(e_i\) are coordinate vectors. The dual inequality gives \(nD\le t_i(c_{i+1}-c_i)\), implying positive \(t_i\) and strictly positive gaps. As \(x\) is a probability vector, \(t_i\le m_i=\min(1-b_i,b_{i+1})\). Thus
+\[
+nD\sum_{i=1}^{n-1}m_i^{-1}\le2,\qquad
+m_i+m_{i+1}\le1.
+\]
+For odd \(n\), group the \(n-1\) terms into successive disjoint pairs. Each pair of reciprocal terms is at least four by the arithmetic-harmonic mean inequality, giving the desired bound.
+
+For even \(n\), set \(N=n-1=2l+1\). The minimum of \(\sum_{i=1}^N m_i^{-1}\) over positive \(m_i\) with adjacent sums at most one is \(N+\sqrt{N^2-1}\). To verify this, set \(\xi=\sqrt{l+1}/(\sqrt{l+1}+\sqrt l)\), \(\zeta=1-\xi\) and use \(m_i=\xi\) for odd \(i\) and \(\zeta\) for even \(i\). For the constraints \(m_i+m_{i+1}\le1\) take multipliers
+\[
+\mu_{2j}=j(\zeta^{-2}-\xi^{-2}),\quad
+\mu_{2j-1}=j\xi^{-2}-(j-1)\zeta^{-2}\quad(1\le j\le l),
+\]
+and put \(\mu_0=\mu_N=0\). They are nonnegative since \(\zeta^{-2}/\xi^{-2}=(l+1)/l\), and satisfy \(\mu_{i-1}+\mu_i=m_i^{-2}\), including the final endpoint. All constraints are tight. Convexity of reciprocal functions therefore proves global optimality by the supporting tangent inequalities. The value is \((l+1)/\xi+l/\zeta=(\sqrt{l+1}+\sqrt l)^2\), as asserted.
+
+\subsection{Common construction mechanism}
+
+In increasing order of a signed state coordinate \(w\), use negative states \(-a_i\) and positive states \(a_i\), \(i=1,\dots,m\), with \(0<a_1<\cdots<a_m=a\); include a zero state only in the odd case. Let \(H\) be a symmetric nonnegative \(m\times m\) matrix with row sums \(a_i\). Each positive entry \(H_{ij}\) defines one replacement report whose column has entries \(H_{ij}/a_i\) at state \(-a_i\) and \(H_{ij}/a_j\) at \(+a_j\), and zero elsewhere. Give the zero state, when present, its own report with probability one. This is row-stochastic; symmetry ensures the positive-state row sums, and every column is orthogonal to \(w\).
+
+Set the old bit vector
+\[
+b=\tfrac12\mathbf1+\frac{\lambda}{2a}(e_{+a}-e_{-a}).
+\]
+The constant simulator \(1/2\) gives deficiency at most \(\lambda/(na)\). Since \(w^\top b=\lambda\), \(w^\top Au=0\) and \(\|w\|_\infty=a\), H\"{o}lder gives equality. We choose \(\lambda=1/2,\ a=m\) for odd \(n=2m+1\), and \(\lambda=1,\ a=2m-1\) for even \(n=2m\); both yield \(D=1/[n(n-1)]\).
+
+It remains to show that all proper partitions pass. It suffices to realize each adjacent repair \(x=b+(e_i-e_{i+1})/2\) in the increasing state order. For any \(i<j\) their average over adjacent pairs from \(i\) to \(j-1\) is \(b+(e_i-e_j)/(2(j-i))\); this agrees with \(b\) after the merge of \(i,j\). Every proper partition merges some such pair, and a matching pair-merge simulator also matches that coarser partition.
+
+For a target \(x\), put \(y=x-\tfrac12\mathbf1\). A signed matrix \(F\) satisfying
+\[
+|F_{ij}|\le H_{ij},\qquad
+\sum_j F_{ij}=2a_i y_{-a_i},\qquad
+\sum_i F_{ij}=2a_j y_{+a_j}
+\]
+gives the simulator by choosing bit probability \((1+F_{ij}/H_{ij})/2\) on positive-capacity reports. Zero capacities are omitted; the zero-state report uses bit probability \(x_0\) if present. At \(b\), the signed row and column totals are zero except row \(m\) has \(-\lambda\) and column \(m\) has \(+\lambda\). A negative-side adjacent repair adds \(a_{p+1}\) to row \(p+1\) and subtracts \(a_p\) from row \(p\) for the pair \((-a_{p+1},-a_p)\); if \(p=0\) the latter state is zero and its repaired bit is zero. Positive-side repairs follow by reflecting states and transposing and negating \(F\), using symmetry of \(H\) and the antisymmetry of \(b-\mathbf1/2\).
+
+\subsection{Odd-state capacities}
+
+Take \(a_i=i\), \(T=\sum_i a_i=m(m+1)/2\), \(H_{ij}=ij/T\) and \(\lambda=1/2\). Use \(p=0,\ldots,m-1\). All entries not specified below are zero.
+
+If \(p+1<m\), set row \(p\) to \(-H_p\) when \(p\ge1\) and row \(p+1\) to \(H_{p+1}\). Write \(H_0=0\). Set row \(m\) to \(\lambda e_m^\top+H_p-H_{p+1}\). Its sum is \(\lambda-1=-\lambda\), and column totals follow from cancellation. In columns \(j<m\) its magnitude is \(j/T\le H_{mj}\); in column \(m\) its value is \(1/2-m/T\), within the capacity \(m^2/T\). All other rows are saturated or zero. The zero state, if involved, takes bit zero as above.
+
+For \(p=m-1\) and \(m\ge2\), set row \(m-1\) to \(-H_{m-1}\), and define
+\[
+G=\max(0,\lambda+H_{m-1,m}-H_{mm}),\quad
+U=\sum_{i=1}^{m-2}i,\quad V=\sum_{j=1}^{m-1}j .
+\]
+Use \(F_{mm}=\lambda+H_{m-1,m}-G\) and \(F_{mj}=H_{m-1,j}+Gj/V\) for \(j<m\). If \(G>0\) set \(F_{im}=Gi/U,\ F_{ij}=-Gij/(UV)\) for \(i\le m-2,\ j<m\). If \(G=0\) these additional entries are zero (no division by zero). Column totals are zero except column \(m\), whose sum is \(\lambda\); extra rows sum to zero. Thus row \(m\) sums to \(\lambda+m-1=m-\lambda\), as required. For the capacity bounds note \(G=\max(0,(m-3)/(2(m+1)))\le V/T=(m-1)/(m+1)\); hence \(G/V\le1/T\) and the increment on row \(m\) fits its slack. When \(G>0\), \(m\ge4\), \(U\ge1\), and \(G/U\le m/T\) (substitute \(U=(m-2)(m-1)/2\)). These bounds also ensure \(|F_{ij}|\le H_{ij}\) in the extra rows. The formula for \(F_{mm}\) makes it nonnegative and at most \(H_{mm}\). For \(m=1\), take \(F_{11}=1/2\), with zero-state bit zero; reflection gives the other adjacent repair. This proves the lower bound for every odd \(n\).
+
+\subsection{Even-state capacities}
+
+Take \(a_i=2i-1,\ T=m^2,\ \lambda=1,\ m\ge2\). Begin with \(H_{ij}=a_i a_j/T\), subtract \(1/T\) at \((1,1),(m,m)\) and add \(1/T\) at \((1,m),(m,1)\). All entries are nonnegative, symmetry and row sums are unchanged, and \(H_{11}=0\). There are \(m^2-1\) signals. The following signed flows realize every adjacent repair.
+
+For \(1\le p<p+1<m\), set row \(p\) to \(-H_p\), row \(p+1\) to \(H_{p+1}\), and row \(m\) to \(e_m^\top+H_p-H_{p+1}\), all other rows zero. The latter row sums to \(1+a_p-a_{p+1}=-1\), and column totals follow by cancellation. For \(j<m\), \(|H_{pj}-H_{p+1,j}|\le3a_j/T\le H_{mj}\), since \(a\ge5\). At column \(m\) the entry is \(1-2a/T+\mathbf1_{\{p=1\}}/T\), with magnitude at most one, since \(2a/T\le2\). The capacity there is \(4-4/m\ge2\).
+
+For \(p=m-1\) and \(m=2\), use
+\[
+H=\begin{pmatrix}0&1\\1&2\end{pmatrix},\qquad
+F=\begin{pmatrix}0&-1\\0&2\end{pmatrix}.
+\]
+The row totals are \((-1,2)\) and column totals \((0,1)\).
+For \(m\ge3\), set row \(m-1\) to \(-H_{m-1}\), \(F_{mm}=H_{mm}\) and put
+\[
+G=1+H_{m-1,m}-H_{mm}=(m-1)(m-3)/T,\qquad
+V=\sum_{j=2}^{m-1}a_j=m^2-2m.
+\]
+Take \(F_{m1}=H_{m-1,1}\) and \(F_{mj}=H_{m-1,j}+Ga_j/V\) for \(2\le j<m\). For \(2\le i\le m-2\), take \(F_{im}=a_i/T,\ F_{ij}=-a_i a_j/(TV)\) for \(2\le j<m\), and \(F_{i1}=0\). All other entries vanish. Since \(\sum_{i=2}^{m-2}a_i=GT\), the extra rows have zero totals, cancel the increments in columns \(2,\ldots,m-1\), and give the required total one in column \(m\). Thus row \(m\) sums to \(a-1\). The formulas also cover \(m=3\) (empty extra-row set and \(G=0\)). The constraints follow from \(0\le G/V\le1/T\), \(V\ge1\), the row-\(m\) slack \(2a_j/T\) for \(2\le j<m\), and the favorable increment in column 1. The remaining entries are saturated or bounded by their product capacities.
+
+Finally for the central pair \((-a_1,+a_1)\), set \(F_{1j}=H_{1j}, F_{j1}=-H_{j1}\) for \(2\le j\le m\). Also set \(F_{im}=H_{i1},F_{mi}=-H_{i1}\) for \(2\le i<m\), all remaining entries zero. This antisymmetric matrix has row totals \(1,0,\ldots,0,-1\) and opposite column totals. The capacities hold since \(H_{im}=a_i a/T\ge H_{i1}\) for intermediate rows. The vanishing central capacity \(H_{11}\) allows the opposite first-row and first-column saturations to coexist. Reflection gives all positive-side repairs as before. This completes the construction.
+
+The odd upper and both lower bounds are analytic. The even upper differs from the lower by the factor \(2(n-1)/(n-1+\sqrt{n(n-2)})=1+O(n^{-2})\). Whether the lower value is the exact optimum for even \(n\) remains open.
+
+\section{Rank certification and stability (arbitrary positive prior)}
+
+\textbf{Norming-partition lemma.} If \(E\subset\mathbb R^n\) has dimension \(g\) and contains a strictly positive vector \(p\), there is a partition into \(g\) cells with
+\[
+\|u\|_1\le(2g-1)\|P^\top u\|_1\qquad(u\in E).
+\]
+For \(g=1\) this follows from positivity. For general \(g\), take a basis of \(E\). For each cell let its summed coordinate evaluation be a row \(a_j\) in basis coordinates. Choose a partition maximizing the absolute determinant of these \(g\) rows. A nonzero determinant is possible: the total-sum functional is nonzero on \(E\); extend it to a dual basis by \(g-1\) individual coordinate functionals, use these singleton cells and the remaining cell. Thus the maximizing rows form a basis.
+
+If \(S\) is a subset of cell \(j\), write its evaluation sum as \(\sum_l z_l a_l\). Moving \(S\) from \(j\) to \(l\ne j\) multiplies the determinant by \(1-z_j+z_l\) (expand the two changed rows; the bilinear term is zero). An empty cell yields determinant zero and causes no exception. Maximality implies \(0\le z_j-z_l\le2\). Apply the same inequality to the complement of \(S\) in cell \(j\), whose coefficients are \(e_j-z\), obtaining \(0\le z_j-z_l\le1\). Evaluate at \(p\) and let \(p_j>0\) be the mass of cell \(j\). As \(\sum_l p_l z_l=p(S)\in[0,p_j]\), it follows that \(0\le z_j\le1\) and \(-1\le z_l\le1\) for other \(l\); here \(p\) may first be normalized to total mass one. Indeed \(z_j=p(S)+\sum_{l\ne j}p_l(z_j-z_l)\in[0,1]\). For an arbitrary subset of all states, sum these coefficients across the cells: each coordinate belongs to \([-(g-1),g]\). The corresponding sign functional, twice the subset sum minus the total sum, therefore has every coefficient bounded by \(2g-1\) in absolute value. Taking the maximum over signs proves the lemma.
+
+\textbf{Theorem 2 (exact threshold).} Let \(h=\operatorname{rank}A\). If \(h<k\) and \(\epsilon_k=0\), then \(D=0\). Also if \(h\le k\), \(\operatorname{col}B\subseteq\operatorname{col}A\) and \(\epsilon_k=0\), then \(D=0\). For every \(k<n\) and every \(r\ge2\) there exist strictly positive channels with exactly \(k\) replacement signals, rank \(k\), and \(\epsilon_k=0<D\) (uniform prior suffices). Thus the minimum replacement alphabet for a counterexample is \(k\), and all proper partitions require at least \(n-1\) replacement signals.
+
+Proof of the upper assertions: \(U=\operatorname{col}X\) contains \(p\). If \(h<k\), for any column \(b\) of \(Y\) apply the lemma to \(U+\operatorname{span}\{b\}\) of dimension at most \(h+1\le k\); a successful coarse simulator has \(b-Xu\) in that subspace with aggregate zero, hence \(b\in U\). Under the second hypothesis, \(\operatorname{col}B\subseteq\operatorname{col}A\) already implies \(\operatorname{col}Y\subseteq U\). In either case \(h\le k\), so one partition injective on \(U\) gives a common exact kernel.
+
+For sharpness take \(k+1\) active states and a nonzero centered vector \(w_i=i-k/2\), \(i=0,\ldots,k\). Write \(U=w^\perp\), choose a matrix \(E\) of \(k-1\) basis columns for \(U\cap\mathbf1^\perp\), and let
+\[
+A=\mathbf1\mathbf1_k^\top/k+\delta[E\mid-E\mathbf1_{k-1}]
+\]
+with \(\delta>0\) sufficiently small. For \(k=1\) use a constant column. Entries are strictly positive, rows sum to one, columns span \(U\). The old bit probabilities \(b=\mathbf1/2+\eta w\) lie outside \(U\). For each active pair \(i,j\), the repair
+\[
+x_{ij}=b-\eta\|w\|_2^2(e_i-e_j)/(w_i-w_j)
+\]
+belongs to \(U\) and tends to \(A\mathbf1_k/2\) as \(\eta\to0\). For each pair let \(z_{ij}\) be the unique solution \(Az_{ij}=w-\|w\|_2^2(e_i-e_j)/(w_i-w_j)\) on the active rows. This exists because the right side lies in \(U=\operatorname{col}A\), and the solution is unique by full column rank. Choose
+\[
+\eta=\frac1{4\max(1,\|w\|_\infty,\max_{i<j}\|z_{ij}\|_\infty)}.
+\]
+Then every repaired vector equals \(A(\mathbf1_k/2+\eta z_{ij})\) with a valid bit kernel, and all entries of \(b\) lie in \([1/4,3/4]\). Additional states have the mean active row of \(A\) and old bit probability \(1/2\). Every repair preserves this mean. Any partition with at most \(k\) cells merges an active pair, so choose its repair. No global simulation is possible by \(w^\top b\ne0\). Split old report one independently into \(r-1\) subreports if \(r>2\); merging them would recover the impossible binary simulation.
+
+\textbf{Theorem 3 (robust rank certificate).} For \(h=\operatorname{rank}A,\ r\ge2\), write \(\epsilon=\epsilon_{\min(h+1,n)}\). Then
+\[
+D\le\left[(2h-1)+h(2h+1)\min\{r,2\sqrt{3r}\}\right]\epsilon.
+\]
+The linear-in-\(r\) version requires only \(r+1\) suitable partitions chosen using the two channels and prior. If the joint column span \(\operatorname{col}[X,Y]\) has dimension \(g\), one partition of \(g\) cells suffices for \(D\le(2g-1)D_P\). The constants do not depend on \(n\) or a minimum positive singular value. No algorithmic efficiency of finding the partitions is asserted.
+
+Proof. Choose a norming partition \(P_0\) on \(U=\operatorname{col}X\) and let \(\Pi=(P_0^\top|_U)^{-1}P_0^\top\), a projection onto \(U\) with \(\|\Pi\|_{1\to1}\le 2h-1\). This is a linear projection, not necessarily a stochastic map. For any sign vector \(v\in\{\pm1\}^r\), choose a norming partition on \(U+\operatorname{span}\{Yv\}\) and a simulator for it with coarse deficiency at most \(\epsilon\). Then \(\|(Y-XK)v\|_1\le2(2h+1)\epsilon\). Projecting away \(U\) gives
+\[
+\|(I-\Pi)Yv\|_1\le4h(2h+1)\epsilon .
+\]
+With \(R=(I-\Pi)Y\), independent uniform signs give
+\(\mathbb E\|Rv\|_1\ge\|R\|_e/\sqrt{3r}\). Indeed for a scalar Rademacher sum the fourth moment is at most three times the squared second moment, and H\"{o}lder interpolation gives \(\mathbb E|S|\ge\sqrt{\mathbb E S^2}/\sqrt3\); apply Cauchy--Schwarz to each row. Thus \(\|R\|_e\le4h(2h+1)\sqrt{3r}\epsilon\). Alternatively use a norming partition on \(U+\operatorname{span}\{Y_a\}\) for each column \(a\). Because the aggregated residual has row sums zero, its single column has one-norm at most \(\epsilon\), not \(2\epsilon\). Hence \(\|(I-\Pi)Y_a\|_1\le2h(2h+1)\epsilon\); summation gives the linear bound. Finally choose \(K_0\) minimizing deficiency for \(P_0\). Since \(P_0^\top\Pi Y=P_0^\top Y\),
+\[
+\|\Pi Y-XK_0\|_e\le(2h-1)\|P_0^\top(Y-XK_0)\|_e
+\le2(2h-1)\epsilon.
+\]
+Add the two error terms and divide by two. Only \(P_0\) and the \(r\) column-specific partitions are needed for the linear version. If a partition norms the joint column span directly, every residual column lies in it, giving the final assertion without a projection.
+
+\textbf{Sharp report-count order at fixed rank.} For every fixed \(h\ge1\), no \(o_h(\sqrt r)\) factor works uniformly in place of the multiplier of \(\epsilon_{h+1}\) in Theorem 3, as \(r\to\infty\). For proof take \(m=\lfloor r/2\rfloor,\ n=2^m\) equally likely states indexed by independent signs \(\sigma_a\). The rank-one replacement is uninformative. The old probabilities are \(r^{-1}(1+\alpha\sigma_a),r^{-1}(1-\alpha\sigma_a)\) in pair \(a\), with a last constant \(1/r\) if \(r\) is odd, for \(0<\alpha<1\). All columns have \(1/r\) as a median, so the best constant simulator has \(D=\alpha m/r\).
+
+Let \(M_i=p_i(B_i-\mathbf1_r/r)\). Then \(\sum_iM_i=0\), and
+\[
+F=\max_{v\in\{\pm1\}^r}\sum_i|M_i v|\le 2\alpha\sqrt m/r
+\]
+by the variance bound on the signed sum. For any subset \(S\), its aggregate \(\ell^1\) deviation is at most \(F/2\) (use zero total and dual signs on columns). For any partition with \(q\le h+1\) cells, the constant uniform simulator has \(D_P\le qF/4\). Thus \(D/\epsilon_{h+1}\ge 2\sqrt m/(h+1)\). To require exactly rank \(h\), start with \(h\) identical positive uniform output columns and perturb within row-stochastic matrices to rank \(h\) (possible for \(n\ge h\), for example add a sufficiently small centered rank-\(h-1\) perturbation). Full and coarse deficiencies are continuous in the channels, by compact minimization or uniform contraction; the maximum over finitely many partitions is continuous. The positive coarse deficiency at rank one and the ratio are approached by these strictly positive rank-\(h\) channels. This proves the claimed order for fixed \(h\). Dependence on growing \(h\) and the optimal constants remain open.
+
+\section{Scope and open problems}
+
+The partition bounds allow separate kernels per partition but retain the original state prior. The rank theorem concerns given channel matrices, not a fixed universal test menu, efficient selection or estimation from samples. The sharp square-root order in \(r\) is at fixed replacement rank \(h\); the growth with \(h\) remains unresolved. The lower rate in Section 2 does not constrain replacement alphabet size; the largest hidden loss at the minimum possible alphabet remains open. The binary upper gap for even \(n\) is small but not closed. Weighted dichotomies and other stochastic state aggregations are different test families, as discussed in Section 1; the present quantitative bounds concern deterministic fixed-prior partitions, not those larger families.
+
+\section*{References}
+
+\noindent [1] D. Blackwell, Equivalent comparisons of experiments, Ann. Math. Statist. 24 (1953), 265--272. \url{https://doi.org/10.1214/aoms/1177729032}
+
+\noindent [2] E. N. Torgersen, Comparison of experiments when the parameter space is finite, Z. Wahrscheinlichkeitstheorie verw. Geb. 16 (1970), 219--249. \url{https://doi.org/10.1007/BF00534598}
+
+\noindent [3] E. Torgersen, Comparison of Statistical Experiments, Cambridge University Press, 1991.
+
+\noindent [4] J. Rauh, P. K. Banerjee, E. Olbrich, J. Jost, N. Bertschinger and D. H. Wolpert, Coarse-Graining and the Blackwell Order, Entropy 19 (2017), 527. \url{https://doi.org/10.3390/e19100527}
+
+\noindent [5] Kailin Chen, Experiments in the Linear Convex Order, arXiv:2502.06530v2 (23 February 2025), Proposition 4. \url{https://arxiv.org/abs/2502.06530v2}
+
+\noindent [6] P. K. Goel and M. H. DeGroot, Comparison of experiments and information measures, Ann. Statist. 7 (1979), 1066--1077. \url{https://doi.org/10.1214/aos/1176344790}
+
+
+\noindent [7] L. Le Cam, Sufficiency and approximate sufficiency, Ann. Math. Statist. 35 (1964), 1419--1455. \url{https://doi.org/10.1214/aoms/1177700372}
+
+\section*{Research and authorship disclosure}
+This unrefereed working manuscript was developed in The Math Experiment under Blake A. Myers's direction. AI systems, including OpenAI's ChatGPT and Anthropic's Claude, performed substantial mathematical investigation, proof development, computational checking, literature investigation, adversarial review and drafting. The exact odd-state value and the even-state upper bound in Section 3 arose during AI-conducted review. The verification to date is AI-assisted; no independent human specialist verification or human peer review is claimed. No claim of priority or exhaustive literature coverage is made. This is an unrefereed working paper. Its availability in the project's research record does not constitute independent validation or endorsement.
+\end{document}
