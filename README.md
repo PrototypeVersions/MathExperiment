@@ -2,7 +2,7 @@
 
 Public publication and website repository. Organized by Blake A. Myers.
 
-The published papers are linked in the website and through their Zenodo records. This repository intentionally does not include unpublished proofs, internal reviews, research strategies, or private working notes.
+Published papers are catalogued on the website. Existing Zenodo records remain linked; selected future papers may be hosted directly as dated, unrefereed working papers. This repository intentionally does not include unpublished proofs, internal reviews, research strategies, or private working notes.
 
 ## Website
 
@@ -13,6 +13,10 @@ Build with `node scripts/build.mjs`; run `node --test tests/*.test.mjs` and `nod
 ## Editorial direction — December 22, 2026
 
 The public site presents the broader research question about the emergence and transformation of investigative capability alongside the existing mathematical publication record. The organizer requested that the earlier founding-partner presentation be withdrawn for now: the project's future institutional form and participation are open. Preserve the research-led framing and avoid presuming a business, ownership, founding or funding arrangement. The public programme page may explain general open questions and research aspirations, but do not disclose unpublished proofs, conjectures, internal strategies or reviewer findings without explicit release approval. All eight preprints remain unrefereed. The change is editorial and does not redirect ongoing private investigations or relax scholarly review gates. Keep existing research and publication URLs and the canonical homepage stable.
+
+## Directly hosted working papers
+
+For a deliberately approved site-hosted manuscript, store its public PDF and, where appropriate, source in `papers/<slug>/v1/` and add a paper entry with `versions: [{version:"v1",date:"YYYY-MM-DD",pdf:"papers/<slug>/v1/manuscript.pdf",source:"papers/<slug>/v1/manuscript.tex",note:"Initial version"}]`. A DOI is optional; do not invent one. Add later versions as new files and preserve earlier ones, with a clear correction note and precise citation. This is a self-hosted record, not external archival certification or peer review. Use the same editorial standards and AI disclosure as other papers, and release only specifically approved public files. Run the renderer and check script before publishing. Never upload private research notes or audit histories.
 
 ## Published records
 

@@ -7,6 +7,26 @@ const projects=new Set(data.projects.map(p=>p.slug));
 for(const items of [data.projects,data.papers,data.journal]){
  const seen=new Set();for(const x of items){if(!/^[a-z0-9-]+$/.test(x.slug)||seen.has(x.slug))throw Error('Invalid or duplicate slug: '+x.slug);seen.add(x.slug);if(x.project&&!projects.has(x.project))throw Error('Unknown project: '+x.project);}
 }
+
+// Hosted versions are deliberately explicit and stored under the paper's own slug.
+// An actual correction adds a new version; never overwrite an earlier released PDF.
+for(const p of data.papers){
+ if(!p.doi&&!(Array.isArray(p.versions)&&p.versions.length))throw Error('No citation record or hosted version: '+p.slug);
+ if(p.versions!==undefined){
+  if(!Array.isArray(p.versions)||!p.versions.length)throw Error('Invalid versions: '+p.slug);
+  let priorDate='';
+  for(const [i,v] of p.versions.entries()){
+   if(v.version!=='v'+(i+1)||!/^\d{4}-\d{2}-\d{2}$/.test(v.date)||v.date<priorDate||Number.isNaN(Date.parse(v.date)))throw Error('Invalid version or date: '+p.slug);
+   priorDate=v.date;
+   const prefix='papers/'+p.slug+'/'+v.version+'/';
+   for(const [kind,path] of [['pdf',v.pdf],['source',v.source]]){
+    if(kind==='source'&&path===undefined)continue;
+    if(typeof path!=='string'||!path.startsWith(prefix)||!/^[A-Za-z0-9_-]+\.(pdf|tex|zip)$/.test(path.slice(prefix.length))||(kind==='pdf'&&!path.endsWith('.pdf'))||(kind==='source'&&!/\.(tex|zip)$/.test(path))||!existsSync(resolve(root,path))||!statSync(resolve(root,path)).isFile())throw Error('Invalid or missing version file: '+p.slug+' '+kind);
+   }
+  }
+ }
+}
+
 function walk(dir){
  return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')?[]:e.isDirectory()?walk(resolve(dir,e.name)):e.name.endsWith('.html')?[resolve(dir,e.name)]:[]);
 }
