@@ -371,7 +371,8 @@
           "date": "2026-12-24",
           "html": "papers/fixed-prior-partition-tests/v1/",
           "source": "papers/fixed-prior-partition-tests/v1/Comparing_Experiments_v1.tex",
-          "note": "Initial release. Full text and exact LaTeX source; PDF copy pending transfer."
+          "pdf": "papers/fixed-prior-partition-tests/v1/Comparing_Experiments_v1.pdf",
+          "note": "Initial release. Full text, PDF and exact LaTeX source."
         }
       ]
     }
