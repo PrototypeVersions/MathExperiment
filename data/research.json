@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "author": "Blake A. Myers",
   "projects": [
     {
@@ -408,6 +408,39 @@
           "source": "papers/orientation-positional-information/v1/Orientation_and_Positional_Information_v1.tex",
           "note": "Initial release. Full text, exact LaTeX source and approved PDF.",
           "pdf": "papers/orientation-positional-information/v1/Orientation_and_Positional_Information_v1.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "what-must-an-experiment-adapt-to",
+      "number": "XI",
+      "title": "What Must an Experiment Adapt To? Sharp Recovery Costs under Partial Feedback and Limited Dependence",
+      "date": "2026-12-25",
+      "project": "adaptive-experiments",
+      "status": "Unrefereed working paper",
+      "area": "Information theory · Adaptive experiments",
+      "abstract": "A balanced binary label function is recovered from independent uniform samples by selecting a partition of the index set before each sample and observing the cell and a noisy sign. Sharp worst-case recovery orders distinguish fixed or sign-only selection, cell-only selection and unrestricted feedback. In the binary exact-recovery example with sign error probability 1/ln n, the respective orders are n² ln n, n² ln n/ln ln n and n². A matching sample-complexity law quantifies information about the unknown mask in selected partitions, including dependence conditional on an independent seed. An auxiliary pairwise-independent hashing construction supplies a fixed polynomial-size repertoire in the example.",
+      "summary": "Sharp recovery costs distinguish available feedback from the information carried by the selected experiment.",
+      "formula": "T = Θ(c<sup>−2</sup>[A + nL + ηAL + n²L/(R<sub>η</sub> + B)])",
+      "interpretation": "Here A=n²/m, c=1−2η, L=ln(n/(r+1)) and Rη=mDη/c², with Dη=c ln((1−η)/η). The bound concerns the specified balanced-mask model, fixed sample cap and dependence budget B. The baseline testing and learning rates are attributed specializations; the finite-repertoire construction uses classical hashing. The results do not establish acquisition of new primitive methods or a universal theory of discovery.",
+      "review": "Substantive AI contributions include mathematical investigation, proofs, computation, drafting and adversarial source review. The central feedback and dependence results survived independent AI source reconstruction; additional editorial deductions and the typeset rendering have not separately received an independent review. No human peer review, formal verification or comprehensive originality clearance is claimed.",
+      "msc": "62L05, 94A17 (subject classification)",
+      "keywords": [
+        "Adaptive experiments",
+        "Partial feedback",
+        "Mutual information",
+        "Recovery complexity",
+        "Selection dependence",
+        "Pairwise-independent hashing"
+      ],
+      "source": "https://prototypeversions.github.io/MathExperiment/papers/what-must-an-experiment-adapt-to/v1/What_Must_an_Experiment_Adapt_To_v1.pdf",
+      "versions": [
+        {
+          "version": "v1",
+          "date": "2026-12-25",
+          "pdf": "papers/what-must-an-experiment-adapt-to/v1/What_Must_an_Experiment_Adapt_To_v1.pdf",
+          "source": "papers/what-must-an-experiment-adapt-to/v1/What_Must_an_Experiment_Adapt_To_v1.tex",
+          "note": "Initial release. Exact author-approved PDF and LaTeX source."
         }
       ]
     }
