@@ -406,7 +406,8 @@
           "date": "2026-12-24",
           "html": "papers/orientation-positional-information/v1/",
           "source": "papers/orientation-positional-information/v1/Orientation_and_Positional_Information_v1.tex",
-          "note": "Initial release. Full text and exact LaTeX source; approved PDF copy pending binary transfer."
+          "note": "Initial release. Full text, exact LaTeX source and approved PDF.",
+          "pdf": "papers/orientation-positional-information/v1/Orientation_and_Positional_Information_v1.pdf"
         }
       ]
     }
