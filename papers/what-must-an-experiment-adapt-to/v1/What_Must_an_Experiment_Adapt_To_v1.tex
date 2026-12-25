@@ -1,0 +1,368 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype,booktabs,tabularx,array}
+\usepackage{hyperref,xcolor,fancyhdr}
+\definecolor{linkblue}{HTML}{244C77}
+\hypersetup{colorlinks=true,linkcolor=linkblue,urlcolor=linkblue,citecolor=linkblue,pdfauthor={Blake A. Myers},pdftitle={What Must an Experiment Adapt To?},pdfsubject={The Math Experiment, Working Paper XI, version 1},pdfkeywords={adaptive experiments, feedback, information constraints, Hamming recovery, mutual information}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{The Math Experiment}}\fancyhead[R]{\small Working Paper XI -- v1}
+\fancyfoot[C]{\small\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ber}{\mathrm{Ber}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{\vspace{-1em}\LARGE\bfseries What Must an Experiment Adapt To?\\[4pt]\large Sharp Recovery Costs under Partial Feedback and Limited Dependence}
+\author{Blake A. Myers\\[3pt]\small The Math Experiment --- The Structure of Discovery}
+\date{\small Working Paper XI \quad Version 1 \quad 25 December 2026\\[2pt]\small Unrefereed working paper}
+\begin{document}
+\maketitle\thispagestyle{plain}
+\begin{abstract}
+We study recovery of a balanced binary label function from independent uniform samples, where a partition of the index set is selected before each sample and a noisy sign is reported together with its cell. The designer selecting the next partition and the decoder retaining the full record may have different information. We obtain sharp recovery orders for fixed and sign-only selection, cell-only selection (and the larger class with truth-independent marginal partition distributions), and unrestricted selection. These orders can be pairwise separated: for two cells, exact recovery, and sign error probability \(1/\ln n\), the respective orders are \(n^2\ln n\), \(n^2\ln n/\ln\ln n\), and \(n^2\). We quantify the information about the unknown mask in selected partitions, obtaining matching sample-complexity bounds under a dependence budget, also when conditioned on the independent random seed. The construction consults only a small random subset of a provisional estimate. The results concern selection of methods within a fixed menu, not acquisition of new primitive actions.
+\end{abstract}
+
+\section{Model and main results}
+The timing and permitted feedback distinguish our model. In information-constrained inference \cite{ACT,ACLST,structured,domain}, samples are observed through restricted channels. Here the designer must choose a coarsening of the sampled index before seeing either the index or its sign. It cannot freely encode their joint value. We study worst-case Hamming recovery of a balanced mask and charge, in addition to the number of specimens, the information about the target in the selected experiment itself.
+
+Let \(n\) be even, \(2\le m\le n\), and \(z\in\{-1,+1\}^n\) satisfy \(\sum_i z_i=0\). At time \(t\) choose a map \(P_t:[n]\to[m]\) before sampling a fresh independent uniform index \(I_t\). The nonempty fibers of the map are its cells; unused names are allowed. The report is
+\[
+Y_t=(P_t(I_t),W_t),\qquad W_t=z_{I_t}B_t,
+\quad \Prb(B_t=-1)=\eta,\quad 0\le\eta<\tfrac12,
+\]
+where the sign flips are independent of the indices, the seed, and one another. The noise parameter is known. Under the diagnosis null, the signs are instead independent fair signs. Recovery is under the alternative.
+
+The designer has an independent random seed \(U\), which may include all algorithmic random choices in advance, and the feedback specified below. The full decoder has \(U\), the maps, cell reports, and signs. A map does not carry an additional message beyond its named cell assignment. Lower bounds charging information in an unlabeled partition are also valid, as the purity statistic used in Section~\ref{sec:budget} depends only on the cells. No index within a cell is supplied, and no sample selection or arbitrary joint encoding of index and sign is permitted. The deterministic cap \(T\) includes any padding, which must obey the same restrictions.
+
+The decoder outputs a binary mask. In oriented recovery, success means Hamming distance at most \(r\) from \(z\); in folded recovery it means distance at most \(r\) from either \(z\) or \(-z\). Fix risk \(0<\delta<1/2\), a constant \(0<\alpha_0<1/2\), and an integer \(0\le r\le\alpha_0 n\). Define
+\begin{equation}\label{eq:parameters}
+ c=1-2\eta,\qquad A=\frac{n^2}{m},\qquad L=\ln\frac{n}{r+1},\qquad
+ D_\eta=c\ln\frac{1-\eta}{\eta},\qquad D_0=+\infty.
+\end{equation}
+All logarithms and information quantities are in nats unless a base is specified. Constants in asymptotic orders depend only on \(\delta,\alpha_0\), uniformly in width, radius, noise and budget, for sufficiently large even \(n\). In particular \(L\) is bounded below by a positive constant depending on \(\alpha_0\). Terms with infinite denominators are zero.
+
+\paragraph{Relation to prior work.} The full index-sign sample has law \(p_z(i,w)=(1+cwz_i)/(2n)\), with \(\TV(p_z,p_{z'})=c\,d_H(z,z')/n\). This is the perturbation family in \cite[Eq.~(5)]{ACLST} with \(k=n\) and \(4\epsilon=c\), restricted to balanced masks. Our channel \((i,w)\mapsto(P(i),w)\) has at most \(2m\) outputs and is implementable in \(\lceil\log_2(2m)\rceil\) bits. The diagnosis and baseline recovery orders below match the established communication-constrained testing and learning orders in \cite[Corollaries 4 and 8]{ACLST} in their alphabet range, with the full-observation orders for widths comparable to \(n\). The general distribution-testing and estimation lower bounds do not alone imply lower bounds on this smaller balanced subfamily or the radius-dependent rates. We include direct proofs, using related conditional-coordinate and neighbor-averaging techniques, and do not claim the baseline orders as new.
+
+\begin{theorem}[Feedback restrictions]\label{thm:feedback}
+Diagnosis with both errors at most \(\delta\) has sample complexity \(\Theta(n/(c^2\sqrt m))\) for fixed and unrestricted selection, a restricted-model counterpart of the known order above. The optimal worst-case capped recovery costs, for either orientation convention, are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l@{}}
+\toprule
+Designer feedback & Sample complexity\\
+\midrule
+Seed only, or seed and previous signs & \(\Theta(AL/c^2)\)\\
+Seed and previous cell reports & \(\Theta((A+nL)/c^2+AL/D_\eta)\)\\
+Full history, each map marginally independent of truth & \(\Theta((A+nL)/c^2+AL/D_\eta)\)\\
+Full history & \(\Theta((A+nL+\eta AL)/c^2)\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The marginal-independence lower bound holds even if independence is imposed only under the paired prior introduced in Section~\ref{sec:baseline}; neither joint schedule independence nor independence conditional on the seed is needed. Upper bounds are oriented and satisfy the stronger all-truth requirement. The ratio of fixed to unrestricted recovery cost is \(\Theta(\min\{L,n/m,1/\eta\})\), with \(1/0=+\infty\).
+\end{theorem}
+The marginal-independence row is an optimum over a class, not a bound attained by every member. Sign-only designs are also truth-independent in this sense, but can be much worse.
+
+For a precise separation criterion write \(H=1+mL/n\), \(M=L/H\), and \(R=D_\eta/c^2\). After dividing by \(A/c^2\), the three recovery orders are \(L\), \(H+L/R\), and \(H+\eta L\). The fixed-to-cell and cell-to-full ratios are therefore
+\[
+\Theta(\min\{M,R\}),\qquad
+\Theta\left(\frac{1+M/R}{1+\eta M}\right).
+\]
+At positive noise the latter diverges precisely when \(R=o(M)\) and \(\eta R\to0\), by writing its argument as \((1+x)/(1+xy)\) for \(x=M/R\), \(y=\eta R\). Thus all three orders separate along positive-noise sequences with \(\eta\to0\) and \(R=o(M)\). Vanishing noise alone is insufficient: for example, \(\eta=\exp(-L^2)\) with \(L\to\infty\) gives \(R\asymp L^2\), so cell-only and unrestricted recovery agree in order. They also agree at zero noise. All three orders coincide when noise is bounded away from zero, \(L\) is bounded, or \(n/m\) is bounded.
+
+\begin{theorem}[Information in the selected experiment]\label{thm:budget}
+Under the paired prior \(X\) below, impose the budget \(T^{-1}\sum_{t=1}^T I(X;P_t)\le B\), for \(B\ge0\). The optimal worst-case recovery cap is
+\begin{equation}\label{eq:main-budget}
+ \Theta\left(\frac{1}{c^2}\left[A+nL+\eta AL+
+ \frac{n^2L}{R_\eta+B}\right]\right),\qquad R_\eta=\frac{mD_\eta}{c^2},\quad R_0=+\infty.
+\end{equation}
+The same order holds if the budget instead charges \(T^{-1}\sum_t I(X;P_t\mid U)\). The upper bound satisfies each \(I(X;P_t\mid U)\le B\) separately, for every prior on balanced masks (with \(X\) replaced by the mask under that prior).
+\end{theorem}
+Neither budget charges the entire transcript. The sum may charge the same information many times and is not a measure of fresh learning or a bit-communication cost.
+
+In particular, at \(m=2,r=0,\eta=1/\ln n\), the three recovery costs have orders \(n^2\ln n\), \(n^2\ln n/\ln\ln n\), and \(n^2\). Achieving the last requires \(B=\Omega(\ln n)\), and \(B=O(\ln n)\) suffices. At zero noise, the full optimal order is attainable with no truth-dependent choices. The same sample order at zero noise and at this positive vanishing-noise scale therefore conceals a different dependence requirement. Section~\ref{sec:library} also gives an auxiliary finite-library construction.
+
+\section{Common information lower bound and diagnosis}\label{sec:baseline}
+For lower bounds let \(d=n/2\), and let \(X_1,\dots,X_d\) be independent fair signs, with \(z_{2j-1}=X_j\), \(z_{2j}=-X_j\). Write \(x^j\) for the mask parameter obtained from \(x\) by flipping bit \(j\). Let \(H_t\) be the full transcript including \(U\) through time \(t\). At any common history the chosen map is the same under compared truths. Write \(p_x\) for its one-report law and define
+\[
+ C(x,P)=\sum_y\sum_{j:p_x(y)>p_{x^j}(y)}
+ \frac{(p_x(y)-p_{x^j}(y))^2}{p_x(y)}.
+\]
+
+\begin{lemma}[Posterior charge]\label{lem:posterior}
+\(I(X;H_T)\le4\sum_{t=1}^T\E C(X,P_t)\le16Tc^2m/n.\)
+\end{lemma}
+\begin{proof}
+For analysis expose \(X_{-j}\), all coordinates except \(j\). Given this and the preceding transcript, let \(a\) be the conditional probability that \(X_j=+1\), and \(p,q\) the two next-report laws. Bayes' rule gives the conditional expected squared increment of the posterior probability as
+\[
+ a^2(1-a)^2\sum_y\frac{(p_y-q_y)^2}{a p_y+(1-a)q_y}.
+\]
+Terms with zero mixture mass are omitted; if \(a=0\) or \(1\), the increment is zero. For \(p_y>q_y\), bound the summand including the prefactor by \(a(p_y-q_y)^2/p_y\); for \(q_y>p_y\) use the symmetric bound with \(1-a\). Averaging pays the charge at the actual truth. The squared increments of the posterior martingale telescope in expectation from probability \(1/2\). Since \(\KL(\Ber(a)\|\Ber(1/2))\le4(a-1/2)^2\), and independence of the prior bits gives \(I(X;H_T)\le\sum_j I(X_j;H_T\mid X_{-j})\), summing proves the first inequality. This is not a bound on each ordinary Shannon increment.
+
+For a cell of size \(s_C\) and a reported sign with \(k\) matching labels, its mass is \((\eta s_C+ck)/n\ge k/(2n)\). At most \(k\) bit flips decrease this mass, each by \(c/n\). The total charge for this report is at most \(2c^2/n\) (zero if \(k=0\)). There are at most \(2m\) reports. This proves the second inequality.
+\end{proof}
+
+\paragraph{Baseline recovery bound.} For an estimate independent of the paired truth, the inner product with the truth is a Rademacher sum with squared coefficient norm at most \(2n\). Folded success requires its absolute value to be at least \((1-2\alpha_0)n\). Hoeffding's inequality bounds the independent success probability by \(2\exp[-n(1-2\alpha_0)^2/4]\). For a successful decoder, binary data processing of the joint law of truth and transcript versus their product gives
+\[
+ I(X;H_T)\ge (1-\delta)\ln(1/p_0)-\ln2=\Omega(n),
+\]
+where \(p_0\) is the independent success probability. Lemma~\ref{lem:posterior} yields \(T=\Omega(A/c^2)\).
+
+\paragraph{Diagnosis lower bound.} Use the mixture of paired truths as the alternative. At a given history, let \(\mu_i=\E[z_i\mid H_{t-1}]\). The predictive chi-square divergence from the fair-sign null is at most \((c^2/n)\sum_i\mu_i^2\): for each cell the divergence uses the square of the cell-average posterior mean, and Jensen bounds the sum by the individual squared means. Pairing and binary Pinsker give \(\E\sum_i\mu_i^2\le4 I(X;H_{t-1})\). Indeed the posterior means on the two members of each pair have opposite signs, and each squared mean is at most twice the corresponding posterior-to-fair KL. The sum of marginal bit informations is bounded by the joint information. Using KL at most chi-square and the conditional KL chain rule, Lemma~\ref{lem:posterior} gives
+\[
+ \KL(\text{mixture transcript}\|\text{null transcript})
+ \le \frac{32c^4mT(T-1)}{n^2}.
+\]
+The error requirement forces total variation at least \(1-2\delta\) and hence KL at least \(2(1-2\delta)^2\). This proves the required lower bound.
+
+\paragraph{Diagnosis upper bound.} Fix \(m-1\) singleton cells and one residual cell. Sum \(W_sW_t\) over unordered pairs of trials that hit the same singleton. Its expectation is \(\binom T2c^2(m-1)/n^2\) under every alternative and zero under the null. Disjoint trial pairs are independent. There are \(6\binom T3\) ordered pairs of distinct pairs sharing one trial, and each such covariance is at most \(c^2(m-1)/n^3\). Thus its variance is bounded by
+\[
+ \binom T2\frac{m-1}{n^2}+6\binom T3\frac{c^2(m-1)}{n^3}.
+\]
+Under the null only the first term is needed. A threshold at half the alternative mean and Chebyshev's inequality give both errors at most \(\delta\) for \(T=\lceil C_\delta n/(c^2\sqrt m)\rceil\) with a sufficiently large constant. In fact the ratio of squared mean to the first variance term is of order \(T^2c^4m/n^2\), and to the second term is of order \(Tc^2m/n\).
+
+\section{Edge reversal and coverage}\label{sec:edges}
+For logarithmic lower bounds it suffices to take \(L\) above a sufficiently large constant; bounded \(L\) is covered by the baseline. Project the decoded mask onto the first member of each pair, obtaining \(v\in\{-1,+1\}^d\). Original folded success implies membership of \(X\) in the union of the radius-\(r\) balls about \(v,-v\). For large \(L\) these balls are disjoint. For each transcript call a directed hypercube edge \((x,x^j)\) \emph{eligible} if its start is in one of the balls and the flip increases distance from that ball's center.
+
+\begin{lemma}[Outward edges and likelihood reversal]\label{lem:edges}
+Write \(Q_x^T\) for the transcript law under \(x\). For a decoder with risk at most \(\delta\),
+\begin{align}
+ \frac1d\E_X\sum_j\KL(Q_X^T\|Q_{X^j}^T)
+ &\ge (1-\delta)(1-r/d)\ln\frac{d}{2(r+1)}-\ln2
+ =\Omega_\delta(L),\label{eq:edges}\\
+ \E\sum_{j\text{ eligible}}\frac{dQ_{X^j}^T}{dQ_X^T}(H_T)&\le 2(r+1).\label{eq:reverse}
+\end{align}
+In \eqref{eq:reverse} the ratio is the density of the absolutely continuous part on the true law, ignoring singular mass.
+\end{lemma}
+\begin{proof}
+On success there are at least \(d-r\) eligible outgoing edges. For each endpoint and transcript there are at most \(2(r+1)\) eligible incoming edges: for either center the endpoint is at distance at most \(r+1\), and the reverse flip must remove one of those disagreements. Compare two joint experiments sampling a uniform directed bit edge and then generating the transcript at its start or its end. Their KL is the left side of \eqref{eq:edges}; the eligibility probabilities are at least \((1-\delta)(1-r/d)\) and at most \(2(r+1)/d\), respectively. The binary KL lower bound \(a\ln(1/b)-\ln2\) proves \eqref{eq:edges}. For \eqref{eq:reverse}, change measure on each eligible edge and reindex the uniform sum by its endpoint. Dropping singular mass can only decrease the expectation. Apply the incoming bound pointwise to obtain the assertion.
+\end{proof}
+
+\paragraph{Positive-noise lower bound.} For \(\eta>0\), the one-step summed neighbor KL at the common history is at most \(2mc^2/(\eta n)\). To see this, use KL at most chi-square: a cell-sign report from a cell of size \(s_C\) has rival denominator at least \(\eta s_C/n\); at most \(s_C\) changing bits contribute, each squared difference \((c/n)^2\). Sum over at most \(2m\) reports. The chain rule in \eqref{eq:edges} gives \(T=\Omega(\eta AL/c^2)\).
+
+\paragraph{Coverage lower bound.} Supply the full noiseless indices and signs, from which any policy can be simulated (including its noise). Let \(N_0\) count unseen pairs after \(T\) draws. Its mean is \(d(1-1/d)^T\) and its variance is at most its mean by nonpositive vacancy covariances. If \(T\le nL/8\), then for large \(n\)
+\[
+ \E N_0\ge d\exp(-4T/n)\ge (r+1)e^{L/2}/2.
+\]
+Conditional on the full noiseless record, the unseen bits are independent fair signs. Folded success probability is at most \(2\Prb(\mathrm{Bin}(N_0,1/2)\le r)\). Chebyshev puts \(N_0\) above half its mean with high probability, and this binomial tail is small for large \(L\). Hence \(T=\Omega(nL)\). For \(\eta\le1/4\) this is \(\Omega(nL/c^2)\); otherwise the preceding KL bound implies the latter because \(A\ge n\). Together with the baseline, all full-history policies require \(\Omega((A+nL+\eta AL)/c^2)\), with the last term zero at zero noise.
+
+\section{Fixed and sign-only selection at zero noise}\label{sec:survival}
+A positive-mass KL argument does not suffice at \(\eta=0\). We use support survival instead. Fix a deterministic schedule and a truth, initially with noiseless cell-sign reports. Each report has mass equal to an integer count divided by \(N=n\). The same argument will apply with \(N=d\) and at most \(m\) reports after conditioning on the signs. In either case a bit flip changes an affected count by one, kills at most two reports, and a given report can be killed by at most one rival. For the true and rival laws \(p,q\) in trial \(t\), set
+\[
+ a_{jt}=\sum_{y:q_y=0}p_y,\qquad
+ C_{jt}=\sum_{y:q_y>0}\frac{(p_y-q_y)^2}{q_y}.
+\]
+The latter includes reports with zero true mass. Let \(\ell_{jt}=\ln(p_y/q_y)\) on the common positive support, and set it to zero elsewhere.
+
+\begin{lemma}[Single-trial bounds]\label{lem:surv-single}
+With \(M_t\) the number of possible report names, \(a_{jt}\le2/N\), \(\sum_j a_{jt}\le M_t/N\), \(\E_p\ell_{jt}\le C_{jt}\), and \(\E_p\ell_{jt}^2\le C_{jt}\). Under the paired prior, \(\E_X\sum_j C_{jt}\le4M_t/N\).
+\end{lemma}
+\begin{proof}
+A killed report had count one, which yields the first two bounds. On positive support, \(\ln u\le u-1\) gives \(p\ln(p/q)\le (p-q)^2/q+p-q\). Summing and including the zero-true-mass terms gives the stated first moment (indeed at most \(C_{jt}-a_{jt}\)). The inequality \(\ln^2 u\le (u-1)^2/u\) gives the second moment. To average \(C_{jt}\), reverse each bit edge under the uniform prior. For any report its count \(K\) is a fixed whole-pair count plus \(\mathrm{Bin}(h,1/2)\), where \(h\) pairs can change that report. At most \(h\) terms contribute \(1/(NK)\) on \(K>0\). Using \(1/K\le2/(1+K)\) there and
+\[
+ \E\frac{1}{1+\mathrm{Bin}(h,1/2)}=\frac{2(1-2^{-h-1})}{h+1},
+\]
+obtained by integrating the binomial generating function, bounds the averaged charge by \(4/N\) per report.
+\end{proof}
+
+\begin{lemma}[Many plausible neighbors]\label{lem:survival}
+For a sufficiently small constant \(\varepsilon>0\), if \(T\le\varepsilon n^2L/m\), a fixed noiseless schedule has, with prior-transcript probability at least \(0.95-o_L(1)\), at least \(M_*=(d/8)e^{-L/8}\) bit-flipped rivals whose transcript likelihood is at least \(e^{-L/2}\) times the true likelihood. The bound is uniform in the schedule. Here \(o_L(1)\to0\) as \(L\to\infty\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:surv-single}, the prior expectation of \(\sum_{j,t}(a_{jt}+C_{jt})\) is \(O(Tm/n)\). Choose \(\varepsilon\) so Markov's inequality ensures that with probability at least \(0.95\) the sum is at most \(dL/32\). For each such truth, at least \(d/2\) good rivals have cumulative cost at most \(L/16\). This set depends on the truth and schedule, not on the actual reports.
+
+Conditional on the truth, trials are independent. For sufficiently large \(n\), all \(a_{jt}\le1/2\). A good rival survives (has positive likelihood throughout) with probability \(\prod_t(1-a_{jt})\ge e^{-L/8}\). Fatal sets for different rivals are disjoint in each trial, hence joint survival probability is at most the product of survival probabilities: use \(1-a-b\le(1-a)(1-b)\) in each trial. If \(\lambda\) is the mean good-survivor count, then \(\lambda\ge(d/2)e^{-L/8}\), its variance is at most \(\lambda\), and the count is at least \(\lambda/2\) except with probability \(4/\lambda\).
+
+Conditional on a given rival's survival, the trials remain independent. Dividing each first and second moment bound by survival probability at least \(1/2\) shows that its summed finite log likelihood ratio has conditional mean at most \(L/8\) and variance at most \(L/8\). This use of the upper mean bound is valid even if the mean is negative. Chebyshev bounds the probability that the sum exceeds \(L/2\) by \(O(1/L)\). The expected number of surviving good rivals violating that ratio is consequently \(O(\lambda/L)\). Markov bounds the probability that more than \(\lambda/4\) do so by \(O(1/L)\). Combining the two counts gives at least \(\lambda/4\ge M_*\) plausible rivals outside these exceptional events. Since \(d\ge e^L/2\), the bounds are uniform as \(L\to\infty\).
+\end{proof}
+
+On folded success at most \(r\) outgoing edges from the true bit vector are ineligible. Therefore \eqref{eq:reverse} implies
+\[
+ \Prb(\text{success and many plausible rivals})
+ (M_*-r)e^{-L/2}\le2(r+1).
+\]
+Since \(M_* /(r+1)=e^{7L/8}/16\), this joint probability is \(O(e^{-3L/8})\). Lemma~\ref{lem:survival} contradicts risk at most \(\delta<1/2\) for sufficiently large \(L\). This proves \(\Omega(AL)\) at zero noise; conditioning on an independent seed gives the same bound for randomized fixed schedules.
+
+\paragraph{Sign-only reduction.} At zero noise, condition on the entire sign sequence and seed. Balance makes the signs independent fair signs under every truth, so the prior remains unchanged. Given those signs, the selected pair indices are independent uniform on \([d]\), and the sign identifies one member of each selected pair according to its bit. The schedule is fixed under this conditioning. A cell report is a routing of a pair to one of two possible cells according to its bit. Its count is again whole-pair count plus a binomial contribution from the pairs having differing routes. Thus Lemmas~\ref{lem:surv-single}--\ref{lem:survival} apply with \(N=d\) and at most \(m\) reports. Their bounds hold uniformly in the conditioning and imply the same lower bound. A noisy sign-only policy can be simulated using noiseless signs and independent artificial flips in its seed, with no cell feedback. For \(\eta\le1/4\) the noiseless bound is \(\Omega(AL/c^2)\) up to constants; for \(\eta>1/4\) the full-history KL bound in Section~\ref{sec:edges} gives this order. The identical noise simulation applies to fixed schedules.
+
+\paragraph{Fixed upper bound.} Use \(O(n/m)\) batches, each isolating up to \(m-1\) labels. For each batch take \(\lceil C_\delta nL/c^2\rceil\) specimens. The score for an isolated label, equal to its reported sign when hit and zero otherwise, has mean \(cz_i/n\), second moment \(1/n\), and bounded magnitude. Bernstein's inequality gives error at most \(\delta(r+1)/n\) per site for a large enough constant. Markov on total errors gives oriented risk at most \(\delta\). The cap is \(O(AL/c^2)\).
+
+\section{Cell-only selection}\label{sec:cells}
+Put \(\kappa=-\frac12\ln(1-c^2)\). Majority on \(h\) independent noisy signs from a fixed label has error at most \(e^{-\kappa h}\) by the half-likelihood moment. For \(0<\eta<1/2\), \(\kappa\ge D_\eta/4\) by expanding in even powers of \(c\): the respective coefficients are \(1/(2j)\) and \(1/[2(2j-1)]\) for \(j\ge1\). Also \(D_\eta\ge2c^2\). Choose
+\[
+ h=\max\left\{1,\left\lceil\frac{4\ln(8n/[\delta(r+1)])}{D_\eta}\right\rceil\right\},
+\]
+with \(h=1\) at zero noise.
+
+\begin{enumerate}
+\item Isolate \(m-1\) unfinished labels while at least that many remain, replacing each once it has received \(h\) hits. At most \(nh\) useful hits are needed, and the probability of a useful hit at each active step is \((m-1)/n\). The expected duration until fewer than \(m-1\) remain is at most \(n^2h/(m-1)\). Cap this phase at the ceiling of \(4n^2h/[\delta(m-1)]\). If it has failed, pad the remaining schedule in a valid fixed manner and count a failure. Markov bounds phase failure by \(\delta/4\).
+\item Otherwise isolate the remaining labels for \(\lceil C_\delta n(h+L)\rceil\) further trials. Binomial tail bounds give each label at least \(h\) new hits except with probability at most \(\delta(r+1)/(8n)\) per label. Earlier hits may be discarded for these labels. Use fixed padding in either phase as needed for a deterministic cap.
+\item Decode each label from exactly \(h\) hits (declare a missing-hit error if needed). The choice of hits is determined by the index/cell history alone, so conditional on it the sign noise stays independent. The majority error is at most \(\delta(r+1)/(8n)\). Counting both kinds of error, Markov bounds failure of radius \(r\) on phase success by \(\delta/4\).
+\end{enumerate}
+This yields oriented risk at most \(\delta\) and total order
+\[
+ O_\delta(Ah+nL)=O_\delta((A+nL)/c^2+AL/D_\eta).
+\]
+Only cell reports are used to design the maps. The entire map sequence, not merely each marginal, is independent of the truth, even conditional on the seed. The matching lower bound will follow from the zero-budget case of the next section.
+
+\section{The selected-experiment dependence lower bound}\label{sec:budget}
+The central estimate charges how much a partition depends on the truth, rather than how much a report contains in total.
+
+\begin{lemma}[Pointwise divergence]\label{lem:pointwise}
+For positive noise, define \(s_C\) as cell size, \(u_C\) as its minority count, and \(F(x,P)=\sum_C s_C/(1+u_C)\). At a common history,
+\begin{equation}\label{eq:pointwise}
+ \sum_j\KL(p_x\|p_{x^j})\le \frac{4mD_\eta+4c^2F(x,P)}{n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write each KL term as the sum of \(p\ln(p/q)-p+q\) over reports. Fix a cell-sign row with \(k\) matching labels and size \(s_C\).
+
+For a decreasing flip, \(p>q\), the contribution is at most
+\[
+ (p-q)\ln(p/q)=\frac cn\ln\left(1+\frac{c}{\eta s_C+c(k-1)}\right).
+\]
+This uses \(q\ln(p/q)\le p-q\). If \(k=1\), the bound is at most \(D_\eta/n\), since \(s_C\ge1\). If \(k\ge2\), then \(\eta s_C+c(k-1)\ge(1-\eta)(k-1)\). At most \(k\) flips decrease the row, so \(\ln(1+x)\le x\) bounds their total by \(4c^2/n\le2D_\eta/n\). If \(k=0\) there are no decreases. Summing over at most \(2m\) rows yields the first term of \eqref{eq:pointwise}.
+
+For an increasing flip, \(p<q\), the contribution is at most \((p-q)^2/q\le2c^2/[n(k+1)]\), because the new row contains \(k+1\) matching labels. At most \(s_C\) flips increase the row. Both signs have \(k\ge u_C\); sum the two bounds in each cell to obtain the second term.
+\end{proof}
+
+\begin{lemma}[Purity moment]\label{lem:purity}
+For any fixed partition \(P\), under the uniform paired prior,
+\[
+ \ln\E_X\exp(F(X,P)/16)\le m/4+m\ln3.
+\]
+\end{lemma}
+\begin{proof}
+Let \(S\) be the total size of cells with minority fraction strictly below \(1/4\). Each remaining cell contributes at most four to \(F\); hence \(F\le4m+S\). For a designated collection of cells of total size \(a\) to be pure in this sense, there is a choice of sign orientation in each cell for which the sum of oriented labels is at least \(a/2\). Under the paired prior that sum is a Rademacher sum whose squared coefficient norm is at most \(2a\): each pair contributes a difference of its two oriented coefficients. Hoeffding and a union bound over the orientations bound the probability by \(2^{\#\text{cells}}e^{-a/16}\). Sum over possible exact collections of pure cells (including the empty one): after multiplication by \(e^{a/16}\) each contributes at most \(2^{\#\text{cells}}\). Thus \(\E e^{S/16}\le3^m\) and the result follows.
+\end{proof}
+
+\paragraph{Information tilt.} For the actual joint law of \((X,P_t)\), take the product of its marginals as the reference law. Its relative entropy is \(I(X;P_t)\). Applying the entropy variational inequality with test function \(F/16\), using Lemma~\ref{lem:purity} under the product law, yields
+\[
+ \E F(X,P_t)\le16 I(X;P_t)+(4+16\ln3)m.
+\]
+This argument uses the selected map alone, regardless of its dependence on the history or seed. It also applies to the unlabeled partition, because \(F\) is invariant under renaming the cells. Combining Lemma~\ref{lem:pointwise}, \(D_\eta\ge2c^2\), the conditional chain rule and \eqref{eq:edges} gives, for large \(L\),
+\begin{equation}\label{eq:dependence}
+ mTD_\eta+c^2\sum_{t=1}^T I(X;P_t)\ge \Omega_\delta(n^2L).
+\end{equation}
+The budget implies \(T\ge\Omega(n^2 L/[c^2(R_\eta+B)])\). For bounded \(L\), this term is subsumed by the baseline since \(R_\eta\ge2m\). At zero noise the budget term is zero by convention. Combine with Section~\ref{sec:edges} to prove the lower half of \eqref{eq:main-budget}.
+
+With \(B=0\) this also proves the marginal-independence lower bound of Theorem~\ref{thm:feedback}; the \(\eta AL/c^2\) term is no larger than \(AL/D_\eta\) since \(\eta D_\eta\le c^2\) by \(\ln(1+c/\eta)\le c/\eta\). This matches the cell-only design of Section~\ref{sec:cells}. At zero noise the full lower bound and cell-only upper already match.
+
+\section{Matching staged recovery under limited dependence}\label{sec:algorithm}
+For \(\eta=0\) or \(B\le R_\eta\), use the cell-only algorithm: the bound matches \eqref{eq:main-budget} since in the positive-noise case \(R_\eta+B\le2R_\eta\). Otherwise choose a subset-size parameter \(s=\min\{n,\lfloor B/\ln2\rfloor\}\) and inclusion probability \(u=s/n\). Since \(B>R_\eta\ge2m\), \(s\ge1\) and
+\begin{equation}\label{eq:subset-cost}
+ n^2/s=O(n+n^2/(R_\eta+B)).
+\end{equation}
+For unrestricted selection take \(s=n\) instead.
+
+\subsection{One stage and its score}
+Freeze a provisional mask \(w\) (initially all plus). For each predicted side \(\sigma\in\{-1,1\}\) run an independent block. On each trial of that block draw a uniform \(s\)-subset \(S_t\) and independent uniform hashes \(h_i\in\{0,\ldots,m-1\}\). Put each label in bucket zero unless it belongs to \(S_t\) and \(w_i=\sigma\); those labels go to bucket \(h_i\). This is a valid partition of width at most \(m\), selected before the index and sign. Bucket names are retained, including the convention for omitted empty buckets. The decoder knows the seed. The estimate \(w\) does not change until both sides have been processed.
+
+For a label \(i\) predicted on side \(\sigma\), on report \((j,W)\) form
+\begin{equation}\label{eq:score}
+ V_i=\ind_{\{i\in S_t,\ j\ne0\}}
+ \left(\ind_{\{h_i=j\}}-\frac1m\right)
+ \left(\ind_{\{W\ne\sigma\}}-\eta\right).
+\end{equation}
+The next lemma does not require independent errors in the provisional mask.
+
+\begin{lemma}[Score moments]\label{lem:score}
+If \(w\) has at most \(bn\) errors, then conditional on \(w,z\) the mean and second moment of \eqref{eq:score} obey
+\begin{equation}\label{eq:moments}
+ \E V_i=\frac{uc(1-1/m)^2}{n}\ind_{\{w_i\ne z_i\}},\qquad
+ \E V_i^2\le\frac un+\frac{u^2(\eta+b)}m.
+\end{equation}
+The same bounds hold with any fresh subset/hash law having each inclusion probability \(u\), pair inclusion probability at most \(u^2\), and pairwise independent uniform hashes independent of the subset.
+\end{lemma}
+\begin{proof}
+When the sampled index is \(i\), inclusion has probability \(u\), a nonzero hash has probability \(1-1/m\), and the centered hash-match factor is \(1-1/m\). The mismatch term has mean zero for a correct prediction and \(c\) otherwise. This gives the stated mean contribution. When the sampled index is \(l\ne i\), a nonzero bucket requires \(l\) to be selected on the predicted side. Conditional on the subset and \(h_l\), the centered hash-match factor has mean zero and variance \((1/m)(1-1/m)\le1/m\), independent of noise. Hence these terms do not contribute to the mean. The diagonal contribution to the second moment is at most \(u/n\) by boundedness. The mismatch term has second moment \(\eta(1-\eta)+c^2\ind_{\{w_l\ne z_l\}}\) for \(w_l=\sigma\). Using the joint inclusion bound and summing over at most \(n\) sites, of which at most \(bn\) are wrong, proves \eqref{eq:moments}.
+\end{proof}
+
+Classify \(i\) as wrong when the block average exceeds half the positive mean in \eqref{eq:moments}. Fresh randomness in the block is independent of the frozen estimate and previous blocks. Scores have magnitude at most one. Bernstein's inequality with the mean gap \(uc(1-1/m)^2/n\) and the second moment bound proves error at most \(\xi\) per site for a block length
+\begin{equation}\label{eq:block}
+ \left\lceil Cc^{-2}[n/u+A(\eta+b)]\ln(2/\xi)\right\rceil
+\end{equation}
+with a universal constant \(C\). Indeed the variance divided by the squared gap is bounded by a constant times \(c^{-2}[n/u+A(\eta+b)]\), and the inverse gap is bounded by the same quantity. After running both sides, flip every label classified as wrong. The new error count is exactly the number of wrong classifications.
+
+\subsection{Deterministic schedule and accumulated risk}
+Let \(b_j=2^{-j}\), \(x=(r+1)/n\), \(v=\eta+m/s\). Choose \(J\) to be the first nonnegative integer with \(b_J\le\max(x,v)\). Predetermine all block lengths and use the following schedule, including on bad histories:
+\begin{enumerate}
+\item For \(j=0,\ldots,J-1\), use one block \eqref{eq:block} for each side with \(b=b_j\), \(\xi=\delta 2^{-j-3}b_j\); update both sides together. Conditional on at most \(nb_j\) errors at stage start, the expected number of classification errors is at most \(n\xi\). Markov puts the next error fraction at most \(b_j/2\) except with probability at most \(\delta 2^{-j-2}\).
+\item At stage \(J\), use the two final blocks with \(b=b_J\), \(\xi=\delta x/2\). Conditional on the previous bounds, the expected final error count is at most \(\delta(r+1)/2\), giving probability at most \(\delta/2\) of more than \(r\) errors.
+\end{enumerate}
+The first-stage hypothesis is automatic, and summing the failure probabilities gives total risk at most \(\delta\). Since \(n/u=A m/s\), the halving stages cost at most a constant depending on \(\delta\) times
+\[
+ \frac{A}{c^2}\sum_{j<J}(v+b_j)(j+1).
+\]
+When \(v<1\), \(J=O(1+\ln(1/v))\); the sum is uniformly bounded because \(v(1+\ln(1/v))^2\) is bounded and \(\sum_j 2^{-j}(j+1)<\infty\). When \(v\ge1\), there are no halving stages. The last stage has order at most \(c^{-2}A[v+\max(x,v)]L\). Using \(x\ln(1/x)\le1\), the total is
+\begin{equation}\label{eq:stage-total}
+ O_\delta\left(c^{-2}\left[A+(n^2/s+\eta A)L\right]\right).
+\end{equation}
+Ceilings and the two sides only change constants, since \(L\) is bounded below and each unrounded block cost is bounded below by a positive constant. This reasoning includes \(J=0\). By \eqref{eq:subset-cost} it has the claimed order \eqref{eq:main-budget}. For \(s=n\) it gives the full-history upper bound of Theorem~\ref{thm:feedback}.
+
+\subsection{The seed-conditional budget}
+Given all of \(U\), the timing, side, subset and hashes of a particular trial are fixed. The selected map is determined by at most \(s\) binary memberships of the provisional estimate, so its conditional entropy is at most \(s\ln2\) for every prior. In particular \(I(X;P_t\mid U)\le s\ln2\le B\) in the budgeted construction. The cell-only construction has conditional charge zero, since given \(U\) its design uses only indices, independent of truth. By independence of \(X,U\),
+\[
+ I(X;P_t\mid U)=I(X;P_t)+I(X;U\mid P_t)\ge I(X;P_t).
+\]
+Thus the marginal lower bound also bounds the stronger conditional charge, and both versions of Theorem~\ref{thm:budget} follow. In contrast, \(I(X;P_t\mid H_{t-1})=0\) identically, because \(H_{t-1}\) includes the seed and all permitted feedback that determine the next map. That charge would be vacuous in this contract.
+
+\section{Auxiliary finite repertoires and identifiability}\label{sec:library}
+The previous construction uses a large randomization family. A classical pairwise-independent derandomization \cite{hash} gives a smaller fixed repertoire. We include this auxiliary result to distinguish the information needed to select a map from the size of the repertoire.
+
+\begin{proposition}[Finite repertoire]\label{prop:library}
+For \(\eta>0\), \(B>R_\eta\), let \(q\) be the least power of two at least \(n\), \(s=\min\{q,\lfloor B/\ln2\rfloor\}\), and \(m'=2^{\lfloor\log_2m\rfloor}\). The upper order of Theorem~\ref{thm:budget} can be attained with a fixed library of at most
+\[
+ q(q-1)\min\{(m')^s,q^2 2^s\}
+\]
+named maps. In particular, for \(m=2,r=0,\eta=1/\ln n\), a polynomial-size repertoire suffices for optimal sample order with seed-conditional dependence \(O(\ln n)\).
+\end{proposition}
+\begin{proof}
+Embed the labels in \(\mathbb F_q\), where \(n\le q<2n\). Fix an \(s\)-element field subset \(D\). Draw a fresh uniform affine bijection \(a x+b\), \(a\ne0\), and let the trial subset be the embedded labels in its image of \(D\). Its size is at most \(s\). Sharp two-transitivity gives inclusion probability \(u=s/q\), with pair inclusion \(s(s-1)/(q(q-1))\le u^2\). Independently draw an affine hash \(a_hx+b_h\) with both coefficients uniform, including zero slope. For distinct inputs its two values are independent uniform field elements because the two prescribed values determine the coefficients uniquely. Project to \(\lfloor\log_2m\rfloor\) binary coordinates in a fixed field basis. This gives pairwise independent uniform hashes into \(m'\) buckets, where \(m/2<m'\le m\).
+
+There are at most \(q(q-1)\) possible subsets. For each there are at most \(q^2\) hash maps and \(2^s\) predicted membership patterns, but at most \((m')^s\) assignments of buckets on that subset. Outside the subset every label is in bucket zero. This proves the repertoire bound; the library is determined before any observations, and works for both sides. At \(m'=2\) the bound is \(q(q-1)2^s\).
+
+By Lemma~\ref{lem:score}, the score and moment bounds apply with \(u=s/q\) and \(m'\) instead of \(m\). Put \(A'=n^2/m'\), \(v'=\eta+m'q/(ns)\); then \(n/u+\eta A'=v'A'\). Use the schedule of Section~\ref{sec:algorithm} with these parameters. The halving sum for \(v'<1\) is bounded by the same geometric and logarithmic estimates, and no halving stages are needed for \(v'\ge1\). The final stage has order \(c^{-2}A'[v'+\max(x,v')]L\). Since \(q<2n\), \(m'>m/2\), and \(xL\le1\), the total is \eqref{eq:stage-total} up to constants. For the stated choice of \(s\), \eqref{eq:subset-cost} remains valid (if capped, \(s=q\ge n\)). Conditional on the seed the map still depends on at most \(s\) binary memberships, so the budget is satisfied for every prior. In the central example take \(s=\lceil\ln n\rceil\). The sample order is \(n^2\), the conditional information charge is at most \(s\ln2=O(\ln n)\), and the library is polynomial in \(n\).
+\end{proof}
+
+\paragraph{Identifiability, independently of speed.} The count-vector problem for a fixed library has classical determining-collection antecedents \cite{cantormills,erdos,lindstrom,cantor}. For a map \(P\) its one-report law determines and is determined by the plus counts in its cells, since \(c>0\) and sizes are known. If two masks have identical count vectors for all library maps, their transcript laws are identical for any adaptive selection from that library, by induction on the common history. In the binary-cell case each map supplies one independent plus count, so \(K\) maps yield at most \((n+1)^K\) count vectors.
+
+For exact folded recovery a count class can contain at most one folding class (at most two masks), since otherwise disjoint success events each have probability greater than \(1/2\) under a common output law. Hence \((n+1)^K\ge\tfrac12\binom{n}{n/2}\) and \(K=\Omega(n/\ln n)\). More generally an \(m\)-cell map has at most \(\prod_C(s_C+1)\le(1+n/m)^m\) count vectors by padding with zero sizes and AM--GM, yielding \(K=\Omega(n/[m\ln(1+n/m)])\) when that bound is nontrivial.
+
+For positive radius the binary lower remains valid for every fixed \(\alpha_0<1/2\), regardless of the cap. Conditional on any count class, draw a uniform mask within it. Its decoder output law is independent of the mask. Average success at least \(1-\delta\) implies that the class has size at most \(2V(n,r)/(1-\delta)\), where \(V(n,r)=\sum_{j\le r}\binom nj\). Each fixed output can succeed on at most two Hamming balls of radius \(r\). As \(V(n,r)\le\exp(n h(\alpha_0))\), for binary entropy \(h\) in nats with \(h(\alpha_0)<\ln2\), the counting argument still requires \(\Omega_{\alpha_0,\delta}(n/\ln n)\) binary maps.
+
+For completeness, the binary exact identifiability order is achievable without a sample-efficiency requirement. Choose \(K=\lceil C n/\ln n\rceil\) independent fair Bernoulli membership rows. The half-difference of two distinct balanced masks has \(a\) plus and \(a\) minus entries, \(a\ge1\). One row has zero dot product with it with probability \(\binom{2a}{a}/4^a\le(a+1)^{-1/2}\), by induction, and also at most \(1/2\). For \(a\le\sqrt n\), there are at most \(\exp(O(\sqrt n\ln n))\) such half-differences, overwhelmed by \(2^{-K}\). For \(a>\sqrt n\), at most \(3^n\) differences each collide with probability at most \(n^{-K/4}\); a sufficiently large \(C>4\ln3\) makes the union bound less than one. Some library of this size is therefore injective on balanced masks. Constant rows can be discarded. Counts can be estimated exactly with arbitrarily high confidence by sufficiently many repeats: possible positive-report probabilities are separated by \(c/n\), and there are finitely many maps and cells. This is eventual identifiability, not an optimal-speed guarantee.
+
+The role of Proposition~\ref{prop:library} is the simultaneous sample and selection-dependence upper bound with a polynomial-size library, not a new necessity bound for determining collections. The least repertoire size at optimal sample order, including whether \(\Theta(n/\ln n)\) binary maps suffice in the central example, is unresolved.
+
+\section{Interpretation and limitations}
+The dependence budget is relative to the prior, timing, and selected map. It does not bound storage, fresh information, or explicit recognition of a target property. An experiment can be selected based on its relation to the unknown truth without the designer representing that relation explicitly. We have studied selection of methods inside a fixed menu, not growth of the available primitive actions. The results concern optimal sample order and marginal or seed-conditional information, not a per-record requirement for a particular partition geometry.
+
+The structured-estimation separations in \cite{structured} concern different constraints and signal classes; \cite{domain} charges shared randomness rather than the information in a chosen map conditional on a seed. The query-privacy tradeoff in \cite{private} likewise concerns information inferable from selected queries, but uses a different learning and leakage contract. The information-based selection analysis in \cite{russo} uses related change-of-measure ideas. The hashing and determining-collection ingredients are classical. These differences do not establish priority for the feedback hierarchy or selection-dependence law. No conclusion is drawn about arbitrary adaptive sensing, AI training, a changing target, or acquisition of new experimental capabilities.
+
+\section*{Author contribution and AI assistance}
+This work was conducted within The Math Experiment --- The Structure of Discovery, directed by Blake A. Myers. AI systems made substantive contributions to mathematical investigation, proof development, computational checks, drafting, and independent adversarial source reviews. The author directs the research and assumes responsibility for the approved release. This is an unrefereed working paper: AI reviews and finite computational checks are not human peer review or formal verification. Comprehensive originality clearance has not been established.
+
+\begin{thebibliography}{11}
+\bibitem{ACT} J. Acharya, C. L. Canonne and H. Tyagi, Inference under Information Constraints: Lower Bounds from Chi-Square Contraction, COLT, PMLR 99 (2019), 3--17. \url{https://proceedings.mlr.press/v99/acharya19a.html}
+\bibitem{ACLST} J. Acharya, C. L. Canonne, Y. Liu, Z. Sun and H. Tyagi, Interactive Inference under Information Constraints, IEEE Transactions on Information Theory (2022), DOI 10.1109/TIT.2021.3123905; preprint arXiv:2007.10976. \url{https://arxiv.org/abs/2007.10976}
+\bibitem{structured} J. Acharya, C. L. Canonne, Z. Sun and H. Tyagi, The Role of Interactivity in Structured Estimation, COLT, PMLR 178 (2022), 1328--1355. \url{https://proceedings.mlr.press/v178/acharya22b.html}
+\bibitem{domain} J. Acharya, C. L. Canonne, Y. Han, Z. Sun and H. Tyagi, Domain Compression and its Application to Randomness-Optimal Distributed Goodness-of-Fit, COLT, PMLR 125 (2020), 3--40. \url{https://proceedings.mlr.press/v125/acharya20a.html}
+\bibitem{cantormills} D. G. Cantor and W. H. Mills, Determination of a Subset from Certain Combinatorial Properties, Canadian Journal of Mathematics 18 (1966), 42--48. \url{https://doi.org/10.4153/CJM-1966-007-2}
+\bibitem{hash} J. L. Carter and M. N. Wegman, Universal Classes of Hash Functions, Journal of Computer and System Sciences 18 (1979), 143--154. \url{https://doi.org/10.1016/0022-0000(79)90044-8}
+\bibitem{private} J. Tsitsiklis, K. Xu and Z. Xu, Private Sequential Learning, COLT, PMLR 75 (2018), 721--727. \url{https://proceedings.mlr.press/v75/tsitsiklis18a.html}
+\bibitem{russo} D. Russo and J. Zou, Controlling Bias in Adaptive Data Analysis Using Information Theory, AISTATS, PMLR 51 (2016), 1232--1240. \url{https://proceedings.mlr.press/v51/russo16.html}
+\bibitem{erdos} P. Erd\H{o}s and A. R\'enyi, On Two Problems of Information Theory, Publ. Math. Inst. Hungar. Acad. Sci. 8 (1963), 241--254.
+\bibitem{lindstrom} B. Lindstr\"om, On a Combinatory Detection Problem, Publ. Math. Inst. Hungar. Acad. Sci. 9 (1964), 195--207.
+\bibitem{cantor} D. G. Cantor, Determining a Set from the Cardinalities of Its Intersections with Other Sets, Canadian Journal of Mathematics 16 (1964), 94--97.
+\end{thebibliography}
+\end{document}
