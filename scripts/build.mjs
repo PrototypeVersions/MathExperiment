@@ -32,12 +32,14 @@ function renderSite(data, manuscriptSources={}){
       return m.startsWith("\\[")?"\n\n"+token+"\n\n":token;
    });
    if(/\\[\[\]()]/.test(body))throw Error("Unmatched math delimiter");
-   body=body.replace(/\\maketitle|\\thispagestyle\{fancy\}|\\end\{abstract\}/g,"").replace(/\\begin\{abstract\}/g,"\n\n\\section*{Abstract}\n\n").replace(/^(\\(?:section|subsection)\*?\{[^{}]+\})\s*$/gm,"\n\n$1\n\n");
+   body=body.replace(/\\label\{[^{}]+\}/g,"").replace(/\\texorpdfstring\{([^{}]*)\}\{[^{}]*\}/g,"$1").replace(/\{\[\}/g,"[").replace(/\{\]\}/g,"]");
+   body=body.replace(/\\maketitle|\\thispagestyle\{(?:fancy|plain)\}|\\end\{abstract\}/g,"").replace(/\\begin\{abstract\}/g,"\n\n\\section*{Abstract}\n\n").replace(/^(\\(?:section|subsection)\*?\{[^{}]+\})\s*$/gm,"\n\n$1\n\n");
    let sec=0,sub=0;
    const prose=t=>{
      const tags=[];
      const tag=h=>"\uE002"+(tags.push(h)-1)+"\uE003";
      let x=t.replace(/\\noindent\s*/g,"").replace(/\\S\{\}/g,"§").replace(/\\"\{o\}/g,"ö").replace(/---/g,"—").replace(/--/g,"–");
+     x=x.replace(/\\emph\{([^{}]+)\}/g,(_,a)=>tag("<em>"+esc(a)+"</em>"));
      x=x.replace(/\\textbf\{([^{}]+)\}/g,(_,a)=>tag("<strong>"+esc(a)+"</strong>")).replace(/\\url\{(https:\/\/[^{}\s]+)\}/g,(_,a)=>tag(link(a,a)));
      if(x.includes("\\"))throw Error("Unsupported manuscript prose markup: "+x.slice(0,160));
      return esc(x).replace(/\uE002(\d+)\uE003/g,(_,i)=>tags[Number(i)]).replace(/\uE000(\d+)\uE001/g,(_,i)=>esc(maths[Number(i)]));
@@ -45,7 +47,7 @@ function renderSite(data, manuscriptSources={}){
    const out=body.trim().split(/\n\s*\n/).map(b=>{
      b=b.trim();if(!b)return "";
      const h=b.match(/^\\(section|subsection)(\*?)\{([^{}]+)\}$/);
-     if(h){let label=h[3],level=h[1]==="section"?2:3;if(!h[2]){if(level===2){sec++;sub=0;label=sec+". "+label}else{label=sec+"."+(++sub)+" "+label}}return "<h"+level+">"+esc(label)+"</h"+level+">"}
+     if(h){let label=h[3],level=h[1]==="section"?2:3;if(!h[2]){if(level===2){sec++;sub=0;label=sec+". "+label}else{label=sec+"."+(++sub)+" "+label}}return "<h"+level+">"+prose(label)+"</h"+level+">"}
      const m=b.match(/^\uE000(\d+)\uE001$/);if(m&&maths[Number(m[1])].startsWith("\\["))return '<div class="manuscript-display">'+esc(maths[Number(m[1])])+'</div>';
      return "<p>"+prose(b)+"</p>";
    }).join("\n");

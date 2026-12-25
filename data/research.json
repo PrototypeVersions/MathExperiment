@@ -375,6 +375,40 @@
           "note": "Initial release. Full text, PDF and exact LaTeX source."
         }
       ]
+    },
+    {
+      "slug": "orientation-positional-information",
+      "number": "X",
+      "title": "Orientation and Positional Information in Sequential Four-Label Qubit Experiments",
+      "date": "2026-12-24",
+      "project": "adaptive-experiments",
+      "status": "Unrefereed working paper",
+      "area": "Quantum information · Sequential experiments",
+      "abstract": "In a sequential four-label quantum communication model, a single qubit undergoes local operations conditional on independently sampled label permutations. A separate decoder identifies the final label from a uniform comparison pair. Exact finite-horizon optimal success laws are obtained for uniform transitive permutation groups. For the full symmetric group, sharp contraction alternates between tetrahedral and rank-two encoding geometries; the results distinguish the value of positional knowledge from the message budget, give a sharp unknown-horizon guarantee, and show that position-blind protocols lose relative advantage. Nonuniform laws exhibit a sharp three-step uniform norm-contraction obstruction and eventual exact square optimality for matching-preserving supports under a sufficient parity-imbalance condition. A necessary onset threshold is proved; the sharp threshold remains open.",
+      "summary": "Exact qubit discrimination laws distinguish positional knowledge, encoding geometry, and the communication budget.",
+      "formula": "P<sub>L</sub> = 1/2 + (2/3)<sup>(L−1)/2</sup>/√6 &nbsp; (uniform S₄)",
+      "interpretation": "The statements concern a single-qubit fixed terminal discrimination task under the stated independent increment laws. The three-step sharpness refers to uniform norm contraction, not the terminal success bound. The sharper square-optimality threshold remains conjectural.",
+      "review": "Substantive AI contributions include mathematical exploration, derivation, computation, manuscript preparation and adversarial proof review. A final-source AI audit reconstructed the central proofs and identified a sharpness-scope correction that has been incorporated. No human specialist verification, formal verification or exhaustive originality clearance is claimed.",
+      "msc": "81P45, 94A15 (subject classification)",
+      "keywords": [
+        "Qubit discrimination",
+        "Sequential experiments",
+        "Permutation groups",
+        "Signed singular values",
+        "Positional information",
+        "Unknown horizon",
+        "Parity imbalance"
+      ],
+      "source": "https://prototypeversions.github.io/MathExperiment/papers/orientation-positional-information/v1/",
+      "versions": [
+        {
+          "version": "v1",
+          "date": "2026-12-24",
+          "html": "papers/orientation-positional-information/v1/",
+          "source": "papers/orientation-positional-information/v1/Orientation_and_Positional_Information_v1.tex",
+          "note": "Initial release. Full text and exact LaTeX source; approved PDF copy pending binary transfer."
+        }
+      ]
     }
   ],
   "journal": [
