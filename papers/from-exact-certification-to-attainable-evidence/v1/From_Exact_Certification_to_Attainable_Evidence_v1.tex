@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks,pdftitle={From Exact Certification to Attainable Evidence},pdfauthor={Blake A. Myers},pdfsubject={Unrefereed working paper, version 1},pdfkeywords={binomial mixtures, minimax testing, moment matching, quadrature}]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{The Math Experiment}}\fancyhead[R]{\small Working paper $\cdot$ v1}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}\newcommand{\R}{\mathbb R}\newcommand{\TV}{\operatorname{TV}}\newcommand{\KL}{\operatorname{KL}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\one}{\mathbf 1}
+\title{\LARGE From Exact Certification to Attainable Evidence\\[5pt]\large Sharp Specimen Costs for a Labeled Binomial Mixture with Unknown Calibration}
+\author{Blake A. Myers\\\small The Math Experiment --- The Structure of Discovery}
+\date{26 December 2026\\\small Version 1 $\cdot$ Unrefereed working paper}
+\begin{document}
+\maketitle
+\begin{abstract}
+A reference experiment can distinguish latent descriptions in its exact law without permitting efficient inference from samples. We quantify this gap in a labeled binomial-mixture experiment. The null has uniform latent reference probability and a common increasing binary cut at one half; alternatives may have arbitrary shared reference calibration and nonzero worst compatible disagreement between two target ports. For reference width $R$, the exact ambiguity is $A=1/[(\lfloor R/2\rfloor+1)(\lceil R/2\rceil+1)]$. Above that ambiguity, at alternative level $\epsilon$ and confidence $1-\delta$, the optimal deterministic specimen cap is bounded below and above by absolute constants times $\epsilon\log(1/\delta)/(\epsilon-A)^2$ multiplied by $\exp(c(R\epsilon^2)^{-1/3})$ and $\exp(C(R\epsilon^2)^{-1/3})$, respectively. This holds even against adaptive within-specimen protocols. The lower bound uses local endpoint quadrature; the upper uses two independent pilots and a signed polynomial score with a uniformly controlled relative second moment. It yields a calibration-free upper confidence bound. The thresholds for exact separation, polynomial specimen cost, and optimal specimen cost have distinct asymptotic orders.
+\end{abstract}
+\noindent\textbf{Keywords:} binomial mixtures; moment matching; partial identification; minimax testing; quadrature; experimental access.
+
+\section{Model and theorem}
+Each fresh independent specimen has bias $t\in[0,1]$ drawn from a probability measure $\mu$. References are conditionally iid Bernoulli$(t)$. The target port outcomes have conditional success probabilities $a(t),b(t)$ and are independent of the full reference vector conditional on $t$. Their joint coupling is unspecified. The ports share $\mu$, and only one target can be observed per specimen. A protocol may adapt its port choice, order and number of reference reads (at most $R$ per specimen), interleave specimens and discard them. Randomization is independent of the world. Count all specimens by creation, including discarded ones. The null is the single known law $\mu=$ Lebesgue measure, $a=b=\one\{t\ge 1/2\}$. The rival class allows any $\mu$ and measurable $a,b$. Define
+\begin{equation} W=\int\min(a+b,2-a-b)\,d\mu.\label{eq:W}\end{equation}
+This is the supremum of the probability of unflipped disagreement over compatible conditional couplings: the joint success mass can be as low as $\max(0,a+b-1)$, with all four joint cells nonnegative. $W$ is not the observed physical disagreement.
+
+Choose a fresh fair port independently per specimen and ignore identity. With $g=(a+b)/2$ let $\nu_1=g\mu$ and $\nu_0=(1-g)\mu$. Then $W$ is twice the common mass of $\nu_0$ and $\nu_1$, defined as their pointwise minimum against a common dominating measure. Any nonnegative pair of total mass one is realizable using equal conditional port marginals. Under the null, $\nu_0,\nu_1$ are the adjacent half-interval Lebesgue restrictions.
+
+For nonnegative integers $j,R$ write $D_j=(\lfloor j/2\rfloor+1)(\lceil j/2\rceil+1)$ and $A=1/D_R$. Let $T_*$ be the smallest deterministic specimen cap for testing the null against $W\ge\epsilon$ with both errors at most $\delta$, where $0<\epsilon,\delta\le1/4$. All logarithms are natural. If $\epsilon\le A$, $T_*=\infty$. Otherwise $R\ge3$; set $q=(R\epsilon^2)^{-1/3}$.
+\begin{theorem}[Specimen cost]\label{thm:main}
+There exist absolute constants $c,C>0$ such that, for $\epsilon>A$,
+\begin{equation}\label{eq:main}
+ c\frac{\epsilon\log(1/\delta)}{(\epsilon-A)^2}e^{cq}
+ \le T_*\le C\frac{\epsilon\log(1/\delta)}{(\epsilon-A)^2}e^{Cq}.
+\end{equation}
+The upper-bound observations can be collected using at most $R$ reference reads per specimen, targets last, and fresh fair port coins. No computational complexity bound for implementing a score is claimed. Constants in the two exponents need not match.
+\end{theorem}
+\textbf{Reduction.} In the equal-port subclass a table of independent complete lists of $R$ reference bits and one target label simulates any admissible protocol by revealing entries on demand, with unused rows padded to the cap. Adaptive target choice is irrelevant in this subclass. Full-list order conditional on the count and label is uniform and can be reconstructed independently. Conversely independent full lists with fair port coins implement a pooled test for every rival. Thus the minimax cap is exactly that of the iid pooled count-label experiment. This equivalence relies on the single-target and independent-reset contracts, and is not a statement about total reference cost.
+
+\section{Exact-law ambiguity}
+The pooled observation law through width $R$ gives moments of $\nu_y$ through degree $R$ (all-success prefixes), and these moments determine every list probability (expand the failure factors). For $j=2m+\beta$, $\beta=0,1$, define shifted Jacobi polynomials
+\begin{equation}
+ J_i(x)=\frac{1}{i!x^\beta}\frac{d^i}{dx^i}[(x-1)^i x^{i+\beta}].
+\end{equation}
+Use the polynomial extension at zero. Integration by parts makes $J_i$ orthogonal to all lower degrees for weight $x^\beta$ on $[0,1]$; the endpoint terms vanish. Its leading coefficient is $\binom{2i+\beta}{i}$, so its squared norm is this coefficient times the beta integral $(i+\beta)!i!/(2i+\beta+1)!$, namely $1/(2i+\beta+1)$. Leibniz gives
+\begin{equation}
+ J_i(x)=\sum_{k=0}^i\binom{i}{k}\binom{i+\beta}{k}(x-1)^k x^{i-k}.
+\end{equation}
+In particular $J_i(1)=1$ and all Taylor coefficients at one are nonnegative. Put
+\begin{equation}
+ p(x)=D_j^{-1}\sum_{i=0}^m(2i+\beta+1)J_i(x),\qquad F_j(x)=x^\beta p(x)^2.
+\end{equation}
+The weights sum to $D_j$. Reproduction gives $\int_0^1 x^\beta p(x)r(x)\,dx=r(1)/D_j$ for every polynomial $r$ of degree at most $m$; hence $\int_0^1 F_j=1/D_j$ and $F_j(1)=1$. The polynomial is nonnegative on $x\ge0$, and
+\begin{equation}\label{eq:symmetric}
+ F_j(1+u)+F_j(1-u)\ge2\quad(u\in\R)
+\end{equation}
+by cancellation of odd Taylor terms. For even $j$ it is a square on the entire real line.
+
+For any competing label measures matching the null moments through $R$, use $F_R(2t)$ on label zero and $F_R(2-2t)$ on label one. Both are nonnegative on the physical interval, their sum is at least two, and their total expectation under the null is $A$. Integrating against common and residual parts bounds $W$ by $A$.
+
+For equality construct positive endpoint quadrature. Reproduction makes $p$ orthogonal to lower degrees for $x^\beta(1-x)\,dx$; a sign-change argument (multiply by the product of interior sign-change factors if fewer than $m$) gives $m$ simple roots in $(0,1)$. Include these roots and one, plus zero if $\beta=1$. Interpolation on these nodes, followed by division of a degree-$j$ polynomial by $x^\beta(x-1)p(x)$, shows exactness through degree $j$: the quotient has degree at most $m-1$ and the integral of the divided term is zero. Weights are positive by testing squares of cardinal polynomials when $\beta=0$. When $\beta=1$, use $xp^2$ for node one, $(1-x)p^2/p(0)^2$ for node zero, and normalized $x(1-x)(p/(x-r))^2$ for each interior root $r$. These witnesses are nonnegative, one at their own node, zero at all others, and of degree at most $j$. The endpoint mass at one is $\int_0^1 F_j=1/D_j$. The same argument covers $m=0$. Scale and reflect the two rules to the two half-intervals. Their only shared node is the cut with mass $A/2$ each. Thus $W=A$ and the whole observed law agrees with the null. This proves exact impossibility for $\epsilon\le A$, including widths zero through two in the specified $\epsilon$ range.
+
+\section{Lower specimen bound}
+Write $P$ for the null full-list law. For two simple hypotheses with both errors at most $\delta$, the data-processing inequality gives product KL at least $(1-2\delta)\log((1-\delta)/\delta)$, comparable to $\log(1/\delta)$. Alternatively the affinity $\rho=\sum_i\sqrt{P_iQ_i}$ obeys $\rho^T\le2\sqrt{\delta(1-\delta)}$ by applying the binary decision and Cauchy--Schwarz; TV bounds $1-\rho$ from above.
+
+For $q\ge32$, set $n=\lfloor q/16\rfloor$, $h=\epsilon D_n$. Since $\epsilon>A$, $D_R\le R^2$ implies $q<R$. We have $n\ge2$, $q/32\le n\le q/16$, $D_n\le4n^2$, and $Rh^2=D_n^2/q^3\le n/256$. In particular $h^2\le n/(256R)<1/4096$. Replace the two intervals of length $h$ adjacent to the cut by the scaled endpoint quadratures of degree $n$; outside retain the null. This gives a pair $Q$ with $W=2h/D_n=2\epsilon$. Use equal ports and independent mixtures per specimen.
+
+Relative to fair product signs $X_i\in\{-1,1\}$ and counting measure for labels, the reference likelihood at $z=2t-1$ is $\prod_i(1+zX_i)$. For each label the difference $f_y$ in observed densities has zero Walsh coefficients through degree $n$, and coefficient magnitude at most $2h(2h)^j$ on degree $j>n$, by local support and matching. Orthogonality gives, for the degree-$j$ component,
+\begin{equation}
+ \|f_{yj}\|_2\le 2h(4eRh^2/j)^{j/2}\le2h4^{-j}.
+\end{equation}
+The last step uses $Rh^2\le n/256$ and $j>n$. Summing gives $\TV(P,Q)\le Ch4^{-n}\le C\epsilon e^{-cq}$, and $\TV\le2h<1/2$ by the changed latent mass. If $\epsilon\ge2A$, the relative gap factor is bounded, $Q$ is a valid rival, and $-\log\rho\le C\TV$. Binary affinity and tensorization prove the lower bound in this case.
+
+If $\epsilon<2A$, then $q^3>D_R^2/(4R)\ge R^3/64$, hence $R<4q$. For either label and every string the null density is at least $c/R$: integrate on the one-sided interval $|z|\le1/(4R)$ where all factors are at least $1-1/(4R)$. Consequently
+\[
+ \chi^2(Q\Vert P)\le CRh^2 16^{-n}\le C\epsilon e^{-cq}
+\]
+by $R<4q$, $h=\epsilon D_n$, $\epsilon\le1/4$, and absorption of polynomial factors. Mix the latent pair defining $Q$ in fraction $\theta=(\epsilon-A)/(2\epsilon-A)$ with the exact extremizer from Section 2. The common mass is concave, so the mixed world has $W\ge\epsilon$; its observed chi-square divergence from $P$ is multiplied by $\theta^2\le(\epsilon-A)^2/\epsilon^2$. Using $\KL\le\chi^2$ gives the stated lower bound. Using TV alone on this mixture would not give the quadratic gap factor.
+
+For $q<32$ and $\epsilon\ge2A$, flip the null label independently with probability $\epsilon/2$. It gives $W=\epsilon$, and the event that all $T$ rows are unflipped has probability $(1-\epsilon/2)^T$, on which acceptance is at least $1-\delta$. Thus $T\ge c\log(1/\delta)/\epsilon$. Both additional factors in (\ref{eq:main}) are bounded. For $q<32$ and $\epsilon<2A$, $R<128$ and $\epsilon>A$ is bounded below by an absolute positive number. Mix the exact extremizer with the uniform-bias fair-label law in proportion $(\epsilon-A)/(1-A)$. All null cells are positive; for this finite width set the chi-square divergence before mixing is bounded by an absolute constant. After mixing, $\KL\le C(\epsilon-A)^2/\epsilon$ (the weaker form suffices). This proves the remaining lower bound.
+
+\section{Upper specimen bound: global certificate}
+Let $n$ be the least even integer at least $512\max(1,q)$. If $R<4n$ use the global score for the label-specific $F_R$ in Section 2, estimating powers of $t$ (or $1-t$) by products of distinct reference bits (or complements). By independence it is unbiased. The sum of absolute power coefficients is $\exp(O(R))$: expand the displayed binomial expression, bound each binomial by the appropriate power of two, use the normalized kernel weights summing to one, and note that coefficient $\ell_1$ norm is submultiplicative and substituting $2t$ costs at most $2^R$. The same bound applies to the absolute score. Its null mean $A$ and all rival means at least $\epsilon$ give a threshold $(A+\epsilon)/2$, with Hoeffding requiring $O(\exp(O(R))\log(1/\delta)/(\epsilon-A)^2)$ specimens. Since $R=O(1+q)$ in this branch and $1/\epsilon<D_R$, the extra polynomial factor is absorbed by $\exp(Cq)$ and an absolute constant.
+
+\section{Upper specimen bound: localized certificate with two pilots}
+Now $R\ge4n$. Let $a=1/2$ (we also establish bounds at any fixed center $a\in[0,1]$), $w=32\sqrt{n/R}$, $u=(t-a)/w$. Here the center $a$ is distinct from the port-success function $a(t)$ in Section 1. Take two independent pilot blocks of $m=\lfloor R/4\rfloor\ge R/8$ bits. Their means pass if within $w/2$ of $a$ (inclusive); write $G,H$ for the indicators. Use $n$ further independent groups of $\lfloor R/(2n)\rfloor\ge R/(4n)$ bits; the total number used is at most $R$. Let $L_i$ denote each of the group means minus $a$ divided by $w$, with $\E L_i=u$ and $\Var L_i\le1/32^2$ conditional on $t$. With $P_y(u)=F_n(1+(-1)^yu)$, estimate each monomial $u^j$ by product of the first $j$ variables $L_i$ (empty product one) to form the unbiased signed estimate $\widehat P_y$. The absolute Taylor coefficient sum of $F_n(1+u)$ is $F_n(2)\le8^n$: the binomial formula bounds $J_i(2)\le2^i\binom{2i}{i}\le8^i$ for $\beta=0$, and the normalized kernel is a weighted average before squaring. Therefore by independence of groups and the triangle inequality,
+\begin{equation}\label{eq:norm}
+ \|\widehat P_y\|_{L^2\mid t,y}\le8^n(1+|u|)^n.
+\end{equation}
+Do not treat the estimates of different powers as independent.
+
+If both pilots pass, set $D=0$. Otherwise predict label one above $a$ and zero below using the first failing pilot, and set $D$ twice the indicator of disagreement with that prediction. Define
+\begin{equation}\label{eq:score}
+ Z=D+GH\widehat P_y+G/n^2.
+\end{equation}
+The penalty uses only the first pilot. Conditional on $t$ and the pilot values, the expected score for each hypothetical label is nonnegative and the sum for the two labels is at least two (if both pass use the square and its symmetric sum; otherwise use the default prediction). Thus for any shared calibration and pooled label probabilities, $M=\E Z\ge W$. Scores on individual records may be negative.
+
+Write $g=\E G=\E H$ conditional on $t$, and $d=\E D$ conditional on $t,y$. At $|u|\ge1$ Hoeffding gives
+\[
+ g\le\exp(-Rw^2u^2/16)=\exp(-64nu^2).
+\]
+Indeed the necessary one-sided crossing distance is at least $w|u|/2$. By conditional independence of the two pilots and estimation groups given $t,y$,
+\[
+ \E[(GH\widehat P_y)^2\mid t,y]\le g^2 64^n(1+|u|)^{2n}\le g256^n.
+\]
+For $|u|\le1$ use $g\le1$. Otherwise use $(1+|u|)^2\le4u^2$ and $u^2\exp(-64u^2)\le1$. The conditional mean of $Z$ is $d+g^2P_y(u)+g/n^2$, and $D^2=2D$. Since $(x+y+z)^2\le3(x^2+y^2+z^2)$,
+\begin{equation}
+ \E[Z^2\mid t,y]\le6d+3g(256^n+n^{-4})\le4096^n\E[Z\mid t,y].
+\end{equation}
+The last inequality follows from $n\ge2$ and $n^2\le4^n$. Integrating gives the uniform relative second-moment bound
+\begin{equation}\label{eq:relative}
+ \E Z^2\le VM,\qquad V=4096^n,
+\end{equation}
+for every rival. The independent second pilot absorbs polynomial tail growth; the first-pilot penalty supplies a floor. Merely using the same single acceptance event for the polynomial and the penalty does not justify this bound: the second moment can have twice the polynomial growth of the mean, while the common rare-event factor cancels in their ratio.
+
+Under the uniform increasing cut at center $a$, an erroneous failing pilot costs at most $4\exp(-256n(|u|+1/2)^2)$ in expected default score by a union bound. For $|u|\le1$ the polynomial on the true label is $F_n(1-|u|)$, and its integrated contribution is at most $2w/D_n$; the penalty contributes at most $2w/n^2$. Beyond $|u|=1$ the true-label polynomial is bounded by $(8|u|)^n$ by the coefficient sum. Hence the polynomial and penalty contributions there are bounded by
+\[
+ g[(8|u|)^n+n^{-2}]\le2\exp(-60nu^2),
+\]
+using $\log(8x)\le4x^2$ for $x\ge1$. Integrate with $dt=w\,du$ and extend these positive tails to infinity. For the default tail use $(x+1/2)^2\ge x+1/4$ for $x\ge0$; for the outer tail use $x^2\ge x$ for $x\ge1$. As $D_n\ge n^2/4$, summing bounds yields $M_0\le20w/n^2$, also for truncated windows at physical endpoints. Here
+\[
+ M_0\le\frac{640}{\sqrt R n^{3/2}}\le\epsilon/4
+\]
+since $n\ge512\max(1,q)$ and $q^3=1/(R\epsilon^2)$. This proves the null expectation bound even when $w>1/2$.
+
+Use blocks of $m_b=\lceil32V/\epsilon\rceil$ fresh specimens. Reject on block mean greater than $\epsilon/2$. Under the null the variance of the block mean is at most $VM_0/m_b$; a margin at least $\epsilon/4$ gives error at most $4V/(m_b\epsilon)$. Under an alternative $M\ge\epsilon$, margin at least $M/2$ gives error at most $4V/(m_bM)$. Both are at most $1/8$. Majority over the least odd number of independent blocks at least $(32/9)\log(1/\delta)$ achieves both errors at most $\delta$ by Hoeffding. The cap is $O(\exp(Cq)\log(1/\delta)/\epsilon)$, no worse than the asserted bound. This completes Theorem~\ref{thm:main}.
+
+\section{Validation and consequences}
+\begin{corollary}[Calibration-free confidence]\label{cor:confidence}
+For the localized score (\ref{eq:score}) with deterministic $V$ as above, using fresh blocks of size $m_b$ and an odd number $k$, the statistic
+\begin{equation}
+ \min\{1,\max(0,2\operatorname{median}(\text{block means}),32V/m_b)\}
+\end{equation}
+is an upper confidence bound on $W$ with coverage at least $1-\exp(-9k/32)$.
+\end{corollary}
+For $M\le32V/m_b$ coverage of $W$ is automatic. Otherwise a block below $M/2$ has probability at most $4V/(m_bM)<1/8$, and the majority tail is at most $\exp(-9k/32)$. Coverage holds even conditional on an earlier history selecting any center $a$ and valid score parameters, provided validation rows are fresh; no uniform-calibration assumption is used on the rival side. The chance of obtaining a small bound under a favorable null is a separate claim. The result certifies $W$ within the stipulated contract, not the actual pairing, physical repeatability, independence or calibration itself.
+\begin{corollary}[Three width thresholds]\label{cor:width}
+Exact separation holds if and only if
+\begin{equation}\label{eq:cutoff}
+ R\ge\left\lceil 2\sqrt{\lfloor1/\epsilon\rfloor+1}\right\rceil-2,
+\end{equation}
+a cutoff asymptotic to $2/\sqrt\epsilon$. At fixed confidence, if $R\sim b\epsilon^{-1/2}$ for a fixed $b>2$, the specimen cost is exponential in $\epsilon^{-1/2}$. A polynomial specimen budget as $\epsilon\to0$ requires $R=\Omega(\epsilon^{-2}/\log^3(1/\epsilon))$, and that width order suffices for some polynomial. Optimal specimen order $\log(1/\delta)/\epsilon$ requires and suffices $R=\Omega(\epsilon^{-2})$.
+\end{corollary}
+Indeed $D_R=\lfloor(R+2)^2/4\rfloor$, so $D_R>1/\epsilon$ gives (\ref{eq:cutoff}). The remaining statements follow by substituting $q$ and the gap factor in Theorem~\ref{thm:main}. No exact polynomial degree or sharp constants in the intermediate exponent are asserted.
+
+For the smooth strictly positive label-density rival subclass the minimax risk at each finite cap is unchanged. Smooth the common and residual submeasures separately by a mass-preserving smooth approximate identity supported arbitrarily close to original points in $[0,1]$ (normalize the truncated kernel in its output coordinate); then mix a vanishing amount of the uniform fair-label law. $W$ remains at least $\epsilon$ by concavity, and count-label laws and their finite products converge in TV. Equal ports realize the approximants; continuity transfers worst risks by the pooled-experiment reduction in Section 1, not necessarily exact attainment by a single smooth law. This argument distinguishes an indistinguishable law from an indistinguishable limit.
+
+\section{Context and limitations}
+Population-of-parameters estimation in binomial mixtures is an established subject. The local-moment-matching and Bernstein-polynomial tools of Vinayak et al.~\cite{vinayak} (in particular Propositions 4.1--4.3), and Han et al.~\cite{han}, are close antecedents. Kania et al.~\cite{kania} develop minimax testing of binomial random effects using Wasserstein separation, providing a particularly relevant testing comparison. Here one label is observed per specimen and the target is worst compatible overlap, not Wasserstein recovery of the calibration distribution. $W$ is discontinuous in the weak/Wasserstein topology of the latent pair: opposite labels of mass $1/2$ each at distinct parameters have $W=0$ however small the separation, but coalescence yields $W=1$. Local endpoint quadrature converts a window of length $h$ into common mass of order $h/n^2$. The finite moment total-variation hierarchy of Lasserre~\cite{lasserre} is a close optimization comparison; convex hypothesis testing via affinity is established~\cite{gjn}. These connections motivate careful priority work, not a claim of originality.
+
+The problem here has a single known null and bounds a specimen cap, not total reference usage, runtime or general experimental power. Unknown cut, arbitrary calibration on the null side, multiple switches, and sharp local constants are separate questions. The result separates exact identifiability from statistical attainability; validation can survive an incorrect planning calibration, given the same observation and coupling contract. This is not a general theory of intelligence.
+
+\paragraph{Research provenance and status.} This work was developed under the author's direction with substantial AI assistance in mathematical investigation, proof construction, adversarial checking, counterexample discovery, proof repair and manuscript preparation. Independent AI mathematical reviews challenged the arguments, including an earlier unsuccessful single-pilot variance argument, and reviewed the consolidated core proof. Such reviews and finite computational checks are not human peer review or certification of correctness or originality. This is an unrefereed working paper.
+
+\begin{thebibliography}{9}
+\bibitem{vinayak} R. K. Vinayak, W. Kong, G. Valiant and S. Kakade. Maximum likelihood estimation for learning populations of parameters. \emph{Proceedings of the 36th International Conference on Machine Learning}, PMLR 97:6448--6457, 2019. \url{https://proceedings.mlr.press/v97/vinayak19a.html}.
+\bibitem{han} Y. Han, J. Jiao and T. Weissman. Local moment matching: A unified methodology for symmetric functional estimation and distribution estimation under Wasserstein distance. \emph{Proceedings of the 31st Conference on Learning Theory}, PMLR 75:3189--3221, 2018. \url{https://proceedings.mlr.press/v75/han18b.html}.
+\bibitem{kania} L. Kania, L. Wasserman and S. Balakrishnan. Testing random effects for binomial data. Preprint, arXiv:2504.13977, 2025. \url{https://arxiv.org/abs/2504.13977}.
+\bibitem{lasserre} J. B. Lasserre. A hierarchy of convex relaxations for the total variation distance. arXiv:2401.01086, first posted 2024; revised version. \url{https://arxiv.org/abs/2401.01086}.
+\bibitem{gjn} A. Goldenshluger, A. Juditsky and A. Nemirovski. Hypothesis testing by convex optimization. \emph{Electronic Journal of Statistics} 9(2):1645--1712, 2015. \href{https://doi.org/10.1214/15-EJS1054}{doi:10.1214/15-EJS1054}.
+\end{thebibliography}
+\end{document}
