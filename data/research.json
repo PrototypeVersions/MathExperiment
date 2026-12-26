@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "author": "Blake A. Myers",
   "projects": [
     {
@@ -443,9 +443,67 @@
           "note": "Initial release. Exact author-approved PDF and LaTeX source."
         }
       ]
+    },
+    {
+      "slug": "from-exact-certification-to-attainable-evidence",
+      "number": "XII",
+      "title": "From Exact Certification to Attainable Evidence: Sharp Specimen Costs for a Labeled Binomial Mixture with Unknown Calibration",
+      "date": "2026-12-26",
+      "project": "adaptive-experiments",
+      "status": "Unrefereed working paper",
+      "area": "Mathematical statistics · Experimental access",
+      "abstract": "A reference experiment can distinguish latent descriptions in its exact law without permitting efficient inference from samples. For a known uniform latent calibration and balanced increasing binary threshold null, against arbitrary shared rival calibrations, the paper determines exact worst compatible disagreement at reference width R. Above this ambiguity, matching specimen-cap bounds up to constants in the exponent quantify dependence on width, alternative level, confidence and proximity to the exact ambiguity boundary. The upper bound uses two independent pilot groups and a signed polynomial certificate; the lower uses local endpoint quadrature. The thresholds for exact separation, polynomial specimen cost and optimal specimen cost have distinct asymptotic orders.",
+      "summary": "Exact identifiability can coexist with exponentially expensive evidence acquisition; sharp width-dependent bounds distinguish three regimes.",
+      "formula": "A = 1/[(⌊R/2⌋+1)(⌈R/2⌉+1)]",
+      "interpretation": "For 0 < ε, δ ≤ 1/4, separation is impossible if ε ≤ A. Otherwise the optimal specimen cap is bounded below and above by absolute constants times ε ln(1/δ)/(ε−A)² multiplied by exp(c(Rε²)<sup>−1/3</sup>) and exp(C(Rε²)<sup>−1/3</sup>), respectively. The theorem concerns a single known balanced null, arbitrary shared rival calibrations, one target per independent specimen, and a fixed per-specimen reference cap. It does not identify actual physical couplings, bound computational runtime or establish a general theory of discovery.",
+      "review": "The work was developed under the author's direction with substantial AI assistance in mathematical investigation, proof construction, counterexample discovery, proof repair, drafting and adversarial source review. Independent AI audits found and repaired an earlier variance-bound error; the consolidated core proof passed final-source review with an exact-width wording correction. The typeset rendering was checked against the corrected source. No human peer review, formal proof certification or comprehensive originality clearance is claimed.",
+      "msc": "62G10, 62F03 (subject classification)",
+      "keywords": [
+        "Binomial mixtures",
+        "Moment matching",
+        "Partial identification",
+        "Minimax testing",
+        "Quadrature",
+        "Experimental access"
+      ],
+      "source": "https://prototypeversions.github.io/MathExperiment/papers/from-exact-certification-to-attainable-evidence/v1/From_Exact_Certification_to_Attainable_Evidence_v1.pdf",
+      "versions": [
+        {
+          "version": "v1",
+          "date": "2026-12-26",
+          "pdf": "papers/from-exact-certification-to-attainable-evidence/v1/From_Exact_Certification_to_Attainable_Evidence_v1.pdf",
+          "source": "papers/from-exact-certification-to-attainable-evidence/v1/From_Exact_Certification_to_Attainable_Evidence_v1.tex",
+          "note": "Initial release. Exact author-approved PDF and LaTeX source."
+        }
+      ]
     }
   ],
   "journal": [
+    {
+      "slug": "exact-certification-attainable-evidence",
+      "date": "2026-12-26",
+      "type": "Publication",
+      "status": "Unrefereed working paper",
+      "project": "adaptive-experiments",
+      "title": "From exact certification to attainable evidence",
+      "summary": "Paper XII distinguishes exact compatibility from the statistical cost of obtaining reliable evidence.",
+      "formula": "R<sub>exact</sub> ∼ 2/√ε; &nbsp; R<sub>poly</sub> ≍ ε<sup>−2</sup>/ln³(1/ε); &nbsp; R<sub>optimal</sub> ≍ ε<sup>−2</sup>",
+      "body": [
+        "In the stipulated labeled binomial-mixture experiment, exact observations determine finitely many moments. The maximal overlap compatible with the balanced threshold null is given by positive endpoint quadratures.",
+        "The specimen-cap bounds quantify the exponential price that can persist above the exact separation threshold. A two-pilot certificate controls statistical error even under arbitrary rival calibration. These width thresholds refer to the specified known null, independent specimen resets, one target and bounded reference width, not a universal resource law.",
+        "The manuscript credits established moment matching, quadrature, binomial mixture and convex-testing methods. An earlier proof defect was identified and repaired in AI review; the corrected core passed a subsequent AI source audit. The paper remains unrefereed, and originality is unresolved."
+      ],
+      "sources": [
+        [
+          "Paper XII · v1 PDF",
+          "https://prototypeversions.github.io/MathExperiment/papers/from-exact-certification-to-attainable-evidence/v1/From_Exact_Certification_to_Attainable_Evidence_v1.pdf"
+        ],
+        [
+          "Exact LaTeX source",
+          "https://prototypeversions.github.io/MathExperiment/papers/from-exact-certification-to-attainable-evidence/v1/From_Exact_Certification_to_Attainable_Evidence_v1.tex"
+        ]
+      ]
+    },
     {
       "slug": "sharp-universal-history-counts-preprint",
       "date": "2026-12-23",
