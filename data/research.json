@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2027-01-01",
   "author": "Blake A. Myers",
   "projects": [
     {
@@ -476,9 +476,69 @@
           "note": "Initial release. Exact author-approved PDF and LaTeX source."
         }
       ]
+    },
+    {
+      "slug": "hidden-irreversibility",
+      "number": "XIII",
+      "title": "Sharp Statistical Limits for Detecting Hidden Irreversibility with a Binary Sensor",
+      "date": "2027-01-01",
+      "project": "adaptive-experiments",
+      "status": "Unrefereed working paper",
+      "area": "Mathematical statistics · Hidden Markov models",
+      "credit": "The Math Experiment · Research directed by Blake A. Myers",
+      "citationAuthor": "The Math Experiment (research directed by Blake A. Myers)",
+      "abstract": "We study detailed-balance testing for stationary finite-state Markov chains observed through a fixed binary state sensor with distinct response probabilities. A quantitative converse bounds the hidden transition skew via finite-word reversal discrepancies and a sharp product of centered transition singular values. Under a uniform transition floor, a least singular value lower bound s and a skew threshold a give minimax sample order [a(s+a)s^(2n−5)]^(−2) for fixed dimension n and sufficiently small s+a. Uniform full-history relative-entropy bounds establish the lower rate. For fixed continuous-time alternatives with a visible slow complex pair, equilibrium rejection and direction testing have different costs, depending on the sampling phase and equilibrium model class.",
+      "summary": "Sharp singular-value-dependent testing bounds distinguish hidden irreversibility, equilibrium rejection and the direction of a recording.",
+      "formula": "N<sub>*</sub>(s,a) ≍ [a(s+a)s<sup>2n−5</sup>]<sup>−2</sup>",
+      "interpretation": "The minimax rate concerns the specified stationary finite-state chains, fixed distinct binary responses, transition floor and deterministic consecutive-record testing. The continuous-time results use a known alternative, fixed regular sampling, a simple slow complex pair and specified phase intervals. The direction-testing row requires a nonvanishing cubic contrast with a positive margin. The equilibrium nulls in that part can have unrestricted finite hidden size and no common mixing bound. The results are not general calorimetry, a universal direction-of-time law, or a lower bound against adaptive sampling times.",
+      "review": "Research directed by Blake A. Myers; extensive AI mathematical development, drafting and internal review, including independent proof reconstruction and exact-source review. The final audit supported the four theorems and prompted corrections to scope, statistical quantifiers and attribution. The approved version preserves the revised mathematical content and has been compiled and visually checked. No human peer review, formal proof certification or comprehensive originality clearance is claimed.",
+      "msc": "62M05, 60J10 (subject classification)",
+      "keywords": [
+        "Hidden Markov models",
+        "Detailed balance",
+        "Time reversal",
+        "Minimax testing",
+        "Singular values",
+        "Finite temporal resolution"
+      ],
+      "source": "https://prototypeversions.github.io/MathExperiment/papers/hidden-irreversibility/v1/Hidden_Irreversibility_v1.pdf",
+      "versions": [
+        {
+          "version": "v1",
+          "date": "2027-01-01",
+          "pdf": "papers/hidden-irreversibility/v1/Hidden_Irreversibility_v1.pdf",
+          "source": "papers/hidden-irreversibility/v1/Hidden_Irreversibility_v1.tex",
+          "note": "Initial release. Exact approved PDF and corresponding LaTeX source; research directed by Blake A. Myers."
+        }
+      ]
     }
   ],
   "journal": [
+    {
+      "slug": "hidden-irreversibility-working-paper",
+      "date": "2027-01-01",
+      "type": "Publication",
+      "status": "Unrefereed working paper",
+      "project": "adaptive-experiments",
+      "title": "Detecting hidden irreversibility with a binary sensor",
+      "summary": "Paper XIII separates rejecting equilibrium from determining the direction of a recording, under explicitly specified observation models.",
+      "formula": "N<sub>*</sub>(s,a) ≍ [a(s+a)s<sup>2n−5</sup>]<sup>−2</sup>",
+      "body": [
+        "The paper proves a sharp singular-value-dependent finite-word converse and minimax testing order for a class of stationary finite-state hidden Markov models. The hard family approaches independence; the upper bound holds across the stated class.",
+        "For fixed continuous-time alternatives in the stated phase bands, a reversible continuous-time null and a reversible discrete-time null can require different sample sizes. Identifying the direction of the same recording has a separate, generally higher cost, under the cubic-contrast condition. No optimal adaptive timing or universal physical interpretation is claimed.",
+        "The approved paper is a working paper of The Math Experiment, directed by Blake A. Myers, with extensive AI mathematical contributions and internal adversarial review disclosed. The final source and exact compiled PDF are available; no human peer review or priority claim."
+      ],
+      "sources": [
+        [
+          "Paper XIII · v1 PDF",
+          "https://prototypeversions.github.io/MathExperiment/papers/hidden-irreversibility/v1/Hidden_Irreversibility_v1.pdf"
+        ],
+        [
+          "Exact LaTeX source",
+          "https://prototypeversions.github.io/MathExperiment/papers/hidden-irreversibility/v1/Hidden_Irreversibility_v1.tex"
+        ]
+      ]
+    },
     {
       "slug": "exact-certification-attainable-evidence",
       "date": "2026-12-26",
