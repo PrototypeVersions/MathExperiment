@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp Statistical Limits for Detecting Hidden Irreversibility with a Binary Sensor},pdfauthor={The Math Experiment -- Research directed by Blake A. Myers},pdfsubject={Unrefereed mathematical working paper},pdfkeywords={hidden Markov model, detailed balance, time reversal, minimax testing, singular values}}
+\usepackage{microtype}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{3em}
+\title{Sharp Statistical Limits for Detecting Hidden Irreversibility with a Binary Sensor}
+\author{The Math Experiment --- The Structure of Discovery\\\small Research directed by Blake A. Myers}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\textbf{Working paper --- Version 1.0 --- 1 January 2027. Unrefereed.}
+
+The mathematical development, drafting and internal scrutiny of this paper involved extensive AI assistance, including mathematical proof development by GPT, Astra and Claude, and an additional exact-source AI review. Blake A. Myers directed the research and approved the substantive manuscript. The paper has not undergone human peer review or formal certification.
+
+\begin{abstract}
+
+We study detailed-balance testing for stationary finite-state Markov chains observed through a fixed binary state sensor with distinct response probabilities. We prove a quantitative converse: the largest time-reversal discrepancy of words through length $2n-2$ controls the hidden transition skew multiplied by a sharp product of the centered transition singular values. Under a uniform transition probability floor, a lower bound $s$ on the least centered singular value and a skew threshold $a$ give, for sufficiently small $s+a$, minimax sample order $[a(s+a)s^{2n-5}]^{-2}$ for fixed hidden dimension $n$. A geometric-mean reversible comparator and uniform full-history relative-entropy bounds establish the lower rate without independent-block assumptions. For $n\ge4$ the worst-case exponent differs from the generic affine-family direction-testing exponent near independent dynamics. For fixed continuous-time alternatives with a visible slow complex pair, we further distinguish the resources needed to reject an equilibrium explanation from those needed to identify the direction of time, and show how the equilibrium model class affects the cost. The results concern statistical accessibility in specified hidden Markov models, not calorimetry or unrestricted physical inference.
+
+\end{abstract}
+\textbf{Keywords:} hidden Markov model; detailed balance; time reversal; minimax testing; singular values; finite temporal resolution.
+
+\section{Introduction and observation model}
+
+A system may be irreversible without its observed process exhibiting a readily measurable reversal discrepancy. We distinguish three questions: whether a particular hidden process is identifiable from exact observable laws, whether a sample suffices for testing detailed balance in a specified model class, and whether it suffices to distinguish a known process from its known reverse. The latter two are different statistical tasks. Our aim is a quantitative analysis under fixed, separated but noisy state responses, allowing the transition to approach rank deficiency.
+
+The qualitative role of full transition rank, ergodicity and distinct emission distributions is classical; see Alexandrovich, Holzmann and Leister [1]. Chen [2] gives explicit three-state reversal criteria and flux formulas, including the determinant dependence when emissions have rank two. Ellison et al. [3] discuss finite reversal comparison through probabilistic representations. Nilsson [12] establishes sharp finite-word bounds for deterministic labels in the stated label-count regime and uses alternating pairings; those mask identities do not hold for distinct noisy binary responses. That approach was a precursor to the earlier finite-word investigation here; our quantitative argument uses a weighted reachable basis and skew cancellation. The approach to independence as a statistical degeneration has been studied sharply for two-state HMM parameter learning by Abraham, Gassiat and Naulet [4]. Pham et al. [5, Theorem 3.1] derive separation-dependent inverse inequalities for Gaussian HMMs, including coalescing emission centers. Our object is a product bound for the antisymmetric component with separated binary emissions and possibly collapsing transition singular values, and a matching test against an unknown reversible null. None of these distinctions by themselves establishes priority.
+
+For physical interpretation, observed path divergence under suitable reversal-compatible measurement is a lower bound on hidden path divergence [6]; equilibrium can impose more restrictions than reversal invariance of an observed law [7,8]. Aznagulov [9, Eq. (3)] obtains a sharp spectral sample-cost law for fully visible normal alternatives with a minimum time gap and causal schedules; a marked two-clock protocol handles adverse sampling phases, and Eq. (12) gives a window for specified nonnormal cases. Petkov [10] gives a nonnormal example with a reversible completion sharing a slow real mode, and controls symmetric-score tests against unrestricted hidden equilibrium nulls. These works are particularly close to our continuous-time discussion. We consider noisy binary alternatives at fixed regular cadence, not optimization over causal timing or expected stopped counts. We adapt the positive-operator tilt method of Petkov [10, Lemma 6.2]: for the negative product score on a fixed grid the first-order form is directly nonpositive, and the proof applies to PSD reversible kernels with memoryless emissions, including squares of discrete reversible kernels. We do not invoke [10] as a direct specialization or claim an unrestricted causal-timing lower bound. No originality is claimed for reflection positivity or the general idea of exponential observation cost.
+
+Fix $n\ge3$. Let $X_j$ be a stationary Markov chain with row-stochastic transition $P$ and stationary probabilities $\pi_i>0$. Conditional on the entire hidden path, emissions $Y_j\in\{0,1\}$ are independent, with success probabilities $d_i$ in state $i$. Put
+\[
+u_i=\sqrt{\pi_i},\quad T=\operatorname{diag}(u)P\operatorname{diag}(u)^{-1},\quad
+J=uu^T,\quad C=I-J,\quad B=T-J,\quad D=\operatorname{diag}(d).
+\]
+Thus $Tu=T^Tu=u$ and $B$ acts on $V=u^\perp$. The Euclidean operator norm is used. Jensen's inequality in the stationary law gives $\|T\|\le1$. Let $t_1\ge\cdots\ge t_m$ be the singular values of $B$ on $V$, $m=n-1$. Set $\rho=\|T-T^T\|$. Detailed balance is equivalent to $\rho=0$.
+
+For a word $w=w_1\cdots w_k$, write
+\[
+p(w)=u^T D_{w_1} T D_{w_2}\cdots T D_{w_k}u,\qquad D_1=D,\quad D_0=I-D,\quad p(\varnothing)=1.
+\]
+The stationary reverse transition has stationary-coordinate matrix $T^T$, and the same memoryless state sensor yields the reversed word law $p(w^R)$. We write $\delta=\max_{|w|\le 2n-2}|p(w)-p(w^R)|$. We use ordinary time reversal with time-even states. Path entropy production is dimensionless in the model and does not specify physical heat without additional assumptions.
+
+Constants in the deterministic bound depend only on $n$, a positive stationary mass floor and a positive lower bound on pairwise sensor separation. For interior sensors put $d_*=\min_i\{d_i,1-d_i\}>0$; the corresponding response probabilities lie in $[d_*,1-d_*]$. Statistical constants in Sections 3--4 may also depend on the response floor; Lemma 1 additionally depends on $b,C_0$, Proposition 1 on its fixed direction, and Theorem 4 on its fixed alternative and compact phase band. Its equilibrium nulls need no common dimension, sensor or mixing bound. No uniformity in growing alternative dimension is claimed. The relation $\lesssim$ hides the constants appropriate to the stated contract, and $\asymp$ means matching upper and lower orders.
+
+\section{A sharp spectral converse}
+
+
+\subsection*{Theorem 1 (deterministic converse)}
+
+Let $n\ge3$. In a stationary Markov chain with transition P and positive stationary vector $\pi$, state i reports success independently on each visit with probability $d_i\in[0,1]$. Assume the $d_i$ are all distinct. Set
+
+\[
+u_i=\sqrt{\pi_i},\quad T=\operatorname{diag}(u)P\operatorname{diag}(u)^{-1},
+\quad D=\operatorname{diag}(d),\quad B=T-uu^T,\quad m=n-1 .
+\]
+
+Both T and its transpose fix u. Jensen's inequality and stationarity imply $\|T\|=1$. Let $t_1\ge\cdots\ge t_m$ be the singular values of B restricted to $u^\perp$. Define
+
+\[
+\rho=\|T-T^T\|,\quad
+\delta=\max_{|w|\le 2n-2}|p(w)-p(w^R)|.
+\]
+
+Then
+
+\begin{equation*}
+\boxed{\quad \delta\ \gtrsim\ \rho\,t_1 t_2 (t_3\cdots t_m)^2
+=\rho\,|\det P|\,t_3\cdots t_m .\quad} \tag{1}
+\end{equation*}
+
+In particular, if $t_m\ge s>0$, then
+$\delta\gtrsim \rho(s+\rho)s^{2n-5}$, since $t_1\ge\max(s,\rho/2)$. Section 4 proves sharpness of this product for fixed distinct interior responses, sufficiently small prescribed centered singular values, and every feasible positive skew size. No uniformity in growing $n$ is intended.
+
+\textbf{Proof overview.}
+
+At three states (1) reduces to a flux times an absolute determinant up to sensor and stationary factors, in agreement with Chen's lag-one versus lag-two triple. At general n, just inverting two matrices of word vectors loses powers of small singular values. Alternation saves one power. A further loss, important when dissipation stays positive, is avoided because the largest remaining error acts to first order like a symmetric matrix after multiplication by the transition. The proof below isolates this cancellation.
+
+\subsection{A basis made of short observations}
+
+If $P$ is singular, the right-hand side of (1) vanishes. Assume invertibility. For a word w define
+$x_w=T D_{w_1}\cdots T D_{w_k}u$, $D_1=D,D_0=I-D$, including $x_\varnothing=u$. Define $y_w$ by replacing T with $T^T$. Use paired linear combinations, always with identical coefficients for x and y.
+
+Construct an orthonormal basis $e_1=u,\ldots,e_n$ with positive decreasing (nonstrict) weights $r_1=1,\ldots,r_n$. At step i, let $\Pi$ project off the first $i-1$ basis vectors. Take
+
+\[
+r_i=\max_{j<i,\ M\in\{T,TD\}}\|\Pi M r_j e_j\|
+\]
+
+and take $e_i$ in the direction of a maximizing residual. A stall would give a proper invariant subspace containing u for T and TD, hence for D by invertibility. But $u,Du,\ldots,D^{n-1}u$ span by Vandermonde. Weights do not increase, since old residuals only shrink and the newly available maps are contractions.
+
+Put $R=[r_1 e_1,\ldots,r_n e_n]$. Every entry of $R^{-1}MR$ is bounded by 1. Below the diagonal this follows from the choice at that row, elsewhere from contraction and weight ordering. Moreover each $r_i e_i$ is a combination of $x_w$ of length at most $i-1$ with coefficient sum in absolute value bounded in terms of n alone. Indeed use the maximizing column and subtract its earlier projections, whose coefficients in the weighted basis have modulus at most 1. Prepending T is summation over two possible outcomes and TD prepends success. This induction does not divide by a small pivot. For example coefficient bounds $4^{i-1}$ suffice by summing a geometric series. Taking the matching y combinations defines a linear map A from the x basis to its y counterpart, with $Au=u$.
+
+\subsection{Volumes and the small directions}
+
+Write $C=I-uu^T$, $R_j$ for the first j columns of R and
+$Z_j=C[R_j,\ D R_j]$, viewed as a map into $u^\perp$. Products of the first k singular values of a matrix X are denoted by $V_k(X)$ with $V_0=1$. They are maximal k-dimensional volume expansion factors by singular value decomposition.
+
+For $1\le i\le j\le m$,
+
+\begin{equation*}
+\sigma_i(Z_j)\gtrsim r_i,\qquad
+V_i(B Z_j)\lesssim r_2\cdots r_{i+1}. \tag{2}
+\end{equation*}
+
+For the first bound, $F_i=\operatorname{span}(e_1,\ldots,e_i)$ contains u, and $F_i+DF_i$ has dimension at least $i+1$ by the same Vandermonde argument. Projection off u leaves rank at least i. The unweighted ith singular value has a uniform positive minimum by compactness of all such frames, admissible u and separated d. Scaling the first i pairs of columns costs at most $r_i$ as a lower factor. For the second bound use $C T=B$, so $B Z_j=C[T R_j,TD R_j]$. Both right-side blocks have bounded coefficients in R. After projection the first weight is removed. This proves (2).
+
+On any i-plane in $u^\perp$ the volume factor of B is at least the product of its i smallest singular values. Apply this to the top i output directions of $Z_i$ and cancel common weights in (2). Thus
+
+\begin{equation*}
+r_{i+1}\gtrsim t_{m-i+1}\cdots t_m,\quad
+r_n\gtrsim|\det P|,\qquad
+r_{n-2}\gtrsim b:=t_3\cdots t_m . \tag{3}
+\end{equation*}
+
+The last bound includes $n=3$ by $r_1=1$. We need more when the next-to-last weight is small. Set
+
+\[
+q=r_{n-1}/b,\qquad t=t_1,\qquad H=F_{n-2}.
+\]
+
+\textbf{Geometric estimate.} There exists a unit $v\perp u$ such that for $z=Bv$,
+
+\begin{equation*}
+\|B-zv^T\|\lesssim q,\qquad
+\|\operatorname{proj}_H v\|+\|\operatorname{proj}_H Dv\|\lesssim q/t. \tag{4}
+\end{equation*}
+
+To see this, write $Z=Z_{m-1}$ with singular values $\mu_1,\ldots,\mu_m$ on $u^\perp$ (pad with zeros). Choose v as its last left singular vector. Use the plane $v^\perp\cap u^\perp$ of dimension $m-1$. On that plane B has volume expansion at least its restricted operator norm times $t_3\cdots t_m=b$, by singular-value interlacing for a codimension-one restriction. Apply this to the first $m-1$ singular directions of Z. By (2),
+
+\[
+\|B|_{v^\perp\cap u^\perp}\|\, b\,\mu_1\cdots\mu_{m-1}
+\ \le V_{m-1}(BZ)\lesssim r_2\cdots r_m .
+\]
+
+Cancellation yields the first bound of (4). For the second, we claim
+
+\begin{equation*}
+V_{m-1}(BZ)\ \ge\ t b\,\mu_1\cdots\mu_{m-2}\mu_m. \tag{5}
+\end{equation*}
+
+This is trivial if $\mu_m=0$. Otherwise replace Z by $W=(ZZ^T)^{1/2}$ on the m-dimensional centered space, without changing the singular values of BZ. The left side is $|\det(BW)|\,\|W^{-1}B^{-1}\|$ on that space. A unit vector a in the bottom two eigendirections of W can be chosen perpendicular to a top right singular direction of B. Then $\|W^{-1}a\|\ge 1/\mu_{m-1}$ and $\|Ba\|\le t_2$. Test the inverse on $Ba$. This gives (5), including $m=2$. By (2) it follows that $\mu_m\lesssim r_{m-1}r_m/(tb)=r_{n-2}q/t$. The row $v^T Z$ has norm $\mu_m$, and every column weight used in H is at least $r_{n-2}$. This proves (4).
+
+\subsection{What the data control}
+
+For any two words $w$ and $v$,
+
+\[
+y_w^T T^{-1} x_v=p(w^R v),\qquad
+y_w^T D_a x_v=p(w^R a v).
+\]
+
+These identities follow by multiplying the definitions, using $D_a^T=D_a$ and $Tu=T^Tu=u$. The left word is read in reverse order. The inverse removes one of the two adjacent transitions, including the case of empty words. Reversal interchanges $w$ and $v$. Summing over a gives the identity insertion. Consequently the three skew matrices
+
+\[
+S=A^T-A,\quad K=A^T D-D A,\quad N=A^T T^{-1}-T^{-T} A
+\]
+
+all satisfy, for $i\ne j$,
+
+\[
+|e_i^T M e_j|\lesssim \delta/(r_i r_j),\qquad M\in\{S,K,N\}.
+\]
+
+Indeed the maximal length needed is $(i-1)+(j-1)+1\le 2n-2$ because the two indices differ. Diagonal entries are zero. With $\eta=\delta/(r_n r_{n-1})$ we obtain
+
+\begin{equation*}
+\|M\|\lesssim\eta,\qquad
+\|M\operatorname{proj}_H\|\lesssim\eta\,r_{n-1}/r_{n-2}\lesssim\eta q. \tag{6}
+\end{equation*}
+
+A simple inversion used twice below is the following. Set $U=A^T-I$. Then
+
+\[
+U^Tu=0,\qquad UD-DU=K-DS .
+\]
+
+The off-diagonal entries of U follow by division by $d_j-d_i$ and the diagonals follow from $U^T u=0$. In particular $\|U\|\lesssim\eta$, and for \emph{any} matrix V,
+
+\begin{equation*}
+\|U-V\|\lesssim \|K-DS-(VD-DV)\|+\|V^T u\|. \tag{7}
+\end{equation*}
+
+This is where pairwise separation and the stationary mass floor are used quantitatively.
+
+\subsection{The cancellation and conclusion}
+
+We show $\rho\lesssim\eta q$. Write $\operatorname{skew}(X)=X-X^T$. From the definition of N,
+
+\[
+-\operatorname{skew}(AT)=T^T N T.
+\]
+
+Project onto $u^\perp$ on both sides. The right becomes $B^T N B$, of norm $\lesssim\eta t q$ by (4), since the rank-one self-pairing vanishes and the remainder has norm at most both t and a constant times q. On this centered space it remains to control the skew part of $(A-I)B$ up to projection. The crude bound $\lesssim\eta t$ suffices when $q/t$ is above a fixed small constant.
+
+Suppose then that $q/t$ is small. The vectors $v,Dv$ are uniformly independent. Indeed their dependence would make v a coordinate vector by separation, contradicting $v\perp u$ and the mass floor. Compactness makes the bound uniform. By (4) their projections off H are still uniformly independent and span the two-dimensional $H^\perp$. Any alternating matrix supported there is a scalar times the exterior product of those projections. By (6) the terms involving H have norm $\lesssim\eta q$, and replacing the projected vectors by $v,Dv$ costs $\lesssim\eta q/t$. Hence for $L=v(Dv)^T-(Dv)v^T$,
+
+\[
+S=\alpha L+O(\eta q/t),\qquad K=\beta L+O(\eta q/t),
+\qquad |\alpha|+|\beta|\lesssim\eta .
+\]
+
+All matrix errors use operator norm. Put $V=(\beta I-\alpha D)vv^T$. Its commutator with D equals $(\beta I-\alpha D)L$. Also $\|V^T u\|\lesssim\eta q/t$ by (4) since $u\in H$. Equation (7) gives
+
+\[
+A-I=v v^T(\beta I-\alpha D)+O(\eta q/t).
+\]
+
+Multiply by $B=zv^T+O(q)$. The leading product is a scalar multiple of $vv^T$ and is symmetric. The rest costs $\lesssim\eta q$. Thus the skew of the centered part of $(A-I)B$ has that bound in both regimes. As $T-T^T$ already annihilates u on both sides, subtraction now gives
+
+\[
+\rho\lesssim\eta q=\delta/(r_n b).
+\]
+
+Use (3) to prove (1). No smallness of $\delta$ or closeness of A to the identity was presumed.
+
+
+\section{Minimax testing from a single trajectory}
+
+
+\subsection*{Theorem 2 (composite testing rate)}
+
+Fix $n\ge3$ and a known sensor with distinct responses strictly between 0 and 1. Require $P_{ij}\ge1/(2n)$, $t_m\ge s>0$. The unknown null ranges over all detailed-balance chains in this class. The unknown alternative has $\rho\ge a>0$. Define $N_*(s,a)$ to be the least deterministic record length for a test with each error probability at most $1/4$, uniformly over its corresponding hypothesis class. For all sufficiently small $s+a$ the minimax required number of observations is
+
+\begin{equation*}
+N_*(s,a)\asymp [a(s+a)s^{2n-5}]^{-2}. \tag{8}
+\end{equation*}
+
+The constants are uniform over both scales in that region. The sample size is deterministic, and both error bounds are required uniformly in the respective composite classes. The lower bound uses a single known alternative and a single known reversible null. It also holds for distinguishing that alternative from its own known reverse, and the upper order holds for that pair as well. With direct state observations the minimax cost is $\asymp a^{-2}$.
+
+Equivalently, replace the alternative by hidden path entropy production per transition at least $e>0$, where
+
+\[
+\mathcal E(P)=\sum_{ij}\pi_i P_{ij}\log\frac{\pi_iP_{ij}}{\pi_jP_{ji}} .
+\]
+
+Then replace a in (8) by $\sqrt e$, with the corresponding smallness condition. Indeed $\pi_i\ge1/(2n)$ and the fluxes are bounded below. Pairing opposite fluxes and applying the mean value theorem to log shows $\mathcal E\asymp\|\operatorname{diag}(\pi)P-P^T\operatorname{diag}(\pi)\|_F^2\asymp\rho^2$. Constants in a can be rescaled in both directions. Logs are natural. This is a path-law quantity with all states even under time reversal.
+
+\subsection{Upper bound without learning the transition}
+
+The reverse transition is $P^*_{ij}=\pi_jP_{ji}/\pi_i$. For either trajectory law multiply the state path probability by $\prod_i \Pr(Y_i=y_i\mid X_i=x_i)$. This factor is unchanged when both records are reversed. Thus observing the reversed hidden path through this same sensor gives exactly the reversed output law. Every null has $\delta=0$.
+
+Let $L=2n-2$. Estimate every word probability of lengths 1 through L by its frequency among all starting positions with a complete block. For each indicator, lags less than the block length cost at most one each in covariance. At lag $k\ge l$ for length l, conditioning on the ending hidden state of the first block bounds the covariance in absolute value by $2^{-(k-l+1)}$. Indeed the row minorization gives contraction by at most 1/2 and the probability of the future block given its starting state lies in $[0,1]$. For $N\ge 2L$ each frequency has variance at most $2(2L+1)/N$. A union bound and Chebyshev put all errors within $b_N=\sqrt{8(2L+1)\sum_{l=1}^L 2^l/N}$ with probability at least 3/4. Reject when any empirical reversal gap exceeds $2b_N$. By (1) power suffices once $4b_N$ is strictly smaller than a constant times $a(s+a)s^{2n-5}$. The test uses n and the mixing guarantee. It needs neither the transition nor the direction of the current. This upper bound also permits unknown sensor responses subject to fixed separation. With observed states the identical argument for fluxes on adjacent pairs gives the stated direct upper rate.
+
+\subsection{Construction with both a reversed alternative and an equilibrium null}
+
+Take uniform $\pi$. In the space of state functions orthonormalize $1,d,d^2,\ldots,d^{n-1}$ with positive leading coefficients and uniform inner product. In Euclidean coordinates divide the resulting vectors by $\sqrt n$. Index this basis $f_0=u,f_1,\ldots,f_{n-1}$. Multiplying by d raises degree by at most one and is self-adjoint. Thus D is tridiagonal with positive adjacent entries $\gamma_i=f_{i-1}^T D f_i$ by leading coefficients. Failure uses $I-D$.
+
+Set $h=n-2$, $l=n-1$, $p=s+a$, $q=s$, $x=\sqrt{pq}$. In this basis set $P=uu^T+B$ with B zero on u, equal to $sI$ on 1 through $h-1$, and with the following block on h and l. For $P_0$ use the second block instead.
+
+\[
+B_{\{h,l\}}=\begin{pmatrix}0&p\\q&0\end{pmatrix},
+\qquad
+(B_0)_{\{h,l\}}=\begin{pmatrix}0&x\\x&0\end{pmatrix}.
+\]
+
+The reverse uses the transposed first block. In state coordinates all are doubly stochastic and every entry lies between $1/n-p$ and $1/n+p$. Take $p\le1/(2n)$ and smaller as needed below. All centered singular values are at least s. For P they are p and $n-2$ copies of s, and $\rho=a$. The comparison $P_0$ is symmetric. All three models have full real Hankel rank: the forward and backward word vectors span by Section 2.1, and the word Hankel factorization uses the invertible middle matrix $T^{-1}$.
+
+The sensor here is fixed as the scale parameters vary; reversibility of the hidden path is compared under that same time-even state readout.
+
+\subsection{Exact equality through length L\ensuremath{-}1}
+
+Write the probability of w as $u^T D_{w_1} P D_{w_2}\cdots P D_{w_k}u$. Expand each P as a reset $uu^T$ plus B. Resets cut the scalar product into a product of interval coefficients $c_B(w)=u^T D_{w_1} B D_{w_2}\cdots B D_{w_k}u$ on the consecutive pieces, with no B for a singleton. Equivalently sum over all interval partitions. These are signed terms, with no probabilistic interpretation required.
+
+In any nonzero path of a coefficient that uses the last block, the first such transition must be $h\to l$ and the last $l\to h$. Before the first and after the last, only lower modes are available, and each sensor moves by at most one. This costs at least h sensor factors on each flank and at least $h-1$ factors of s there on each side. A path with only two special transitions has identical weight under all three chains by $pq=x^2$. Any differing term must have at least three special transitions, with at least two intervening readings. Thus it costs at least $2h+2=L$ readings. This argument also excludes extra flank detours as a source of earlier differences.
+
+At equality there are exactly three consecutive special transitions and the two flanks are forced. Take the difference of events with h successes at each end and middle pair (unobserved, success) versus (success, unobserved). Here unobserved means summing either binary outcome at that site. These events are reverses. All terms involving a reset cancel. The difference at h from the central block is $(B^2 D B-B D B^2)_{hh}=pq(q-p)\gamma_l$. The full difference is therefore
+
+\begin{equation*}
+-\left(\prod_{i=1}^h\gamma_i^2\right)\gamma_l\, G,
+\qquad G=a p q\,s^{2h-2}=a(s+a)s^{2n-5}. \tag{9}
+\end{equation*}
+
+The all-success word cancels, leaving a single word versus its reverse. The null gap is zero, so at least one of these word probabilities differs from the null by at least half the absolute value in (9). This is both a sharp first reversal length and a sharp first departure from that null. The upper order of the latter gaps also follows below. With $s=a=\epsilon$ the maximal same-prefix prediction discrepancy has order $\epsilon^{2n-3}$ and the sample cost is $\Theta(\epsilon^{-4n+6})$. An affine family with fixed stationary weights, fixed state sensor and transition affine in epsilon has word degree at most length minus one. In our class (1) and (9) give a stronger quantitative statement independent of such a parametrization.
+
+\subsection{Full-history lower bound}
+
+Let $B'$ denote either comparison. For a k-letter coefficient the ordinary norm bound is $|c_B|\le p^{k-1}$. The path argument gives the uniform comparison
+
+\begin{equation*}
+|c_B(w)-c_{B'}(w)|\le
+\begin{cases}
+0 & k<L,\\
+k n^{2k} G\,p^{k-L} & k\ge L .
+\end{cases} \tag{10}
+\end{equation*}
+
+Indeed factor out $s^{2h-2}pq$ from each potentially different term by retaining the two mandatory flanks and first and last special transitions. At most k remaining transition factors can differ. Each difference is at most a in absolute value because $q\le x\le p$, and each remaining undifferenced transition is at most p. Telescoping leaves $k-1-(2h-2)-2-1=k-L$ powers of p. Sensor entries have modulus at most 1, and the displayed path count overestimates the number of index choices. The zero patterns agree. At $k=L$ this also bounds word differences because products involving resets agree.
+
+Fix any word of length j. Let $b_i$ be the conditional probability of its ith letter given the preceding prefix under the first law. All these and the primed probabilities are at least $d_*$. Partition at the last reset and divide by the prefix probability. Exactly
+
+\[
+b_j=\sum_{k=1}^j
+\frac{c_B(w_{j-k+1:j})}{b_{j-k+1}\cdots b_{j-1}}.
+\]
+
+Take the difference for the same word using primed conditionals. The coefficient differences contribute at most $C G$ by summing (10) times $d_*^{-(k-1)}$, for $p<d_* /(2n^2)$, say. For the denominators the difference of products of $k-1$ reciprocals is at most $(k-1)d_*^{-k}$ times the maximum previous conditional difference. Its multiplier summed against $p^{k-1}$ for $k\ge2$ is less than 1/2 for sufficiently small p. Induction now gives $|b_j-b'_j|\le2CG$ for every j and prefix. All smallness requirements are independent of the ratio $a/s$.
+
+Conditional Bernoulli KL is bounded by chi-square, hence at most a constant times $G^2$. The chain rule yields
+
+\[
+D_{\rm KL}(\mathbb P_{1:N}\|\mathbb P'_{1:N})\lesssim NG^2.
+\]
+
+The same bound holds in the other direction. Pinsker and the necessary total variation of at least 1/2 give the lower bound in (8) for arbitrary tests. The known forward versus reverse upper bound uses the signed gap in (9) and the same variance argument. Directly observed paths have identical initial laws and per-step KL at most $O(a^2)$ against either comparison, since all entries are bounded below and $|p-x|,|x-q|\le a$. This proves the direct lower bound. No assumption of independent blocks, infinite-history interchange or regular local asymptotic normality is needed.
+
+
+\section{Sharpness and the generic affine regime}
+
+
+\subsection*{Lemma 1 (short contrasts and full-history comparison)}
+
+Write $f=CDu$ and $A_D=CDC|_V$. For a word $w$ of length $k$ define its no-reset coefficient $c_B(w)=u^T D_{w_1} B D_{w_2}\cdots B D_{w_k}u$. It is bounded by $\|B\|^{k-1}$. The coefficients for lengths at most three coincide under $B\mapsto B^T$: the two endpoint factors project onto $\pm f$ and the middle factor, if present, is symmetric.
+
+More generally consider two models with the same stationary weights and sensor and centered matrices of norms at most $\beta$. If their no-reset coefficient differences vanish for $k<b$ and are bounded by $C_0^k g\beta^{k-b}$ for $k\ge b$, then for sufficiently small $\beta$ the conditional probability after every finite common prefix differs by at most $C_1g$, and the relative entropy of $N$ consecutive emissions is bounded by $C_2Ng^2$ in either direction. Here $b$ is fixed and the response floor is positive. The proof is the reciprocal-product induction of Section 3.4: the coefficient-difference series is geometric for small $\beta$, and the denominator-difference multiplier on the preceding maximal conditional discrepancy is $O(\beta)$, less than $1/2$. This proof does not assume independent blocks. The conditional bound also implies an all-length word probability bound $O(g)$, because each conditional is at most $1-d_*$ and telescoping $k$ factors gives at most $C_1 g k(1-d_*)^{k-1}$, uniformly in $k$.
+
+
+
+\subsection*{Theorem 3 (full spectral sharpness)}
+
+Fix $n\ge3$ and distinct interior binary response probabilities. There are positive constants $t_0,c,C$ such that for every $t_0\ge t_1\ge\cdots\ge t_m>0$ and every $0<\rho\le t_1+t_2$, there exists a stationary chain with uniform weights, the prescribed centered singular spectrum, and skew norm $\rho$. All its transitions are at least $1/(2n)$. Its first reversal-distinguishing length is $L=2n-2$. Put
+\[
+G=\rho\,t_1t_2(t_3\cdots t_m)^2.
+\]
+Then $cG\le\delta\le CG$, the maximum reversal discrepancy at any length is at most $CG$, and the forward-versus-reverse conditional prediction gap is at most $CG$ uniformly over every finite common prefix. Distinguishing these two known laws from a single consecutive record costs $\Theta(G^{-2})$ observations, where the count is the least deterministic horizon with both errors at most $1/4$. This covers the feasible skew range: the two largest singular values of a nonzero real skew matrix are both its norm, and the Ky Fan 2-singular-value-sum triangle inequality yields $2\rho\le2(t_1+t_2)$.
+
+\textbf{Proof.} Use the orthogonal polynomial basis of Section 3.2, with $h=n-2$ and $l=n-1$. Assign diagonal weights $t_3,\ldots,t_m$ to modes $1,\ldots,h-1$. On the last two modes use
+\[
+M=R(\alpha)\operatorname{diag}(t_1,t_2)R(\beta)^T,
+\]
+where $R(\theta)$ is planar rotation. Its skew entry is $(t_1+t_2)\sin(\alpha-\beta)$, so the required skew size is attainable. Take $P=J+B$ in these coordinates, where $B$ is zero on the constant mode, with the indicated diagonal and terminal blocks on the centered modes. Uniform stationarity and the transition floor follow from $\|B\|=t_1\le1/(2n)$.
+
+In the no-reset word coefficients, separate the paths by the positions of their transitions in the last block. Group consecutive transitions there into maximal runs. By tridiagonality, each run is entered and left at mode $h$. For fixed intervening sensors the summed contribution of a run of $j$ transitions is
+\[
+F_j(M)=(M D'_1 M\cdots D'_{j-1}M)_{hh},
+\]
+where the $D'_i$ are the symmetric two-dimensional sensor restrictions. Factors outside runs are unchanged by transposing the transition. Both $F_1$ and $F_2$ are invariant under transpose, the second because the transpose of a scalar is itself. A differing run needs at least three transitions; the two flanks each require at least $h$ sensor factors to reach and return from the terminal block. Thus no difference occurs before $L=2h+2$. Whenever such a run is present the path crosses every lower mode at least once in each direction, giving a factor $(t_3\cdots t_m)^2$.
+
+For $j\ge3$, write $\zeta=M_{21}-M_{12}$. The polynomial $F_j(M)-F_j(M^T)$ vanishes if $\zeta=0$. It also vanishes when $\det M=0$: for a rank-one matrix $M=xy^T$ its value before subtraction is $x_hy_h\prod_i(y^TD'_i x)$, which is unchanged by swapping $x,y$. These identities hold over the complex numbers as well. The linear skew polynomial and the determinant are coprime and irreducible, so their product divides the difference polynomial. For the determinant divisibility, one may work where $M_{11}\ne0$, substitute $M_{22}=M_{12}M_{21}/M_{11}$, and use polynomial division followed by coprimality with $M_{11}$. This also explains why the factorization is not an estimate that degenerates at small skew or determinant.
+
+Let $q(M)=\zeta\det M$ and let $E$ be a fixed matrix with $q(E)\ne0$. To control the homogeneous quotient of degree $j-3$, first suppose $\|M\|\le1$. The univariate cubic $q(M+zE)$ has leading coefficient $q(E)$. Some radius in $[1,2]$ stays at least $1/8$ away from the moduli of its three roots, because their excluded intervals have total length at most $3/4$. On the corresponding circle, $|q(M+zE)|$ is bounded below by a positive constant. The matrices on the circle have bounded norm, and each sensor restriction has norm at most one. The maximum principle applied to the polynomial quotient along this complex line gives an upper bound $C_0^j$ at $M$. Homogeneity then gives
+\[
+|F_j(M)-F_j(M^T)|\le C_0^j\,\rho t_1t_2\,t_1^{j-3}.
+\]
+For a word of length $k\ge L$, telescope the products over runs for each fixed path of outside factors. Each differing run contributes the preceding estimate; all other transition factors are bounded by $t_1$, except for the two mandatory copies of each lower weight which are retained. There are $k-1$ transition factors in total, of which $2(h-1)$ are retained outside the block and three are retained in the differing block. The remaining exponent is $k-1-2(h-1)-3=k-L$. The number of patterns and telescoping terms is at most exponential in $k$ at fixed $n$. Hence the no-reset coefficient difference is bounded by $C_1^k G t_1^{k-L}$. Lemma 1 applies and gives the uniform prediction and word-probability bounds and the KL upper bound and hence the sample-size lower bound for direction testing.
+
+At length $L$, choose success flanks and the middle pair $(I,D)$ versus $(D,I)$. Any differing path has minimal flanks and precisely three terminal transitions. Cayley--Hamilton gives
+\[
+(M^2D'M-MD'M^2)_{hh}
+=-\det M(D'M-MD')_{hh}.
+\]
+Its magnitude is $t_1t_2\rho\gamma_l$, where $\gamma_l>0$ is the last adjacent coefficient of the success sensor. The flanks supply $(\prod_{i=1}^h\gamma_i^2)(t_3\cdots t_m)^2$. Resets and all shorter runs cancel. The all-success word cancels in the middle marginalization, leaving a single binary word versus its reverse. This proves the positive length-$L$ gap with the asserted order. Estimating that word under the common mixing floor gives the upper order for the known-pair test. $\square$
+
+\subsection*{Proposition 1 (generic affine families)}
+
+For fixed stationary weights and distinct interior sensor, let $T_t=J+t\widehat B$ with $\widehat B u=\widehat B^Tu=0$ and $\widehat B$ fixed. Use the deterministic count and two error bounds of Theorem 3. Put
+\[
+g(\widehat B)=f^T\widehat B(A_D\widehat B-\widehat B A_D)\widehat B f .
+\]
+If $g(\widehat B)\ne0$, known forward-versus-reverse testing costs $\Theta(t^{-6})$ as $t\downarrow0$, for every fixed $n\ge3$. The polynomial $g$ is nonzero on the space of centered matrices, so its zero set has Lebesgue measure zero on that space.
+
+\textbf{Proof.} All words through length three agree under reversal, and at length four success endpoints with middle insertions $(D,I)$ and $(I,D)$ have signed gap $t^3g(\widehat B)$ (up to the ordering convention). The reset expansion shows that shorter pieces cancel. Lemma 1 gives the lower order with $b=4$, and the length-four contrast gives the upper order since the chains mix uniformly for small $t$. To see the polynomial is not identically zero, restrict $\widehat B$ to the first two centered orthogonal polynomial modes with zero action on the complement. If $e_1=f/\|f\|$ and $e_2$ is the next mode, then $(A_D)_{21}\ne0$. The three-state determinant dependence is already present in Chen [2, Theorem 4.3], where the unequal gaps span four consecutive slots. Direct $2\times2$ multiplication gives
+\[
+g(\widehat B)=\|f\|^2 (A_D)_{21}(\widehat B_{21}-\widehat B_{12})\det(\widehat B|_{\operatorname{span}(e_1,e_2)}).
+\]
+The right side can be nonzero. $\square$
+
+In the comparable-scale regime $s=a=t$, the class minimax exponent is $4n-6$, whereas a fixed affine family with nonvanishing cubic contrast has direction exponent $6$. More quantitatively, for bounded centered directions $\widehat B$ and a uniform mixing floor, the length-four test alone gives an upper order $t^{-6}|g(\widehat B)|^{-2}$ whenever the contrast is nonzero. Thus a sequence of such instances requiring at least order $t^{-(4n-6)}$ for direction testing must have $|g(\widehat B)|\lesssim t^{2n-6}$. For $n\ge4$ this forces proximity to the zero set of the fourth-order contrast on a compact set of directions. It is a necessary condition, not a characterization of all worst-case sequences or a claim of genericity over all physical systems. At $n=3$ the exponents coincide.
+
+\section{Fixed continuous-time alternatives and equilibrium nulls}
+
+Here we fix the alternative generator and sensor. At each specified spacing $\tau$, the count is the least deterministic record length for a test allowed to know the alternative generator, its sensor and $\tau$, with false-negative probability at that alternative and supremum false-positive probability over the indicated null each at most $1/4$. For direction testing the two specified laws are known and each error is at most $1/4$. The null for equilibrium testing may have arbitrary finite dimension, arbitrary stationary law and arbitrary fixed memoryless binary sensor, with time-even states. We do not require a null mixing floor in the following binary result. The direction question instead compares the specified forward alternative to its specified reverse.
+
+\textbf{Theorem 4 (slow complex pair).} Let an irreducible finite-state generator $Q$ have a simple slowest nonzero conjugate pair $-\gamma\pm i\omega$, $\gamma,\omega>0$, with all other nonzero eigenvalues having real part strictly less than $-\gamma$. Apply the similarity transformation of Section 1 also to the generator when taking its left and right eigenvectors, and use a fixed distinct interior binary sensor. Put $s=e^{-\gamma\tau}$ and $\phi=\omega\tau$. With right and left complex eigenvectors $\xi,\eta$ for $-\gamma+i\omega$, normalized by $\eta^T\xi=1$ (the left row is $\eta^T$, not its Hermitian conjugate), let
+\[
+\widehat B(\phi)=2\operatorname{Re}(e^{i\phi}\xi\eta^T),\quad z=(f^T\xi)(\eta^Tf),\quad
+H(\phi)=f^T\widehat B(\phi)(A_D\widehat B(\phi)-\widehat B(\phi)A_D)\widehat B(\phi)f.
+\]
+Assume $z\ne0$ and $H$ not identically zero. There exist two nonempty open phase intervals with $H\ne0$, on which respectively
+\[
+a_1(\phi)=2\operatorname{Re}(ze^{i\phi})>0\ \text{or}<0,\qquad
+a_2(\phi)=2\operatorname{Re}(ze^{2i\phi})<0.
+\]
+On any compact subinterval of either chosen phase interval, with $|H|$, $|a_1|$ and $-a_2$ bounded below by positive constants, the following orders hold as $\tau\to\infty$ along that subinterval modulo $2\pi$. The $H$ condition is needed only for the direction row:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xcc@{}}
+\toprule
+Hypothesis pair & Positive $a_1$, negative $a_2$ & Negative $a_1$, negative $a_2$ \\
+\midrule
+Fixed alternative versus reversible continuous-time hidden null & $s^{-4}$ & $s^{-2}$ \\
+Fixed alternative versus reversible discrete-time hidden null & $s^{-4}$ & $s^{-4}$ \\
+Fixed forward alternative versus its known reverse (nonzero cubic contrast with margin) & $s^{-6}$ & $s^{-6}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In the first row the hidden null is sampled at interval $\tau$; in the second row the reversible hidden transition may be any discrete-time transition satisfying detailed balance with its stationary law. Both nulls allow arbitrary finite dimensions and no uniform mixing bound. The null test is uniform over the indicated class at each spacing; lower comparators may depend on $\tau$. No single null is required to fit all cadences. In the third row both laws are known. At $n=3$ the two nondegeneracy assumptions hold for every such complex pair and distinct-response sensor. At higher dimensions they hold on a nonempty open set of generators and sensors. This theorem neither covers all sampling phases nor the case of a slowest real mode.
+
+\subsection{Observable signals}
+
+The spectral expansion in stationary coordinates is $T_\tau=J+B_\tau$ with $B_\tau=s(\widehat B(\phi)+o(1))$ in norm, uniformly in phase. The spectral gap in real parts absorbs the possible Jordan polynomial factors of faster modes. The spectral projector identities $\eta^T\xi=1$, $\eta^T\overline\xi=0$ give $\widehat B(\phi)^2=\widehat B(2\phi)$. If $\mu=u^TDu$ is the stationary mean, the lag-one and lag-two covariances of the bit are
+\[
+C_1=f^TB_\tau f=s(a_1(\phi)+o(1)),\qquad C_2=f^TB_\tau^2f=s^2(a_2(\phi)+o(1)).
+\]
+For any centered transition, Lemma 1 gives reversal equality through length three. At length four consider the middle insertions $(D,I)$ and $(I,D)$ with success endpoints. These events are reverses, with $I$ denoting the sum over the two possible observations. Terms with resets cancel, and their signed difference is $f^TB_\tau(A_DB_\tau-B_\tau A_D)B_\tau f$. Thus its magnitude on the specified bands is $\asymp s^3$. A fixed word contrast has this order, by finite summation. The alternative and reverse mix uniformly for large $\tau$; estimating the contrast gives the upper order $s^{-6}$. Lemma 1 applied with $b=4$, $g=s^3$, $\beta=O(s)$ gives the full-record lower order by Pinsker. The argument compares the two known laws, not a composite null.
+
+On either open half circle determined by the sign of $a_1$, the angle $2\phi+\arg z$ spans a full period; hence $a_2<0$ on a nonempty open subinterval. The nonzero trigonometric polynomial $H$ has finitely many zeros, so both bands can be chosen with margins. At $n=3$ the centered space is a real plane: neither $f^T\xi$ nor $\eta^Tf$ vanishes for nonzero real $f$, since their conjugates would also vanish on that plane. The two-dimensional identity
+\[
+f^TB(A_DB-BA_D)Bf=\|f\|^2 (A_D)_{21}(B_{21}-B_{12})\det B
+\]
+in an orthonormal basis starting at $f/\|f\|$ follows by multiplication (with the basis and expression as displayed). The off-diagonal $(A_D)_{21}\ne0$ by cyclicity: otherwise $\operatorname{span}(u,f)$ is invariant under $D$, impossible for distinct responses and positive stationary weights. Here $\det\widehat B=1$ and $\widehat B=\cos\phi\, I+\sin\phi\,K$ for a real $K$ with $K^2=-I$, so $K$ is not symmetric. Thus $H$ is not identically zero. For higher $n$, use the orthogonal polynomial basis of Section 3.2 and a generator with uniform weights, centered block $-I+\omega K_{12}$ on modes 1 and 2 and $-(1+\epsilon)I$ on modes 3 through $m$, where $K_{12}$ is the plane skew rotation. For small positive $\omega,\epsilon$ all off-diagonal physical-coordinate rates are positive. The same plane calculation applies and the conditions persist in an open neighborhood.
+
+\subsection{A uniform test against equilibrium without a mixing assumption}
+
+We adapt the positive-operator tilt method of Petkov [10, Lemma 6.2]. Here the negative product score makes the first-order form nonpositive directly; we give a self-contained fixed-lag proof for PSD reversible kernels with memoryless emissions. The spectral representation in Geyer [11] implies even-lag covariance nonnegativity for reversible discrete chains, not arbitrary lag-one nonnegativity or the uniform tail bound below.
+
+\textbf{Lemma 2.} Let a finite stationary reversible hidden chain have transition $K$ positive semidefinite in its stationary $L^2$ space. Its output sensor is memoryless. For any fixed real output function $g$ bounded by one, and $m$ consecutive transitions, put $S_m=-\sum_{j=1}^m g(Y_{j-1})g(Y_j)$. Then
+\[
+\mathbb E e^{\theta S_m}\le e^{(e/2)m\theta^2}\quad(0\le\theta\le1),\qquad
+\Pr(S_m/m\ge x)\le e^{-mx^2/(2e)}\quad(0<x\le1).
+\]
+No mixing assumption or knowledge of the null stationary mean is needed.
+
+\textbf{Proof.} Restrict to positive stationary support, augment the chain with the output at its current hidden state, and again restrict to positive stationary support. The augmented stationary transition $L$ is $E^*KE$ where $E$ is conditional expectation of a function of the augmented state given the hidden state. Hence $L$ is self-adjoint, positive semidefinite and Markov. Let $F$ be multiplication by $g$ on augmented states. The tilted matrix $L_\theta(x,y)=L(x,y)e^{-\theta g(x)g(y)}$ is self-adjoint and entrywise nonnegative. Its norm is attained as the largest eigenvalue at a nonnegative unit eigenvector $h$, by the finite Perron theorem or the absolute-value Rayleigh argument. The entrywise Taylor remainder above $L-\theta FLF$ is bounded by $(e/2)\theta^2 L$. Evaluating at $h$ yields
+\[
+\|L_\theta\|\le\langle h,Lh\rangle-\theta\langle Fh,L Fh\rangle+(e/2)\theta^2\langle h,Lh\rangle
+\le1+(e/2)\theta^2.
+\]
+Thus $\mathbb E e^{\theta S_m}=\langle1,L_\theta^m1\rangle\le\|L_\theta\|^m$. Chernoff at $\theta=x/e$ proves the tail bound. The proof includes reducible stationary nulls and does not require the augmented chain to be embeddable in continuous time.
+
+Use $g(y)=y-\mu$, with $\mu$ the known alternative mean; this is a fixed function for every competing null, even one with a different mean. A stationary reversible continuous-time semigroup is positive semidefinite at every positive lag. A discrete-time reversible transition has a positive semidefinite square, so retaining every second visit suffices. Under the alternative a negative covariance $-\Delta$ at the chosen lag gives score mean $\Delta$. The alternative mixes uniformly at that grid for large $\tau$; by summable covariances the sample-average variance is $O(1/m)$. Reject above $\Delta/2$. Lemma 2 and Chebyshev give both errors at most $1/4$ with $O(\Delta^{-2})$ observations (every-second retention costs at most a factor two). In both bands $C_2<0$ with $\Delta\asymp s^2$, yielding $O(s^{-4})$ under both nulls. In the negative-$a_1$ band the continuous-time null permits the lag-one test, giving $O(s^{-2})$.
+
+\subsection{Matching equilibrium lower bounds}
+
+For the positive-$a_1$ band, set $\kappa=C_1/\|f\|^2$ and use the reversible comparator $T_0=J+\kappa C$, with the same weights and sensor. Here $\kappa>0$ is small, so this is the sampled semigroup of the reversible generator $\tau^{-1}\log(1/\kappa)(J-I)$ in stationary coordinates. Its mean and lag-one covariance exactly match those of the alternative, so the one- and two-letter laws coincide. The no-reset coefficients likewise match through length two. The centered norms are $O(s)$, and Lemma 1 gives $O(Ns^4)$ full-record KL (take $b=3$). Pinsker gives $\Omega(s^{-4})$ even against this single known null. For the discrete-time null in the negative-$a_1$ band the same comparator is allowed with negative $\kappa$: it remains entrywise positive in physical coordinates for sufficiently small $s$ and satisfies detailed balance. It need not be a continuous-time sampled semigroup. This proves the same lower bound there. For the continuous-time null in the negative-$a_1$ band use $T_0=J+sC$, a genuine reversible semigroup; the mean matches and Lemma 1 with $b=2$ gives $O(Ns^2)$ KL. This completes Theorem 4.
+
+For a uniform three-state example with responses $(1/4,1/2,3/4)$, take the centered generator $\gamma(J-I)+\omega K$ where $K$ is the skew cycle matrix with first row $(0,1,-1)$ divided by $\sqrt3$. For sufficiently small positive $\omega/\gamma$ all off-diagonal rates are positive. At phases with cosine $\pm1/2$ and sine $\sqrt3/2$, $C_1=\pm s/48$, $C_2=-s^2/48$, and the maximal length-four reversal discrepancy is $s^3/96$. The same irreversible generator has both rate ladders. Its hidden path entropy production per unit time is strictly positive and fixed. This example also shows why a statement about an equilibrium null needs to specify whether it is a sampled continuous-time process or a discrete-time reversible process. No conclusion about equilibrium with time-odd variables or a sensor with memory is intended.
+
+
+\section{Discussion and limitations}
+
+Theorem 1 is an inverse bound for a particular antisymmetric target, not full parameter recovery. Theorem 2 concerns a worst-case class. Its lower pair is nearly memoryless when $s+a$ is small; the upper bound applies to the entire specified class, which need not be nearly memoryless. The hard discrete lower pair has negative determinant and is not the fixed-time exponential of a real continuous-time generator on the same states. The continuous-time results are separate. The alternative dimension and sensor are fixed; Section 5 imposes no common dimension, sensor separation, response floor or mixing bound on its equilibrium nulls. There is no uniform large-alternative-dimensional asymptotic. The statistical exponents are not absolute experimental sample-size prescriptions.
+
+The generic affine result in Section 4 distinguishes an alignment-dependent worst case from a typical nonvanishing polynomial contrast in the stated finite-dimensional parameter family. It does not posit a probability distribution on scientific systems. Theorem 4 requires a simple slow complex pair visible in the stated sensor contrasts and phase bands; it does not optimize cadence or address real slow modes. The fixed observation scheme and same-sensor assumptions for the reverse and selected lower comparators are essential to interpretation; the equilibrium nulls in Section 5 are not restricted to that sensor. The signs of the two covariances alone do not guarantee a nonzero cubic contrast. A failure to reject detailed balance is not a demonstration of equilibrium. No experimental data, measured improvement or general law of thermodynamic dissipation is claimed.
+
+The analytic proofs establish the general bounds; finite diagnostic checks in the associated private research record test examples and numerical stability but cannot prove a uniform rate. The consolidated draft received a further internal AI audit; this version incorporates its scope, proof-description and attribution repairs. This is not human peer review or formal certification.
+
+\clearpage
+\begin{thebibliography}{12}
+\bibitem{r1} G. Alexandrovich, H. Holzmann, A. Leister. Nonparametric identification and maximum likelihood estimation for hidden Markov models. \emph{Biometrika} 103 (2016), 423--434. \url{https://doi.org/10.1093/biomet/asw001}
+\bibitem{r2} Y. Chen. On the reversibility of the observed process of three-state hidden Markov model. Preprint (2011), \url{https://arxiv.org/abs/1101.5482}.
+\bibitem{r3} C. J. Ellison, J. R. Mahoney, R. G. James, J. P. Crutchfield, J. Reichardt. Information symmetries in irreversible processes. \emph{Chaos} 21 (2011), 037107. \url{https://doi.org/10.1063/1.3637490}. \url{https://arxiv.org/abs/1107.2168}.
+\bibitem{r4} K. Abraham, E. Gassiat, Z. Naulet. Fundamental Limits for Learning Hidden Markov Model Parameters. \emph{IEEE Transactions on Information Theory} 69 (2023), 1777--1794. \url{https://doi.org/10.1109/TIT.2022.3213429}.
+\bibitem{r5} T. Pham, D. Le, A. Rinaldo, N. Ho. The Statistical Geometry of Latent Recovery in Hidden Markov Models. Preprint (2026), \url{https://arxiv.org/abs/2611.00680}.
+\bibitem{r6} E. Roldán, J. M. R. Parrondo. Estimating Dissipation from Single Stationary Trajectories. \emph{Physical Review Letters} 105 (2010), 150607. \url{https://doi.org/10.1103/PhysRevLett.105.150607}.
+\bibitem{r7} D. J. Skinner, J. Dunkel. Improved bounds on entropy production in living systems. \emph{Proceedings of the National Academy of Sciences} 118 (2021), e2024300118. \url{https://doi.org/10.1073/pnas.2024300118}. \url{https://arxiv.org/abs/2011.08765}.
+\bibitem{r8} S. Petkov. Complete positivity and equilibrium realizations of reversible observations. Preprint (2026), \url{https://hexagonmath.org/2611.00658v1}.
+\bibitem{r9} M. Aznagulov. The Spectral Cost of Detecting Nonequilibrium at Finite Temporal Resolution. Preprint (2026), \url{https://arxiv.org/abs/2609.37205}.
+\bibitem{r10} S. Petkov. Observation cost of nonequilibrium in nonnormal networks: a matched exponent for an explicit four-state generator. Preprint (2026), \url{https://hexagonmath.org/2611.00661v1}; source \url{https://github.com/SamPetkov/nonnormal-observation-cost}.
+\bibitem{r11} C. J. Geyer. Practical Markov Chain Monte Carlo. \emph{Statistical Science} 7 (1992), 473--483.
+\bibitem{r12} W. Nilsson. How long can a deterministic observer miss the arrow of time? certXiv, version 2 (21 December 2026), \url{https://certxiv.org/abs/certxiv:2612.00145v2}.
+\end{thebibliography}
+The citations specify related results and proof methods, not an exhaustive priority search. In particular, the three-state unequal-gap formula [2], finite reversal comparisons [3,12], and uniform equilibrium testing via positive-operator tilts [10] are antecedents.
+
+\textbf{Disclosure and status.} Research directed by Blake A. Myers. Substantial AI-generated mathematics and independent AI scrutiny by Astra, Claude and a fresh exact-source AI reviewer, with coordinator reconstruction, consolidation and checks. The project director approved the substantive manuscript. The research is presented as an unrefereed working paper of The Math Experiment; no claim of human peer review, formal certification or established priority is made.
+
+
+\end{document}
